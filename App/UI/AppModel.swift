@@ -49,7 +49,7 @@ final class AppModel {
         #endif
     }
 
-    /// Screenshot hook (DEBUG only): `-PlatecardDemo onboarding|results|end|detail|card` sets the probe
+    /// Screenshot hook (DEBUG only): `-PlatecardDemo onboarding|results|end|model|detail|card` sets the probe
     /// profile (fish, shellfish, egg) and opens that screen, so captures need no taps.
     private(set) var demo: String?
 
@@ -138,6 +138,7 @@ final class AppModel {
             return
         }
         guard !Task.isCancelled else { return }
+        print("[Platecard] OCR \(lines.count) lines: \(lines.joined(separator: " | "))")
         if lines.isEmpty {
             scanState = .failed("No dish names found. Try a closer photo of the menu.")
             return

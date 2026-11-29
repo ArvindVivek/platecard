@@ -1,0 +1,10 @@
+{
+  "source": "Platecard app, -PlatecardDemo results, bundled demo menu (scripts/make-demo-menu.swift), Japan pack, Apple on-device model, greedy sampling, iOS 27.2 simulator (KL-iPhone), 2026-11-28. Console: 'refine: 5 of 16 lines via onDevice', 'onDevice matched 5 of 5 lines in 5141 ms'. OCR read the small ぁ in らぁめん as あ. The first four are real pack dishes in non-pack spellings; かき玉汁 (egg-drop soup) is not in the pack and the model picked curry.",
+  "items": [
+    { "line": "茶わんむし", "dishId": "chawanmushi", "englishName": "Steamed savory egg custard" },
+    { "line": "濃厚とんこつらあめん", "dishId": "tonkotsu-ramen", "englishName": "Ramen in pork bone broth" },
+    { "line": "季節の天ぷら盛り", "dishId": "tempura-moriawase", "englishName": "Assorted tempura" },
+    { "line": "だし巻き玉子", "dishId": "tamagoyaki", "englishName": "Rolled Japanese omelet" },
+    { "line": "かき玉汁", "dishId": "curry-rice", "englishName": "Japanese curry with rice" }
+  ]
+}

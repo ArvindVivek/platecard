@@ -32,6 +32,18 @@ struct ResultsList: View {
                 try? await Task.sleep(for: .seconds(1))
                 proxy.scrollTo(last, anchor: .bottom)
             }
+            if model.demo == "model" {
+                // Wait for the model pass (about 5 s warm), then center the last line it named; on the
+                // demo menu that frames two named respellings and the unconfirmed guess below them.
+                var waits = 0
+                while waits < 60, model.scanState != .done || !model.refining.isEmpty {
+                    try? await Task.sleep(for: .milliseconds(500))
+                    waits += 1
+                }
+                if let named = model.rows.last(where: \.glossIsSuggested)?.id {
+                    proxy.scrollTo(named, anchor: .center)
+                }
+            }
         }
         .sheet(item: Binding(get: { selected.flatMap { id in model.rows.first { $0.id == id } } },
                              set: { selected = $0?.id })) { row in
