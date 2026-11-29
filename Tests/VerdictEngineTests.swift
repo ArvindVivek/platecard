@@ -37,6 +37,24 @@ final class VerdictEngineTests: XCTestCase {
         XCTAssertTrue(r.reasons.contains { $0.evidence.contains("海老") })
     }
 
+    func testEggDropSoupIsAvoidFromTheTableAlone() {
+        // かき玉汁 is not a pack dish; 玉 means egg here and the table must say so without the model.
+        let r = verdict("かき玉汁")
+        XCTAssertEqual(r.verdict, .avoid)
+        XCTAssertEqual(r.reasons.first?.evidence, "Menu says かき玉 = egg")
+    }
+
+    func testEggCompoundsHitAndOnionDoesNot() {
+        let eggOnly = AllergyProfile(allergens: [.egg], severe: false)
+        for line in ["かきたまうどん", "玉とじ丼", "カツ卵とじ", "温玉のせ", "味玉ラーメン", "目玉焼き", "天津飯", "親子煮"] {
+            XCTAssertTrue(verdict(line, eggOnly).reasons.contains { $0.allergen == .egg }, line)
+        }
+        // A bare 玉 is never a term: 玉ねぎ is onion and 玉こんにゃく is konjac.
+        for line in ["玉ねぎ", "玉ねぎのサラダ", "玉こんにゃく"] {
+            XCTAssertFalse(verdict(line, eggOnly).reasons.contains { $0.allergen == .egg }, line)
+        }
+    }
+
     func testKnownDishGetsEnglishName() {
         let r = verdict("茶碗蒸し")
         XCTAssertEqual(r.dish?.id, "chawanmushi")
@@ -171,38 +189,32 @@ final class UpgradeOnlyMergeTests: XCTestCase {
         }
     }
 
-    /// The demo menu's model beat: the app sends exactly the four respelled dishes and the
-    /// non-pack soup to the model (lines are as the app printed them after OCR and price strip).
+    /// The demo menu's model beat: the app sends exactly the four respelled dishes and the two
+    /// non-pack lines to the model (lines are as the app printed them after OCR and price strip).
     func testDemoMenuSendsOnlyNonExactJapaneseLinesToTheModel() throws {
         let lines = try TestData.fixtureText("ocr-demo-menu-ios27.2-sim.txt").split(separator: "\n").map(String.init)
-        XCTAssertEqual(lines.count, 16)
+        XCTAssertEqual(lines.count, 17)
         let targets = lines.filter { ja.fits($0) && (ja.matcher.match($0)?.distance ?? 1) > 0 }
-        XCTAssertEqual(targets, ["茶わんむし", "濃厚とんこつらあめん", "季節の天ぷら盛り", "だし巻き玉子", "かき玉汁"])
+        XCTAssertEqual(targets, ["茶わんむし", "濃厚とんこつらぁめん", "季節の天ぷら盛り", "だし巻き玉子", "かき玉汁", "季節の炊き合わせ"])
     }
 
-    func testDemoMenuRecordedPicksNameRespellingsAndOnlyGuessTheSoup() throws {
+    func testDemoMenuRecordedPicksNameRespellingsAndOnlyGuessTheUnknownLines() throws {
         let run = try TestData.recordedMatches("app-match-demo-menu-ios27.2-sim.json")
-        XCTAssertEqual(run.items.count, 5)
+        XCTAssertEqual(run.items.count, 6)
+        // Picks that share too little with their line: they may add caution but never a name.
+        let guesses: Set<String> = ["季節の天ぷら盛り", "かき玉汁", "季節の炊き合わせ"]
         for item in run.items {
             let rules = ja.evaluate(line: item.line, profile: profile)
-            // らあめん is close enough for the spelling matcher (a near match, not exact), so the
-            // rules already name it and the model only confirms; the other respellings need the model.
-            if item.line == "濃厚とんこつらあめん" {
-                XCTAssertEqual(rules.dish?.id, item.dishId)
-            } else {
-                XCTAssertNil(rules.dish, "\(item.line) must need the model")
-            }
+            // OCR kept the small ぁ this time, which puts らぁめん past the spelling matcher's
+            // threshold, so every line here needs the model to be named.
+            XCTAssertNil(rules.dish, "\(item.line) must need the model")
             let m = ja.merge(rules, model: ModelLineMatch(dishId: item.dishId, englishName: item.englishName),
                              candidates: ja.matcher.candidates(for: item.line).map(\.dish.id),
                              route: .onDevice, profile: profile)
             XCTAssertGreaterThanOrEqual(m.verdict, rules.verdict, item.line)
-            if item.line == "かき玉汁" {
-                XCTAssertNil(m.gloss, "a dish not in the pack never gets a name")
-                XCTAssertNil(m.dish)
-                XCTAssertEqual(m.verdict, .ask, "curry often has fish: an unconfirmed guess, capped at ASK")
-                XCTAssertEqual(m.reasons.first?.evidence, "AI guess, not confirmed: may have fish. Ask.",
-                               "the row shows its first reason: the specific guess, ahead of the generic one")
-                XCTAssertTrue(m.reasons.contains { $0.source == .unknownDish }, "still says it is not in the list")
+            if guesses.contains(item.line) {
+                XCTAssertNil(m.gloss, "\(item.line): an unconfirmed pick never gets a name")
+                XCTAssertNil(m.dish, item.line)
             } else {
                 XCTAssertEqual(m.dish?.id, item.dishId, item.line)
                 XCTAssertEqual(m.gloss, m.dish?.en, item.line)
@@ -210,6 +222,20 @@ final class UpgradeOnlyMergeTests: XCTestCase {
                 XCTAssertFalse(m.reasons.contains { $0.source == .unknownDish },
                                "\(item.line): a named dish must not still say it is not in the list")
                 XCTAssertNotNil(m.reasons.first?.allergen, item.line)
+            }
+            switch item.line {
+            case "かき玉汁":
+                // The table settles egg-drop soup; the curry guess cannot soften or lead it.
+                XCTAssertEqual(rules.verdict, .avoid)
+                XCTAssertEqual(m.verdict, .avoid)
+                XCTAssertEqual(m.reasons.first?.evidence, "Menu says かき玉 = egg")
+            case "季節の炊き合わせ":
+                XCTAssertEqual(rules.verdict, .ask, "no table term and not in the list")
+                XCTAssertEqual(m.verdict, .ask, "an unconfirmed guess is capped at ASK")
+                XCTAssertTrue(m.reasons.first?.evidence.hasPrefix("AI guess, not confirmed: may have") ?? false,
+                              "the row shows its first reason: the specific guess, ahead of the generic one")
+                XCTAssertTrue(m.reasons.contains { $0.source == .unknownDish }, "still says it is not in the list")
+            default: break
             }
         }
     }

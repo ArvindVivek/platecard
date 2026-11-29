@@ -9728,6 +9728,126 @@
       "strength": "implies",
       "wordBoundary": true,
       "en": "pickled"
+    },
+    {
+      "term": "かき玉",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "egg"
+    },
+    {
+      "term": "かきたま",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "egg"
+    },
+    {
+      "term": "玉とじ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "simmered with beaten egg"
+    },
+    {
+      "term": "卵とじ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "simmered with beaten egg"
+    },
+    {
+      "term": "温玉",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soft-boiled egg"
+    },
+    {
+      "term": "味玉",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "marinated egg"
+    },
+    {
+      "term": "目玉焼き",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fried egg"
+    },
+    {
+      "term": "天津飯",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "crab omelet over rice"
+    },
+    {
+      "term": "天津丼",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "crab omelet over rice"
+    },
+    {
+      "term": "親子",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "chicken and egg dish"
+    },
+    {
+      "term": "茶わんむし",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "steamed egg custard"
+    },
+    {
+      "term": "茶わん蒸し",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "steamed egg custard"
     }
   ]
 }
