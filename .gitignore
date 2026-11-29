@@ -4,6 +4,7 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 .env*
+web.env.local
 .swiftpm/
 # Real Firebase config is per-developer; commit only GoogleService-Info.example.plist.
 GoogleService-Info.plist
