@@ -70,11 +70,12 @@ private struct AllergenTile: View {
                 Text(allergen.englishName)
                     .font(allergen.symbol == nil ? .body.weight(.semibold) : .footnote.weight(.semibold))
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.85)
+                    // Four lines so "Mollusks (squid, octopus, clams)" shows its examples in full.
+                    .lineLimit(4)
+                    .minimumScaleFactor(0.75)
             }
             .frame(maxWidth: .infinity, minHeight: 84)
-            .padding(6)
+            .padding(.horizontal, 6).padding(.vertical, 16)  // vertical room keeps the corner check off the text
             .background(selected ? Theme.brand.opacity(0.18) : Color(.secondarySystemBackground),
                         in: RoundedRectangle(cornerRadius: 14))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(selected ? Theme.brand : .clear, lineWidth: 2))
