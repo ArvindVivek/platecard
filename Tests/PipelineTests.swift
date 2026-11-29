@@ -139,6 +139,22 @@ final class CopyTests: XCTestCase {
         XCTAssertEqual(d.chunkLines, MatchPrompt.defaultChunk)
     }
 
+    /// The published Remote Config template (repo root) must match the in-app defaults exactly,
+    /// so the app behaves the same whether or not the fetch succeeds.
+    func testRemoteConfigTemplateMatchesInAppDefaults() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("remoteconfig.template.json")
+        let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
+        let params = try XCTUnwrap(json?["parameters"] as? [String: [String: Any]])
+        let published = params.compactMapValues { ($0["defaultValue"] as? [String: String])?["value"] }
+        let expected = RemoteSettings.defaults.asDefaults.mapValues { v -> String in
+            if let n = v as? NSNumber, CFGetTypeID(n) == CFBooleanGetTypeID() { return n.boolValue ? "true" : "false" }
+            return "\(v)"
+        }
+        XCTAssertEqual(published, expected)
+        XCTAssertEqual(Set(params.keys), Set(RemoteSettings.Key.allCases.map(\.rawValue)))
+    }
+
     func testVerdictTitlesNeverSaySafe() {
         for v in Verdict.allCases {
             let t = v.title(noneCopy: RemoteSettings.defaults.verdictCopyNone).lowercased()

@@ -35,8 +35,18 @@ enum FirebaseBoot {
         guard isConfigured else { return .defaults }
         let rc = RemoteConfig.remoteConfig()
         rc.setDefaults(RemoteSettings.defaults.asDefaults)
+        #if DEBUG
+        // Debug builds fetch on every launch so a just-published template shows up at once;
+        // release keeps the SDK's 12-hour default to stay well inside fetch quotas.
+        let cfg = RemoteConfigSettings()
+        cfg.minimumFetchInterval = 0
+        rc.configSettings = cfg
+        #endif
         do {
-            _ = try await rc.fetchAndActivate()
+            let status = try await rc.fetchAndActivate()
+            let model = rc[RemoteSettings.Key.cloudModelName.rawValue]
+            print("[Platecard] Remote Config \(status == .successFetchedFromRemote ? "fetched" : "used cached values"): "
+                  + "cloud_model_name=\(model.stringValue) (\(model.source == .remote ? "remote" : "default"))")
         } catch {
             print("[Platecard] Remote Config fetch failed, using cached or default values: \(error)")
         }
