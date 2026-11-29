@@ -1,0 +1,17 @@
+{
+  "source": "Recorded 2026-11-28 by the planning probe (result-ios27.2-sim.log, lines 59-70) on KL-iPhone, iOS 27.2 Simulator, Apple SystemLanguageModel.default, guided generation in chunks of 6 lines. Chunking fixed the 海老 = seaweed error, but 胡麻和え still gained an invented egg. Platecard treats this text as a suggested English name only: it never lowers a verdict.",
+  "items": [
+    { "line": "揚げ出し豆腐", "englishName": "fried tofu", "listedIngredients": ["fried tofu"] },
+    { "line": "鶏の唐揚げ", "englishName": "fried chicken", "listedIngredients": ["chicken"] },
+    { "line": "海老天ぷら", "englishName": "shrimp tempura", "listedIngredients": ["shrimp"] },
+    { "line": "茶碗蒸し", "englishName": "chawanmushi", "listedIngredients": ["tea bowl", "steamed dish"] },
+    { "line": "胡麻和え", "englishName": "sesame and egg", "listedIngredients": ["sesame", "egg"] },
+    { "line": "味噌ラーメン", "englishName": "miso ramen", "listedIngredients": ["miso", "ramen"] },
+    { "line": "Gambas al ajillo", "englishName": "garlic shrimp", "listedIngredients": ["gambas", "ajillo"] },
+    { "line": "Tortilla espanola", "englishName": "spanish omelet", "listedIngredients": ["tortilla"] },
+    { "line": "Croquetas de jamon", "englishName": "ham croquettes", "listedIngredients": ["croquetas", "jamon"] },
+    { "line": "Pulpo a la gallega", "englishName": "galician octopus", "listedIngredients": ["pulpo"] },
+    { "line": "Ensalada con nueces", "englishName": "salad with nuts", "listedIngredients": ["nuts"] },
+    { "line": "Flan de huevo", "englishName": "egg custard", "listedIngredients": ["egg"] }
+  ]
+}

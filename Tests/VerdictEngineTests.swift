@@ -1,0 +1,233 @@
+import XCTest
+@testable import Platecard
+
+final class VerdictEngineTests: XCTestCase {
+    private let profile = TestData.probeProfile
+
+    private func verdict(_ line: String, _ p: AllergyProfile? = nil) -> LineResult {
+        TestData.engine(for: line).evaluate(line: line, profile: p ?? profile)
+    }
+
+    // MARK: The recorded probe menu, fish + shellfish + egg profile
+
+    func testProbeMenuVerdicts() throws {
+        let raw = try TestData.fixtureText("ocr-ios27.2-sim.txt").split(separator: "\n").map(String.init)
+        let lines = MenuLineParser.dishLines(from: raw, headings: TestData.store.allHeadings())
+        let got = Dictionary(uniqueKeysWithValues: lines.map { ($0, verdict($0).verdict) })
+        let expected: [String: Verdict] = [
+            "揚げ出し豆腐": .ask,          // dashi broth is often fish
+            "鶏の唐揚げ": .ask,            // batter often has egg
+            "海老天ぷら": .avoid,          // 海老 = shrimp, written on the menu
+            "茶碗蒸し": .avoid,            // egg custard
+            "胡麻和え": .noneListed,       // sesame and soy only
+            "味噌ラーメン": .ask,          // egg and fish stock often
+            "Gambas al ajillo": .avoid,    // gambas = shrimp
+            "Tortilla espanola": .avoid,   // egg
+            "Croquetas de jamon": .avoid,  // egg in the coating
+            "Pulpo a la gallega": .noneListed,
+            "Ensalada con nueces": .noneListed,
+            "Flan de huevo": .avoid,       // huevo = egg
+        ]
+        XCTAssertEqual(got, expected)
+    }
+
+    func testAvoidReasonQuotesTheMenu() {
+        let r = verdict("海老天ぷら")
+        XCTAssertTrue(r.reasons.contains { $0.source == .menuText && $0.allergen == .crustacean })
+        XCTAssertTrue(r.reasons.contains { $0.evidence.contains("海老") })
+    }
+
+    func testKnownDishGetsEnglishName() {
+        let r = verdict("茶碗蒸し")
+        XCTAssertEqual(r.dish?.id, "chawanmushi")
+        XCTAssertNotNil(r.gloss)
+        XCTAssertFalse(r.glossIsSuggested)
+        XCTAssertEqual(r.route, .rules)
+    }
+
+    func testUnknownDishIsAsk() {
+        let r = verdict("店長の気まぐれ")
+        XCTAssertNil(r.dish)
+        XCTAssertEqual(r.verdict, .ask)
+        XCTAssertTrue(r.reasons.contains { $0.source == .unknownDish })
+    }
+
+    func testNoVerdictIsEverSafe() {
+        // There is no "safe" case to return; the lowest verdict is noneListed.
+        XCTAssertEqual(Verdict.allCases, [.noneListed, .ask, .avoid])
+        XCTAssertEqual(Verdict.allCases.min(), .noneListed)
+    }
+
+    func testEmptyProfileNeverAvoids() {
+        let r = verdict("海老天ぷら", .empty)
+        XCTAssertEqual(r.verdict, .noneListed)
+    }
+
+    // MARK: Profile rules
+
+    func testSevereRaisesNoneListedToAsk() {
+        let severe = AllergyProfile(allergens: [.fish, .crustacean, .egg], severe: true)
+        let r = verdict("胡麻和え", severe)
+        XCTAssertEqual(r.verdict, .ask)
+        XCTAssertTrue(r.reasons.contains { $0.source == .crossContact })
+    }
+
+    func testSevereDoesNotLowerAvoid() {
+        let severe = AllergyProfile(allergens: [.crustacean], severe: true)
+        XCTAssertEqual(verdict("海老天ぷら", severe).verdict, .avoid)
+    }
+
+    func testWheatMattersToGluten() {
+        XCTAssertTrue(AllergenID.wheat.matters(to: .gluten))
+        let gluten = AllergyProfile(allergens: [.gluten], severe: false)
+        XCTAssertTrue(gluten.cares(about: .wheat))
+        XCTAssertEqual(verdict("鶏の唐揚げ", gluten).verdict, .avoid, "karaage batter is wheat")
+    }
+
+    func testFuzzyMatchAbsorbsOCRSlips() {
+        let m = TestData.esEngine.matcher
+        XCTAssertEqual(m.match("Tortilla esparola")?.dish.id, "tortilla-espanola")
+        XCTAssertEqual(m.match("Croquetas de jamon")?.dish.id, "croquetas-de-jamon")
+        XCTAssertEqual(m.match("Croquetas de jamón")?.distance, 0)
+    }
+
+    func testFuzzyMatchRejectsUnrelatedText() {
+        XCTAssertNil(TestData.esEngine.matcher.match("Hamburguesa americana"))
+    }
+
+    func testContainedNameScoresByCoverage() {
+        let d = FuzzyMatcher.distance(line: "gambas al ajillo con pan", name: "gambas al ajillo")
+        XCTAssertGreaterThan(d, 0)
+        XCTAssertLessThanOrEqual(d, FuzzyMatcher.threshold)
+    }
+
+    func testCandidatesAreBestFirstAndCapped() {
+        let c = TestData.jaEngine.matcher.candidates(for: "えび天ぷら", limit: 5)
+        XCTAssertLessThanOrEqual(c.count, 5)
+        XCTAssertEqual(c.first?.dish.id, "ebi-tempura")
+        XCTAssertEqual(c.map(\.distance), c.map(\.distance).sorted())
+    }
+}
+
+/// The core safety property: a model can only ADD caution.
+final class UpgradeOnlyMergeTests: XCTestCase {
+    private let profile = TestData.probeProfile
+    private let ja = TestData.jaEngine
+
+    func testModelNeverDowngradesAvoid() {
+        let rules = ja.evaluate(line: "海老天ぷら", profile: profile)
+        XCTAssertEqual(rules.verdict, .avoid)
+        // Model wrongly picks a sesame dish and calls it seaweed.
+        let merged = ja.merge(rules, model: ModelLineMatch(dishId: "goma-ae", englishName: "seaweed tempura"),
+                              candidates: ["goma-ae"], route: .onDevice, profile: profile)
+        XCTAssertEqual(merged.verdict, .avoid)
+        XCTAssertTrue(Set(rules.reasons).isSubset(of: Set(merged.reasons)), "no rules reason may be removed")
+        XCTAssertEqual(merged.gloss, rules.gloss, "the pack's English name beats the model's")
+    }
+
+    func testUnknownKeepsAskAndOnlyAddsAGloss() {
+        let rules = ja.evaluate(line: "店長の気まぐれ", profile: profile)
+        let merged = ja.merge(rules, model: ModelLineMatch(dishId: "unknown", englishName: "chef's special"),
+                              candidates: ["karaage"], route: .onDevice, profile: profile)
+        XCTAssertEqual(merged.verdict, .ask)
+        XCTAssertEqual(merged.reasons, rules.reasons)
+        XCTAssertEqual(merged.gloss, "chef's special")
+        XCTAssertTrue(merged.glossIsSuggested)
+    }
+
+    func testInventedIdIsIgnored() {
+        let rules = ja.evaluate(line: "店長の気まぐれ", profile: profile)
+        let merged = ja.merge(rules, model: ModelLineMatch(dishId: "safe-salad", englishName: "salad"),
+                              candidates: ["karaage"], route: .cloud, profile: profile)
+        XCTAssertEqual(merged.verdict, rules.verdict)
+        XCTAssertEqual(merged.reasons, rules.reasons)
+        XCTAssertNil(merged.dish)
+    }
+
+    func testIdOutsideTheOfferedCandidatesIsIgnored() {
+        let rules = ja.evaluate(line: "店長の気まぐれ", profile: profile)
+        // A real pack id, but not one offered for this line.
+        let merged = ja.merge(rules, model: ModelLineMatch(dishId: "chawanmushi", englishName: "egg custard"),
+                              candidates: ["karaage"], route: .onDevice, profile: profile)
+        XCTAssertEqual(merged.reasons, rules.reasons)
+    }
+
+    func testModelPickCanRaiseToAvoid() {
+        let rules = ja.evaluate(line: "茶わんむし風", profile: profile)
+        let merged = ja.merge(rules, model: ModelLineMatch(dishId: "chawanmushi", englishName: "egg custard"),
+                              candidates: ["chawanmushi"], route: .onDevice, profile: profile)
+        XCTAssertEqual(merged.verdict, .avoid)
+        XCTAssertTrue(merged.reasons.contains { $0.source == .modelContains })
+        XCTAssertEqual(merged.route, .onDevice)
+    }
+
+    /// Exhaustive: every Japan dish line merged with every possible pick, for several profiles.
+    func testMergeIsMonotoneForEveryDishAndPick() {
+        let profiles: [AllergyProfile] = [
+            profile, .empty,
+            AllergyProfile(allergens: [.soy, .wheat], severe: false),
+            AllergyProfile(allergens: [.sesame, .milk], severe: true),
+        ]
+        let ids = TestData.ja.dishes.map(\.id) + ["unknown", "invented-id"]
+        for p in profiles {
+            for d in TestData.ja.dishes {
+                let rules = ja.evaluate(line: d.names[0], profile: p)
+                for id in ids {
+                    let m = ja.merge(rules, model: ModelLineMatch(dishId: id, englishName: "x"),
+                                     candidates: [id], route: .onDevice, profile: p)
+                    XCTAssertGreaterThanOrEqual(m.verdict, rules.verdict, "\(d.id) + \(id)")
+                    XCTAssertTrue(Set(rules.reasons).isSubset(of: Set(m.reasons)), "\(d.id) + \(id)")
+                }
+            }
+        }
+    }
+
+    func testRecipeRaisesToAskAtMost() {
+        let rules = ja.evaluate(line: "胡麻和え", profile: profile)
+        XCTAssertEqual(rules.verdict, .noneListed)
+        let merged = ja.mergeRecipe(rules, ingredients: ["sesame", "egg yolk", "shrimp"], profile: profile)
+        XCTAssertEqual(merged.verdict, .ask, "a typical recipe is not this kitchen's recipe")
+        XCTAssertTrue(merged.reasons.contains { $0.source == .cloudRecipe })
+        XCTAssertEqual(merged.route, .cloud)
+    }
+
+    func testRecipeNeverLowersAvoid() {
+        let rules = ja.evaluate(line: "海老天ぷら", profile: profile)
+        let merged = ja.mergeRecipe(rules, ingredients: ["rice"], profile: profile)
+        XCTAssertEqual(merged.verdict, .avoid)
+    }
+
+    func testEmptyRecipeKeepsVerdict() {
+        let rules = ja.evaluate(line: "揚げ出し豆腐", profile: profile)
+        XCTAssertEqual(ja.mergeRecipe(rules, ingredients: [], profile: profile).verdict, rules.verdict)
+    }
+
+    // MARK: Recorded model output
+
+    /// The probe's free extraction called 海老 "seaweed". Feeding every recorded answer through the
+    /// merge as an unknown pick must leave every rules verdict and reason in place.
+    func testRecordedProbeOutputsCannotLowerAnyVerdict() throws {
+        for file in ["probe-ondevice-ios27.2-sim.json", "probe-ondevice-chunked-ios27.2-sim.json"] {
+            let run = try TestData.recorded(file)
+            XCTAssertEqual(run.items.count, 12)
+            for item in run.items {
+                let engine = TestData.engine(for: item.line)
+                let rules = engine.evaluate(line: item.line, profile: profile)
+                let m = engine.merge(rules, model: ModelLineMatch(dishId: "unknown", englishName: item.englishName),
+                                     candidates: [], route: .onDevice, profile: profile)
+                XCTAssertEqual(m.verdict, rules.verdict, item.line)
+                let r = engine.mergeRecipe(rules, ingredients: item.listedIngredients, profile: profile)
+                XCTAssertGreaterThanOrEqual(r.verdict, rules.verdict, item.line)
+            }
+        }
+    }
+
+    func testSeaweedMistakeStillAvoids() throws {
+        let run = try TestData.recorded("probe-ondevice-ios27.2-sim.json")
+        let item = try XCTUnwrap(run.items.first { $0.line == "海老天ぷら" })
+        XCTAssertEqual(item.englishName, "seaweed tempura")
+        let rules = ja.evaluate(line: item.line, profile: profile)
+        let r = ja.mergeRecipe(rules, ingredients: item.listedIngredients, profile: profile)
+        XCTAssertEqual(r.verdict, .avoid)
+    }
+}

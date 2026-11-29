@@ -1,0 +1,17 @@
+{
+  "source": "Recorded 2026-11-28 by the planning probe (buildhybridai-2026/docs/research/probes/platecard/result-ios27.2-sim.log) on KL-iPhone, iOS 27.2 Simulator, Apple SystemLanguageModel.default, one guided-generation call over the whole menu. This is free extraction, not candidate matching, and it shows why the model is never the allergen authority: 海老 (shrimp) came back as seaweed and 茶碗蒸し lost its egg.",
+  "items": [
+    { "line": "揚げ出し豆腐", "englishName": "fried tofu", "listedIngredients": ["tofu"] },
+    { "line": "鶏の唐揚げ", "englishName": "chicken fried", "listedIngredients": ["chicken"] },
+    { "line": "海老天ぷら", "englishName": "seaweed tempura", "listedIngredients": ["seaweed"] },
+    { "line": "茶碗蒸し", "englishName": "tea bowl steamed", "listedIngredients": ["tea"] },
+    { "line": "胡麻和え", "englishName": "sesame salad", "listedIngredients": ["sesame"] },
+    { "line": "味噌ラーメン", "englishName": "soy sauce ramen", "listedIngredients": ["soy sauce", "ramen"] },
+    { "line": "Gambas al ajillo", "englishName": "garlic shrimp", "listedIngredients": ["shrimp", "garlic"] },
+    { "line": "Tortilla espanola", "englishName": "Spanish tortilla", "listedIngredients": ["potato", "egg"] },
+    { "line": "Croquetas de jamon", "englishName": "ham croquettes", "listedIngredients": ["ham"] },
+    { "line": "Pulpo a la gallega", "englishName": "Galician octopus", "listedIngredients": ["octopus"] },
+    { "line": "Ensalada con nueces", "englishName": "salad with nuts", "listedIngredients": ["nuts"] },
+    { "line": "Flan de huevo", "englishName": "egg flan", "listedIngredients": ["egg"] }
+  ]
+}
