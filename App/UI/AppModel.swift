@@ -151,8 +151,9 @@ final class AppModel {
 
     private func refine(engine: VerdictEngine) async {
         guard router.plannedMatchRoute != .rules else { return }
+        // Only lines written in the pack's language; a Spanish line has no Japanese dish to match.
         let targets = rows.filter { row in
-            (engine.matcher.match(row.raw)?.distance ?? 1) > 0
+            engine.fits(row.raw) && (engine.matcher.match(row.raw)?.distance ?? 1) > 0
         }
         print("[Platecard] refine: \(targets.count) of \(rows.count) lines via \(router.plannedMatchRoute)")
         refining = Set(targets.map(\.id))

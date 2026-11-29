@@ -94,6 +94,9 @@ final class HybridRouter {
             record(task: "Match menu lines", route: route, start: start,
                    payload: route == .cloud ? prompt : nil)
             print("[Platecard] \(route) matched \(raw.count) of \(items.count) lines in \(Int(Date().timeIntervalSince(start) * 1000)) ms")
+            for (item, m) in zip(items, MatchPrompt.align(raw, to: items)) {
+                print("[Platecard]   \(item.line) -> \(m.dishId) / \(m.englishName)")
+            }
             return (MatchPrompt.align(raw, to: items), route)
         } catch {
             print("[Platecard] \(route) match failed: \(error)")

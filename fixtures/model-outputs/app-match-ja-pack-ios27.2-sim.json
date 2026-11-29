@@ -1,0 +1,11 @@
+{
+  "source": "Platecard app, -PlatecardDemo results, Japan pack, Apple on-device model, greedy sampling, iOS 27.2 simulator (KL-iPhone), 2026-11-28. Console lines from HybridRouter.matchChunk. Every Spanish line was matched to a Japanese dish: the bug this fixture pins.",
+  "items": [
+    { "line": "Gambas al ajillo", "dishId": "curry-rice", "englishName": "Japanese curry with rice" },
+    { "line": "Tortilla espanola", "dishId": "zaru-soba", "englishName": "Cold buckwheat noodles with dipping sauce" },
+    { "line": "Croquetas de jamon", "dishId": "katsudon", "englishName": "Pork cutlet and egg over rice" },
+    { "line": "Pulpo a la gallega", "dishId": "karaage", "englishName": "Japanese fried chicken" },
+    { "line": "Ensalada con nueces", "dishId": "unadon", "englishName": "Grilled eel over rice" },
+    { "line": "Flan de huevo", "dishId": "unknown", "englishName": "" }
+  ]
+}

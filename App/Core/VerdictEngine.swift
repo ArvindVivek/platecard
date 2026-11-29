@@ -16,7 +16,7 @@ struct VerdictEngine: Sendable {
     // MARK: Rules pass
 
     func evaluate(line raw: String, profile: AllergyProfile) -> LineResult {
-        let dish = matcher.match(raw)?.dish
+        let dish = fits(raw) ? matcher.match(raw)?.dish : nil
         var reasons = textReasons(for: raw, profile: profile, source: .menuText)
         if let dish {
             reasons += dishReasons(dish, profile: profile, source: nil)
@@ -41,18 +41,27 @@ struct VerdictEngine: Sendable {
     func merge(_ result: LineResult, model: ModelLineMatch, candidates: [String], route: Route,
                profile: AllergyProfile) -> LineResult {
         var out = result
-        let name = model.englishName.trimmingCharacters(in: .whitespacesAndNewlines)
-        if out.gloss == nil, !name.isEmpty {
-            out.gloss = name
-            out.glossIsSuggested = true
-        }
-        guard model.dishId != "unknown", candidates.contains(model.dishId),
+        guard fits(result.raw), model.dishId != "unknown", candidates.contains(model.dishId),
               let dish = pack.dishes.first(where: { $0.id == model.dishId }) else {
             return out
         }
+        out.route = route
+        guard Self.corroborates(line: result.raw, dish: dish) else {
+            // The pick shares nothing with the line, so it is not this dish: no name, no identity.
+            // Its allergens may still add caution, capped at ASK.
+            let added = (dish.contains + dish.often).filter { profile.cares(about: $0) }
+                .map { Reason(allergen: $0, source: .modelMatch,
+                              evidence: "AI guess, not confirmed: may have \($0.shortName). Ask.") }
+            out.reasons = dedupe(out.reasons + added)
+            out.verdict = max(result.verdict, added.isEmpty ? .noneListed : .ask)
+            return out
+        }
+        if out.gloss == nil {
+            out.gloss = dish.en
+            out.glossIsSuggested = true
+        }
         if out.dish == nil { out.dish = dish }
         out.reasons = dedupe(out.reasons + dishReasons(dish, profile: profile, source: .modelMatch))
-        out.route = route
         let merged = finish(out, profile: profile)
         // Belt and braces: even if a future rule change computed lower, never go below the rules verdict.
         out = merged
@@ -79,6 +88,36 @@ struct VerdictEngine: Sendable {
         let recipeVerdict: Verdict = added.isEmpty ? .noneListed : .ask
         out.verdict = max(rulesVerdict, recipeVerdict)
         return out
+    }
+
+    // MARK: Language and identity checks
+
+    /// A line can only name a dish from this pack if it is written in the pack's script:
+    /// Japanese (kana/kanji) for the Japan pack, Latin letters for the others.
+    func fits(_ line: String) -> Bool {
+        Normalizer.isCJK(line) == (pack.lang == "ja")
+    }
+
+    /// Minimum character-bigram overlap (Dice) between a line and one of the dish's local names
+    /// for a model pick to count as that dish. 0.4 accepts 茶わんむし風 for ちゃわんむし (0.6) and
+    /// rejects unrelated picks such as "pulpo a la gallega" for karaage (about 0.1).
+    static let corroborationThreshold = 0.4
+
+    /// Cheap lexical check that the model's pick really is the dish on this line.
+    static func corroborates(line: String, dish: PackDish) -> Bool {
+        let l = bigrams(Normalizer.fold(line))
+        guard !l.isEmpty else { return false }
+        return (dish.names + [dish.romaji].compactMap { $0 }).contains { name in
+            let n = bigrams(Normalizer.fold(name))
+            guard !n.isEmpty else { return false }
+            return 2 * Double(l.intersection(n).count) / Double(l.count + n.count) >= corroborationThreshold
+        }
+    }
+
+    private static func bigrams(_ s: String) -> Set<String> {
+        let c = Array(s.filter { !$0.isWhitespace })
+        guard c.count >= 2 else { return c.isEmpty ? [] : [String(c)] }
+        return Set((0..<(c.count - 1)).map { String(c[$0...$0 + 1]) })
     }
 
     // MARK: Helpers

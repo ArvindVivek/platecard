@@ -65,7 +65,7 @@ struct ResultRow: View {
                             .foregroundStyle(.secondary)
                     }
                 } else {
-                    Text("Unknown dish").font(.subheadline).foregroundStyle(.secondary)
+                    Text("No translation").font(.subheadline).foregroundStyle(.secondary)
                 }
             }
             VerdictChip(verdict: row.verdict, noneCopy: noneCopy)

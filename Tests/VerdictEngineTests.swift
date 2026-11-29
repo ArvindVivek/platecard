@@ -125,14 +125,77 @@ final class UpgradeOnlyMergeTests: XCTestCase {
         XCTAssertEqual(merged.gloss, rules.gloss, "the pack's English name beats the model's")
     }
 
-    func testUnknownKeepsAskAndOnlyAddsAGloss() {
+    /// Spec change (team lead, 2026-11-28): the model never supplies a dish name on its own.
+    /// An "unknown" pick leaves the line untranslated.
+    func testUnknownKeepsAskAndAddsNoName() {
         let rules = ja.evaluate(line: "店長の気まぐれ", profile: profile)
         let merged = ja.merge(rules, model: ModelLineMatch(dishId: "unknown", englishName: "chef's special"),
                               candidates: ["karaage"], route: .onDevice, profile: profile)
         XCTAssertEqual(merged.verdict, .ask)
         XCTAssertEqual(merged.reasons, rules.reasons)
-        XCTAssertEqual(merged.gloss, "chef's special")
+        XCTAssertNil(merged.gloss)
+        XCTAssertNil(merged.dish)
+    }
+
+    // MARK: Dish identity (language gate and lexical check)
+
+    /// Recorded app run: on-device model matched every Spanish line to a Japanese dish
+    /// ("Pulpo a la gallega" -> karaage, "Japanese fried chicken").
+    func testPulpoAgainstJapanPackGetsNoTranslation() throws {
+        let run = try TestData.recordedMatches("app-match-ja-pack-ios27.2-sim.json")
+        let pulpo = try XCTUnwrap(run.items.first { $0.line == "Pulpo a la gallega" })
+        XCTAssertEqual(pulpo.dishId, "karaage")
+        XCTAssertFalse(ja.fits(pulpo.line))
+        let rules = ja.evaluate(line: pulpo.line, profile: profile)
+        XCTAssertNil(rules.gloss)
+        XCTAssertNil(rules.dish)
+        let merged = ja.merge(rules, model: ModelLineMatch(dishId: pulpo.dishId, englishName: pulpo.englishName),
+                              candidates: [pulpo.dishId], route: .onDevice, profile: profile)
+        XCTAssertNil(merged.gloss, "no wrong dish name")
+        XCTAssertNil(merged.dish)
+        XCTAssertEqual(merged.reasons, rules.reasons, "a dish from another language adds nothing")
+        XCTAssertEqual(merged.verdict, rules.verdict)
+    }
+
+    /// Every recorded cross-language pick: no name, no identity, no new reasons, verdict unchanged.
+    func testNoRecordedCrossLanguagePickGivesAnIdentity() throws {
+        let run = try TestData.recordedMatches("app-match-ja-pack-ios27.2-sim.json")
+        XCTAssertEqual(run.items.count, 6)
+        for item in run.items {
+            let rules = ja.evaluate(line: item.line, profile: profile)
+            let m = ja.merge(rules, model: ModelLineMatch(dishId: item.dishId, englishName: item.englishName),
+                             candidates: [item.dishId], route: .onDevice, profile: profile)
+            XCTAssertNil(m.gloss, item.line)
+            XCTAssertNil(m.dish, item.line)
+            XCTAssertEqual(m.reasons, rules.reasons, item.line)
+        }
+    }
+
+    func testSameLanguageUnrelatedPickAddsAskButNoName() {
+        let rules = ja.evaluate(line: "店長の気まぐれ", profile: profile)
+        let merged = ja.merge(rules, model: ModelLineMatch(dishId: "chawanmushi", englishName: "egg custard"),
+                              candidates: ["chawanmushi"], route: .onDevice, profile: profile)
+        XCTAssertNil(merged.gloss)
+        XCTAssertNil(merged.dish)
+        XCTAssertEqual(merged.verdict, .ask, "an unconfirmed pick may add caution, capped at ASK")
+        XCTAssertTrue(merged.reasons.contains { $0.source == .modelMatch && $0.allergen == .egg })
+        XCTAssertFalse(merged.reasons.contains { $0.evidence.contains("custard") }, "no dish identity in reasons")
+    }
+
+    func testCorroboratedPickGetsThePackName() {
+        let rules = ja.evaluate(line: "茶わんむし風", profile: profile)
+        let merged = ja.merge(rules, model: ModelLineMatch(dishId: "chawanmushi", englishName: "whatever"),
+                              candidates: ["chawanmushi"], route: .onDevice, profile: profile)
+        XCTAssertEqual(merged.dish?.id, "chawanmushi")
+        XCTAssertEqual(merged.gloss, TestData.ja.dishes.first { $0.id == "chawanmushi" }?.en)
         XCTAssertTrue(merged.glossIsSuggested)
+    }
+
+    func testLanguageGate() {
+        XCTAssertTrue(ja.fits("海老天ぷら"))
+        XCTAssertFalse(ja.fits("Gambas al ajillo"))
+        XCTAssertTrue(TestData.esEngine.fits("Gambas al ajillo"))
+        XCTAssertFalse(TestData.esEngine.fits("海老天ぷら"))
     }
 
     func testInventedIdIsIgnored() {

@@ -32,6 +32,13 @@ enum TestData {
         try JSONDecoder().decode(RecordedRun.self, from: Data(contentsOf: fixtureURL("model-outputs/\(name)")))
     }
 
+    struct RecordedMatch: Decodable { let line: String; let dishId: String; let englishName: String }
+    struct RecordedMatchRun: Decodable { let source: String; let items: [RecordedMatch] }
+
+    static func recordedMatches(_ name: String) throws -> RecordedMatchRun {
+        try JSONDecoder().decode(RecordedMatchRun.self, from: Data(contentsOf: fixtureURL("model-outputs/\(name)")))
+    }
+
     /// Japanese lines go to the Japan pack and Latin lines to the Spain pack, as a traveler would switch.
     static func engine(for line: String) -> VerdictEngine {
         Normalizer.isCJK(line) ? jaEngine : esEngine
