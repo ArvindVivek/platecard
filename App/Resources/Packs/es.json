@@ -1,0 +1,762 @@
+{
+  "id": "es",
+  "lang": "es",
+  "version": 1,
+  "updated": "2026-11-28",
+  "country": "Spain",
+  "headings": [
+    "menú del día",
+    "menu del dia",
+    "carta",
+    "tapas",
+    "raciones",
+    "postres",
+    "bebidas",
+    "entrantes",
+    "primeros",
+    "segundos",
+    "platos principales",
+    "ensaladas",
+    "especialidades",
+    "sugerencias",
+    "vinos",
+    "pinchos"
+  ],
+  "phrases": {
+    "contains": "¿Este plato lleva {allergen}?",
+    "sharedOil": "¿Se cocina este plato en el mismo aceite o freidora que algo con {allergen}?",
+    "without": "¿Se puede preparar este plato sin {allergen}?",
+    "yes": "Sí",
+    "no": "No",
+    "unsure": "No lo sé",
+    "allergenNames": {
+      "gluten": "gluten",
+      "wheat": "trigo",
+      "crustacean": "crustáceos (gambas, cangrejo)",
+      "mollusc": "moluscos (pulpo, calamar, mejillones)",
+      "egg": "huevo",
+      "fish": "pescado",
+      "peanut": "cacahuetes",
+      "soy": "soja",
+      "milk": "leche y lácteos",
+      "treeNut": "frutos secos (nueces, almendras)",
+      "celery": "apio",
+      "mustard": "mostaza",
+      "sesame": "sésamo",
+      "sulfite": "sulfitos",
+      "lupin": "altramuces"
+    }
+  },
+  "dishes": [
+    {
+      "id": "gambas-al-ajillo",
+      "names": [
+        "Gambas al ajillo",
+        "gambas al ajillo"
+      ],
+      "romaji": null,
+      "en": "Garlic shrimp in olive oil",
+      "contains": [
+        "crustacean"
+      ],
+      "often": [
+        "sulfite",
+        "wheat"
+      ],
+      "noteEn": "Often finished with white wine or sherry, and some kitchens add flour or bread to thicken the oil."
+    },
+    {
+      "id": "tortilla-espanola",
+      "names": [
+        "Tortilla española",
+        "tortilla espanola",
+        "Tortilla de patatas",
+        "tortilla de patata"
+      ],
+      "romaji": null,
+      "en": "Spanish potato omelet",
+      "contains": [
+        "egg"
+      ],
+      "often": [
+        "milk"
+      ],
+      "noteEn": "Some kitchens add milk or cheese to the egg mix."
+    },
+    {
+      "id": "croquetas-de-jamon",
+      "names": [
+        "Croquetas de jamón",
+        "croquetas de jamon",
+        "Croquetas de jamon iberico"
+      ],
+      "romaji": null,
+      "en": "Ham croquettes",
+      "contains": [
+        "milk",
+        "wheat",
+        "egg"
+      ],
+      "often": [],
+      "noteEn": "Cooking oil is shared with other fried items, so ask about cross-contact."
+    },
+    {
+      "id": "pulpo-a-la-gallega",
+      "names": [
+        "Pulpo a la gallega",
+        "pulpo a la gallega",
+        "Pulpo á feira",
+        "pulpo a feira"
+      ],
+      "romaji": null,
+      "en": "Galician-style octopus",
+      "contains": [
+        "mollusc"
+      ],
+      "often": [],
+      "noteEn": "Usually just octopus, potato, paprika and olive oil, but ask about shared pots."
+    },
+    {
+      "id": "ensalada-con-nueces",
+      "names": [
+        "Ensalada con nueces",
+        "ensalada con nueces",
+        "Ensalada de nueces"
+      ],
+      "romaji": null,
+      "en": "Salad with walnuts",
+      "contains": [
+        "treeNut"
+      ],
+      "often": [
+        "milk",
+        "mustard",
+        "sulfite"
+      ],
+      "noteEn": "Often includes cheese or a dairy dressing, a mustard vinaigrette, and vinegar or wine that can contain sulfites."
+    },
+    {
+      "id": "flan-de-huevo",
+      "names": [
+        "Flan de huevo",
+        "flan de huevo",
+        "Flan casero"
+      ],
+      "romaji": null,
+      "en": "Egg custard with caramel",
+      "contains": [
+        "egg",
+        "milk"
+      ],
+      "often": [],
+      "noteEn": "Cooking oil is not involved, but ask about toppings such as whipped cream or nuts."
+    },
+    {
+      "id": "paella-de-marisco",
+      "names": [
+        "Paella de marisco",
+        "paella de marisco",
+        "Paella marinera"
+      ],
+      "romaji": null,
+      "en": "Seafood paella",
+      "contains": [
+        "crustacean",
+        "mollusc"
+      ],
+      "often": [
+        "fish",
+        "sulfite",
+        "celery"
+      ],
+      "noteEn": "The stock is often made from fish, with white wine and celery in the sofrito."
+    },
+    {
+      "id": "paella-valenciana",
+      "names": [
+        "Paella valenciana",
+        "paella valenciana"
+      ],
+      "romaji": null,
+      "en": "Valencian paella with chicken and rabbit",
+      "contains": [],
+      "often": [
+        "sulfite",
+        "celery",
+        "crustacean",
+        "mollusc",
+        "fish"
+      ],
+      "noteEn": "The stock and sofrito may include celery or wine, and the same pan can be shared with seafood paella."
+    },
+    {
+      "id": "gazpacho",
+      "names": [
+        "Gazpacho",
+        "gazpacho andaluz"
+      ],
+      "romaji": null,
+      "en": "Cold tomato soup",
+      "contains": [],
+      "often": [
+        "wheat",
+        "sulfite"
+      ],
+      "noteEn": "Traditionally thickened with bread and seasoned with vinegar, which can contain sulfites."
+    },
+    {
+      "id": "salmorejo",
+      "names": [
+        "Salmorejo",
+        "salmorejo cordobés",
+        "salmorejo cordobes"
+      ],
+      "romaji": null,
+      "en": "Thick cold tomato soup",
+      "contains": [
+        "wheat"
+      ],
+      "often": [
+        "egg",
+        "sulfite"
+      ],
+      "noteEn": "Usually topped with hard-boiled egg, and the vinegar can contain sulfites."
+    },
+    {
+      "id": "patatas-bravas",
+      "names": [
+        "Patatas bravas",
+        "patatas bravas"
+      ],
+      "romaji": null,
+      "en": "Fried potatoes with spicy sauce",
+      "contains": [],
+      "often": [
+        "egg",
+        "wheat",
+        "mustard",
+        "sulfite"
+      ],
+      "noteEn": "Often served with an aioli that contains egg, the sauce may be thickened with flour, and the fryer is shared with breaded foods."
+    },
+    {
+      "id": "calamares-a-la-romana",
+      "names": [
+        "Calamares a la romana",
+        "calamares a la romana",
+        "Calamares fritos"
+      ],
+      "romaji": null,
+      "en": "Battered fried squid rings",
+      "contains": [
+        "mollusc",
+        "wheat",
+        "egg"
+      ],
+      "often": [
+        "milk"
+      ],
+      "noteEn": "The batter sometimes includes milk, and the fryer is shared with other seafood."
+    },
+    {
+      "id": "boquerones-en-vinagre",
+      "names": [
+        "Boquerones en vinagre",
+        "boquerones en vinagre"
+      ],
+      "romaji": null,
+      "en": "Marinated white anchovies",
+      "contains": [
+        "fish"
+      ],
+      "often": [
+        "sulfite"
+      ],
+      "noteEn": "The vinegar marinade can contain sulfites."
+    },
+    {
+      "id": "albondigas",
+      "names": [
+        "Albóndigas",
+        "albondigas",
+        "Albóndigas en salsa",
+        "albondigas en salsa"
+      ],
+      "romaji": null,
+      "en": "Meatballs in sauce",
+      "contains": [
+        "wheat",
+        "egg"
+      ],
+      "often": [
+        "milk",
+        "celery",
+        "sulfite",
+        "soy"
+      ],
+      "noteEn": "The meatballs are bound with bread (sometimes soaked in milk), and the sauce often has wine, celery, or stock cubes with soy."
+    },
+    {
+      "id": "sopa-de-ajo",
+      "names": [
+        "Sopa de ajo",
+        "sopa de ajo",
+        "Sopa castellana"
+      ],
+      "romaji": null,
+      "en": "Garlic soup",
+      "contains": [
+        "wheat"
+      ],
+      "often": [
+        "egg",
+        "sulfite"
+      ],
+      "noteEn": "Made with bread, usually with a poached egg, and the stock or vinegar may contain sulfites."
+    },
+    {
+      "id": "fabada-asturiana",
+      "names": [
+        "Fabada asturiana",
+        "fabada asturiana",
+        "Fabada"
+      ],
+      "romaji": null,
+      "en": "Asturian bean stew",
+      "contains": [],
+      "often": [
+        "celery",
+        "sulfite",
+        "wheat"
+      ],
+      "noteEn": "Cooked with chorizo and stock that may include celery, and chorizo may contain additives with wheat or sulfites."
+    },
+    {
+      "id": "cocido-madrileno",
+      "names": [
+        "Cocido madrileño",
+        "cocido madrileno",
+        "Cocido"
+      ],
+      "romaji": null,
+      "en": "Madrid chickpea stew",
+      "contains": [],
+      "often": [
+        "wheat",
+        "celery",
+        "fish"
+      ],
+      "noteEn": "Often served with a noodle soup first, and the broth may contain celery or fish stock."
+    },
+    {
+      "id": "empanada-gallega",
+      "names": [
+        "Empanada gallega",
+        "empanada gallega",
+        "Empanada"
+      ],
+      "romaji": null,
+      "en": "Galician savory pie",
+      "contains": [
+        "wheat"
+      ],
+      "often": [
+        "egg",
+        "fish",
+        "milk"
+      ],
+      "noteEn": "The filling is often tuna or sardines, the dough or glaze may include egg, and some doughs use butter."
+    },
+    {
+      "id": "pan-con-tomate",
+      "names": [
+        "Pan con tomate",
+        "pan con tomate",
+        "Pa amb tomàquet"
+      ],
+      "romaji": null,
+      "en": "Bread with tomato",
+      "contains": [
+        "wheat"
+      ],
+      "often": [
+        "sesame"
+      ],
+      "noteEn": "Some breads are topped with sesame seeds."
+    },
+    {
+      "id": "ensaladilla-rusa",
+      "names": [
+        "Ensaladilla rusa",
+        "ensaladilla rusa"
+      ],
+      "romaji": null,
+      "en": "Russian potato salad",
+      "contains": [
+        "egg",
+        "fish"
+      ],
+      "often": [
+        "mustard",
+        "sulfite"
+      ],
+      "noteEn": "The mayonnaise may contain mustard, and vinegar can contain sulfites."
+    },
+    {
+      "id": "huevos-rotos",
+      "names": [
+        "Huevos rotos",
+        "huevos rotos",
+        "Huevos rotos con jamón",
+        "huevos rotos con jamon"
+      ],
+      "romaji": null,
+      "en": "Fried eggs over potatoes",
+      "contains": [
+        "egg"
+      ],
+      "often": [
+        "wheat",
+        "sulfite"
+      ],
+      "noteEn": "The potatoes are fried in a shared fryer, and the ham or sauces may contain additives."
+    },
+    {
+      "id": "merluza-a-la-vasca",
+      "names": [
+        "Merluza a la vasca",
+        "merluza a la vasca",
+        "Merluza en salsa verde"
+      ],
+      "romaji": null,
+      "en": "Hake in green sauce",
+      "contains": [
+        "fish"
+      ],
+      "often": [
+        "wheat",
+        "mollusc",
+        "sulfite"
+      ],
+      "noteEn": "The sauce is often thickened with flour, includes clams, and uses white wine."
+    },
+    {
+      "id": "bacalao-al-pil-pil",
+      "names": [
+        "Bacalao al pil pil",
+        "bacalao al pil-pil",
+        "Bacalao al pilpil"
+      ],
+      "romaji": null,
+      "en": "Cod in garlic oil sauce",
+      "contains": [
+        "fish"
+      ],
+      "often": [
+        "wheat"
+      ],
+      "noteEn": "The fish is sometimes dusted in flour, and the sauce may be stabilized with other ingredients."
+    },
+    {
+      "id": "sardinas-a-la-plancha",
+      "names": [
+        "Sardinas a la plancha",
+        "sardinas a la plancha",
+        "Sardinas asadas"
+      ],
+      "romaji": null,
+      "en": "Grilled sardines",
+      "contains": [
+        "fish"
+      ],
+      "often": [],
+      "noteEn": "The griddle is shared with other seafood, so ask about cross-contact."
+    },
+    {
+      "id": "pescaito-frito",
+      "names": [
+        "Pescaíto frito",
+        "pescaito frito",
+        "Fritura de pescado",
+        "fritura de pescado"
+      ],
+      "romaji": null,
+      "en": "Mixed fried fish",
+      "contains": [
+        "fish",
+        "wheat"
+      ],
+      "often": [
+        "egg",
+        "mollusc",
+        "crustacean"
+      ],
+      "noteEn": "The platter often includes squid and shrimp, and the batter may include egg."
+    },
+    {
+      "id": "chipirones-en-su-tinta",
+      "names": [
+        "Chipirones en su tinta",
+        "chipirones en su tinta"
+      ],
+      "romaji": null,
+      "en": "Baby squid in ink sauce",
+      "contains": [
+        "mollusc"
+      ],
+      "often": [
+        "wheat",
+        "fish",
+        "sulfite"
+      ],
+      "noteEn": "The sauce is often thickened with flour, uses fish stock, and includes wine."
+    },
+    {
+      "id": "zarzuela-de-mariscos",
+      "names": [
+        "Zarzuela de mariscos",
+        "zarzuela de mariscos",
+        "Zarzuela"
+      ],
+      "romaji": null,
+      "en": "Seafood stew",
+      "contains": [
+        "crustacean",
+        "mollusc",
+        "fish"
+      ],
+      "often": [
+        "wheat",
+        "sulfite",
+        "celery",
+        "treeNut"
+      ],
+      "noteEn": "The sauce often has a nut-based picada (almonds), wine, celery, and flour thickener."
+    },
+    {
+      "id": "almejas-a-la-marinera",
+      "names": [
+        "Almejas a la marinera",
+        "almejas a la marinera"
+      ],
+      "romaji": null,
+      "en": "Clams in white wine sauce",
+      "contains": [
+        "mollusc"
+      ],
+      "often": [
+        "wheat",
+        "sulfite",
+        "fish"
+      ],
+      "noteEn": "The sauce is thickened with flour, made with wine, and may use fish stock."
+    },
+    {
+      "id": "churros-con-chocolate",
+      "names": [
+        "Churros con chocolate",
+        "churros con chocolate",
+        "Churros"
+      ],
+      "romaji": null,
+      "en": "Fried dough with hot chocolate",
+      "contains": [
+        "wheat"
+      ],
+      "often": [
+        "egg",
+        "milk",
+        "soy"
+      ],
+      "noteEn": "Some dough includes egg, the chocolate contains milk and soy lecithin, and the fryer is shared."
+    },
+    {
+      "id": "crema-catalana",
+      "names": [
+        "Crema catalana",
+        "crema catalana"
+      ],
+      "romaji": null,
+      "en": "Catalan custard",
+      "contains": [
+        "egg",
+        "milk"
+      ],
+      "often": [
+        "wheat"
+      ],
+      "noteEn": "Some recipes thicken the custard with flour or cornstarch (wheat-based)."
+    },
+    {
+      "id": "tarta-de-santiago",
+      "names": [
+        "Tarta de Santiago",
+        "tarta de santiago"
+      ],
+      "romaji": null,
+      "en": "Almond cake",
+      "contains": [
+        "treeNut",
+        "egg"
+      ],
+      "often": [
+        "wheat",
+        "milk"
+      ],
+      "noteEn": "Traditionally made without flour, but some recipes add it, and the base or dusting may include butter or milk."
+    },
+    {
+      "id": "arroz-con-leche",
+      "names": [
+        "Arroz con leche",
+        "arroz con leche"
+      ],
+      "romaji": null,
+      "en": "Rice pudding",
+      "contains": [
+        "milk"
+      ],
+      "often": [
+        "egg"
+      ],
+      "noteEn": "Some recipes add egg yolk."
+    },
+    {
+      "id": "natillas",
+      "names": [
+        "Natillas",
+        "natillas"
+      ],
+      "romaji": null,
+      "en": "Spanish custard",
+      "contains": [
+        "milk",
+        "egg"
+      ],
+      "often": [
+        "wheat"
+      ],
+      "noteEn": "Some recipes thicken with flour or cookies on top."
+    },
+    {
+      "id": "turron",
+      "names": [
+        "Turrón",
+        "turron",
+        "Turron de Jijona",
+        "turron de alicante"
+      ],
+      "romaji": null,
+      "en": "Almond nougat",
+      "contains": [
+        "treeNut"
+      ],
+      "often": [
+        "egg",
+        "sesame",
+        "soy",
+        "peanut"
+      ],
+      "noteEn": "Made with egg white, wafer layers, and often sesame, and factories may also process peanuts and soy."
+    },
+    {
+      "id": "migas",
+      "names": [
+        "Migas",
+        "migas",
+        "Migas extremeñas",
+        "migas extremenas"
+      ],
+      "romaji": null,
+      "en": "Fried breadcrumbs with sausage",
+      "contains": [
+        "wheat"
+      ],
+      "often": [
+        "egg",
+        "sulfite"
+      ],
+      "noteEn": "Often served with a fried egg, and the chorizo or wine may contain sulfites."
+    },
+    {
+      "id": "callos-a-la-madrilena",
+      "names": [
+        "Callos a la madrileña",
+        "callos a la madrilena",
+        "Callos"
+      ],
+      "romaji": null,
+      "en": "Madrid-style tripe stew",
+      "contains": [],
+      "often": [
+        "wheat",
+        "celery",
+        "sulfite"
+      ],
+      "noteEn": "Sauce may be thickened with flour, with celery in the base and wine."
+    },
+    {
+      "id": "pollo-al-ajillo",
+      "names": [
+        "Pollo al ajillo",
+        "pollo al ajillo"
+      ],
+      "romaji": null,
+      "en": "Garlic chicken",
+      "contains": [],
+      "often": [
+        "sulfite",
+        "wheat"
+      ],
+      "noteEn": "Often cooked with white wine or sherry, and the chicken may be dusted in flour."
+    },
+    {
+      "id": "sangria",
+      "names": [
+        "Sangría",
+        "sangria"
+      ],
+      "romaji": null,
+      "en": "Wine and fruit punch",
+      "contains": [
+        "sulfite"
+      ],
+      "often": [],
+      "noteEn": ""
+    },
+    {
+      "id": "queso-manchego",
+      "names": [
+        "Queso manchego",
+        "queso manchego",
+        "Tabla de quesos",
+        "tabla de quesos"
+      ],
+      "romaji": null,
+      "en": "Manchego cheese",
+      "contains": [
+        "milk"
+      ],
+      "often": [],
+      "noteEn": "Served with quince paste or nuts, so ask about the accompaniments."
+    },
+    {
+      "id": "mejillones-al-vapor",
+      "names": [
+        "Mejillones al vapor",
+        "mejillones al vapor",
+        "Mejillones a la marinera"
+      ],
+      "romaji": null,
+      "en": "Steamed mussels",
+      "contains": [
+        "mollusc"
+      ],
+      "often": [
+        "sulfite",
+        "milk"
+      ],
+      "noteEn": "Often steamed in white wine, and some sauces add butter or cream."
+    }
+  ]
+}

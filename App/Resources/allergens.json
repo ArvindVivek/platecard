@@ -1,0 +1,9733 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "term": "海老",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "shrimp"
+    },
+    {
+      "term": "えび",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "shrimp"
+    },
+    {
+      "term": "エビ",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "shrimp"
+    },
+    {
+      "term": "蝦",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "shrimp"
+    },
+    {
+      "term": "蟹",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "crab"
+    },
+    {
+      "term": "かに",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "crab"
+    },
+    {
+      "term": "カニ",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "crab"
+    },
+    {
+      "term": "車海老",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "prawn"
+    },
+    {
+      "term": "甘海老",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sweet shrimp"
+    },
+    {
+      "term": "伊勢海老",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "spiny lobster"
+    },
+    {
+      "term": "桜海老",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sakura shrimp"
+    },
+    {
+      "term": "オマール",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "lobster"
+    },
+    {
+      "term": "シュリンプ",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "shrimp"
+    },
+    {
+      "term": "ロブスター",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "lobster"
+    },
+    {
+      "term": "かにみそ",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "crab innards"
+    },
+    {
+      "term": "カニカマ",
+      "lang": "ja",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "imitation crab"
+    },
+    {
+      "term": "烏賊",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "squid"
+    },
+    {
+      "term": "いか",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "squid"
+    },
+    {
+      "term": "イカ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "squid"
+    },
+    {
+      "term": "蛸",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "octopus"
+    },
+    {
+      "term": "たこ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "octopus"
+    },
+    {
+      "term": "タコ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "octopus"
+    },
+    {
+      "term": "貝",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "shellfish (mollusc)"
+    },
+    {
+      "term": "帆立",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "scallop"
+    },
+    {
+      "term": "ほたて",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "scallop"
+    },
+    {
+      "term": "ホタテ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "scallop"
+    },
+    {
+      "term": "牡蠣",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "oyster"
+    },
+    {
+      "term": "オイスター",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "oyster"
+    },
+    {
+      "term": "あさり",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "clam"
+    },
+    {
+      "term": "アサリ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "clam"
+    },
+    {
+      "term": "蛤",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "clam"
+    },
+    {
+      "term": "はまぐり",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "clam"
+    },
+    {
+      "term": "しじみ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "freshwater clam"
+    },
+    {
+      "term": "シジミ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "freshwater clam"
+    },
+    {
+      "term": "鮑",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "abalone"
+    },
+    {
+      "term": "あわび",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "abalone"
+    },
+    {
+      "term": "アワビ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "abalone"
+    },
+    {
+      "term": "さざえ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "turban shell"
+    },
+    {
+      "term": "サザエ",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "turban shell"
+    },
+    {
+      "term": "ムール",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "mussel"
+    },
+    {
+      "term": "イカ墨",
+      "lang": "ja",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "squid ink"
+    },
+    {
+      "term": "卵",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "egg"
+    },
+    {
+      "term": "玉子",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "egg"
+    },
+    {
+      "term": "たまご",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "egg"
+    },
+    {
+      "term": "タマゴ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "egg"
+    },
+    {
+      "term": "エッグ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "egg"
+    },
+    {
+      "term": "オムレツ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "omelet"
+    },
+    {
+      "term": "卵黄",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "egg yolk"
+    },
+    {
+      "term": "卵白",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "egg white"
+    },
+    {
+      "term": "マヨネーズ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "mayonnaise (egg)"
+    },
+    {
+      "term": "オムライス",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "omelet rice"
+    },
+    {
+      "term": "親子丼",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "chicken and egg bowl"
+    },
+    {
+      "term": "卵焼き",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "rolled omelet"
+    },
+    {
+      "term": "ラーメン",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "ramen noodles"
+    },
+    {
+      "term": "プリン",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "custard pudding"
+    },
+    {
+      "term": "ケーキ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "cake"
+    },
+    {
+      "term": "メレンゲ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "meringue"
+    },
+    {
+      "term": "豆腐",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "tofu"
+    },
+    {
+      "term": "とうふ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "tofu"
+    },
+    {
+      "term": "味噌",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "miso"
+    },
+    {
+      "term": "みそ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "miso"
+    },
+    {
+      "term": "ミソ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "miso"
+    },
+    {
+      "term": "醤油",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soy sauce"
+    },
+    {
+      "term": "しょうゆ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soy sauce"
+    },
+    {
+      "term": "しょう油",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soy sauce"
+    },
+    {
+      "term": "大豆",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soybean"
+    },
+    {
+      "term": "だいず",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soybean"
+    },
+    {
+      "term": "納豆",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "natto"
+    },
+    {
+      "term": "なっとう",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "natto"
+    },
+    {
+      "term": "豆乳",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soy milk"
+    },
+    {
+      "term": "枝豆",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "edamame"
+    },
+    {
+      "term": "えだまめ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "edamame"
+    },
+    {
+      "term": "きなこ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soybean flour"
+    },
+    {
+      "term": "黄粉",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soybean flour"
+    },
+    {
+      "term": "油揚げ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fried tofu"
+    },
+    {
+      "term": "厚揚げ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "thick fried tofu"
+    },
+    {
+      "term": "おから",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soy pulp"
+    },
+    {
+      "term": "ソイ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "soy"
+    },
+    {
+      "term": "テンペ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "tempeh"
+    },
+    {
+      "term": "照り焼き",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "teriyaki (soy sauce)"
+    },
+    {
+      "term": "テリヤキ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "teriyaki (soy sauce)"
+    },
+    {
+      "term": "すき焼き",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "sukiyaki"
+    },
+    {
+      "term": "ポン酢",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "ponzu"
+    },
+    {
+      "term": "めんつゆ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "noodle sauce"
+    },
+    {
+      "term": "たれ",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "sauce"
+    },
+    {
+      "term": "味噌汁",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "miso soup"
+    },
+    {
+      "term": "焼き鳥",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "yakitori"
+    },
+    {
+      "term": "ウスターソース",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "Worcestershire sauce"
+    },
+    {
+      "term": "醤油ラーメン",
+      "lang": "ja",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "soy sauce ramen"
+    },
+    {
+      "term": "醤油",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "soy sauce (usually contains wheat)"
+    },
+    {
+      "term": "しょうゆ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "soy sauce (usually contains wheat)"
+    },
+    {
+      "term": "しょう油",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "soy sauce (usually contains wheat)"
+    },
+    {
+      "term": "ポン酢",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "ponzu (contains soy sauce)"
+    },
+    {
+      "term": "めんつゆ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "noodle sauce (contains soy sauce)"
+    },
+    {
+      "term": "照り焼き",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "teriyaki (soy sauce)"
+    },
+    {
+      "term": "味噌ラーメン",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "miso ramen"
+    },
+    {
+      "term": "小麦",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "wheat"
+    },
+    {
+      "term": "こむぎ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "wheat"
+    },
+    {
+      "term": "コムギ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "wheat"
+    },
+    {
+      "term": "小麦粉",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "wheat flour"
+    },
+    {
+      "term": "うどん",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "udon noodles"
+    },
+    {
+      "term": "ウドン",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "udon noodles"
+    },
+    {
+      "term": "パン粉",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "breadcrumbs"
+    },
+    {
+      "term": "食パン",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "bread"
+    },
+    {
+      "term": "パスタ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "pasta"
+    },
+    {
+      "term": "スパゲッティ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "spaghetti"
+    },
+    {
+      "term": "スパゲティ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "spaghetti"
+    },
+    {
+      "term": "そうめん",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "somen noodles"
+    },
+    {
+      "term": "素麺",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "somen noodles"
+    },
+    {
+      "term": "中華麺",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "wheat noodles"
+    },
+    {
+      "term": "ラーメン",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "ramen noodles"
+    },
+    {
+      "term": "餃子",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "gyoza dumpling"
+    },
+    {
+      "term": "ぎょうざ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "gyoza dumpling"
+    },
+    {
+      "term": "ギョーザ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "gyoza dumpling"
+    },
+    {
+      "term": "ピザ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "pizza"
+    },
+    {
+      "term": "饅頭",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "steamed bun"
+    },
+    {
+      "term": "まんじゅう",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "steamed bun"
+    },
+    {
+      "term": "大麦",
+      "lang": "ja",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "barley"
+    },
+    {
+      "term": "おおむぎ",
+      "lang": "ja",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "barley"
+    },
+    {
+      "term": "ライ麦",
+      "lang": "ja",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "rye"
+    },
+    {
+      "term": "麦茶",
+      "lang": "ja",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "barley tea"
+    },
+    {
+      "term": "麦芽",
+      "lang": "ja",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "malt"
+    },
+    {
+      "term": "ビール",
+      "lang": "ja",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "beer"
+    },
+    {
+      "term": "麦味噌",
+      "lang": "ja",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "barley miso"
+    },
+    {
+      "term": "天ぷら",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "tempura"
+    },
+    {
+      "term": "てんぷら",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "tempura"
+    },
+    {
+      "term": "天麩羅",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "tempura"
+    },
+    {
+      "term": "テンプラ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "tempura"
+    },
+    {
+      "term": "唐揚げ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "fried chicken (karaage)"
+    },
+    {
+      "term": "から揚げ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "fried chicken (karaage)"
+    },
+    {
+      "term": "からあげ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "fried chicken (karaage)"
+    },
+    {
+      "term": "唐揚",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "fried chicken (karaage)"
+    },
+    {
+      "term": "揚げ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "deep-fried"
+    },
+    {
+      "term": "フライ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "breaded and fried"
+    },
+    {
+      "term": "カツ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "breaded cutlet"
+    },
+    {
+      "term": "とんかつ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "pork cutlet"
+    },
+    {
+      "term": "お好み焼き",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "okonomiyaki"
+    },
+    {
+      "term": "たこ焼き",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "takoyaki"
+    },
+    {
+      "term": "焼きそば",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "fried noodles"
+    },
+    {
+      "term": "麺",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "noodles"
+    },
+    {
+      "term": "コロッケ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "croquette"
+    },
+    {
+      "term": "グラタン",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "gratin"
+    },
+    {
+      "term": "シチュー",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "stew"
+    },
+    {
+      "term": "カレー",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "curry (roux contains flour)"
+    },
+    {
+      "term": "ルー",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "roux"
+    },
+    {
+      "term": "パン",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "bread"
+    },
+    {
+      "term": "ケーキ",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "cake"
+    },
+    {
+      "term": "クッキー",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "cookie"
+    },
+    {
+      "term": "餃子",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "gyoza dumpling"
+    },
+    {
+      "term": "春巻",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "spring roll"
+    },
+    {
+      "term": "春巻き",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "spring roll"
+    },
+    {
+      "term": "衣",
+      "lang": "ja",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "batter coating"
+    },
+    {
+      "term": "天ぷら",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "tempura batter"
+    },
+    {
+      "term": "てんぷら",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "tempura batter"
+    },
+    {
+      "term": "天麩羅",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "tempura batter"
+    },
+    {
+      "term": "フライ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "breaded and fried (egg wash)"
+    },
+    {
+      "term": "カツ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "breaded cutlet (egg wash)"
+    },
+    {
+      "term": "とんかつ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "pork cutlet (egg wash)"
+    },
+    {
+      "term": "お好み焼き",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "okonomiyaki"
+    },
+    {
+      "term": "たこ焼き",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "takoyaki"
+    },
+    {
+      "term": "茶碗蒸し",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "steamed egg custard"
+    },
+    {
+      "term": "ちゃわんむし",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "steamed egg custard"
+    },
+    {
+      "term": "コロッケ",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "croquette"
+    },
+    {
+      "term": "衣",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "batter coating"
+    },
+    {
+      "term": "カスタード",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "custard"
+    },
+    {
+      "term": "アイスクリーム",
+      "lang": "ja",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "ice cream"
+    },
+    {
+      "term": "出汁",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "dashi (usually bonito or kelp stock)"
+    },
+    {
+      "term": "だし",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "dashi (usually bonito stock)"
+    },
+    {
+      "term": "ダシ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "dashi (usually bonito stock)"
+    },
+    {
+      "term": "茶碗蒸し",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "steamed egg custard (dashi)"
+    },
+    {
+      "term": "ちゃわんむし",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "steamed egg custard (dashi)"
+    },
+    {
+      "term": "煮干し",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "dried sardines"
+    },
+    {
+      "term": "にぼし",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "dried sardines"
+    },
+    {
+      "term": "ウスターソース",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "Worcestershire sauce (anchovy)"
+    },
+    {
+      "term": "めんつゆ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "noodle sauce (dashi)"
+    },
+    {
+      "term": "お好み焼き",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "okonomiyaki (bonito flakes)"
+    },
+    {
+      "term": "たこ焼き",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "takoyaki (bonito flakes)"
+    },
+    {
+      "term": "魚介",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "seafood"
+    },
+    {
+      "term": "刺身",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "sashimi"
+    },
+    {
+      "term": "寿司",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "sushi"
+    },
+    {
+      "term": "すし",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "sushi"
+    },
+    {
+      "term": "鮨",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "sushi"
+    },
+    {
+      "term": "おでん",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "oden (fish cakes)"
+    },
+    {
+      "term": "ふりかけ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "rice seasoning"
+    },
+    {
+      "term": "ポン酢",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "ponzu (bonito)"
+    },
+    {
+      "term": "味噌汁",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "miso soup (dashi)"
+    },
+    {
+      "term": "グラタン",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "gratin"
+    },
+    {
+      "term": "シチュー",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "stew"
+    },
+    {
+      "term": "カレー",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "curry (often has butter or cream)"
+    },
+    {
+      "term": "ホワイトソース",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "white sauce"
+    },
+    {
+      "term": "カルボナーラ",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "carbonara"
+    },
+    {
+      "term": "チョコレート",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "chocolate"
+    },
+    {
+      "term": "アイスクリーム",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "ice cream"
+    },
+    {
+      "term": "アイス",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "ice cream"
+    },
+    {
+      "term": "ケーキ",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "cake"
+    },
+    {
+      "term": "プリン",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "custard pudding"
+    },
+    {
+      "term": "カスタード",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "custard"
+    },
+    {
+      "term": "ピザ",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "pizza"
+    },
+    {
+      "term": "パン",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "bread (often milk)"
+    },
+    {
+      "term": "クッキー",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "cookie"
+    },
+    {
+      "term": "牛乳",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "milk"
+    },
+    {
+      "term": "乳",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "milk"
+    },
+    {
+      "term": "ミルク",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "milk"
+    },
+    {
+      "term": "チーズ",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "cheese"
+    },
+    {
+      "term": "バター",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "butter"
+    },
+    {
+      "term": "クリーム",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "cream"
+    },
+    {
+      "term": "生クリーム",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fresh cream"
+    },
+    {
+      "term": "ヨーグルト",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "yogurt"
+    },
+    {
+      "term": "練乳",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "condensed milk"
+    },
+    {
+      "term": "脱脂粉乳",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "skim milk powder"
+    },
+    {
+      "term": "乳製品",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "dairy"
+    },
+    {
+      "term": "ラクトース",
+      "lang": "ja",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "lactose"
+    },
+    {
+      "term": "魚",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fish"
+    },
+    {
+      "term": "鮭",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "salmon"
+    },
+    {
+      "term": "さけ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "salmon"
+    },
+    {
+      "term": "サケ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "salmon"
+    },
+    {
+      "term": "シャケ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "salmon"
+    },
+    {
+      "term": "鯖",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "mackerel"
+    },
+    {
+      "term": "さば",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "mackerel"
+    },
+    {
+      "term": "サバ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "mackerel"
+    },
+    {
+      "term": "鰹",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "bonito"
+    },
+    {
+      "term": "かつお",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "bonito"
+    },
+    {
+      "term": "カツオ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "bonito"
+    },
+    {
+      "term": "鰹節",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "bonito flakes"
+    },
+    {
+      "term": "かつおぶし",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "bonito flakes"
+    },
+    {
+      "term": "鮪",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "tuna"
+    },
+    {
+      "term": "まぐろ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "tuna"
+    },
+    {
+      "term": "マグロ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "tuna"
+    },
+    {
+      "term": "ツナ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "tuna"
+    },
+    {
+      "term": "鰻",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "eel"
+    },
+    {
+      "term": "うなぎ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "eel"
+    },
+    {
+      "term": "ウナギ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "eel"
+    },
+    {
+      "term": "鯛",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sea bream"
+    },
+    {
+      "term": "鯵",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "horse mackerel"
+    },
+    {
+      "term": "アジ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "horse mackerel"
+    },
+    {
+      "term": "鰯",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sardine"
+    },
+    {
+      "term": "いわし",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sardine"
+    },
+    {
+      "term": "イワシ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sardine"
+    },
+    {
+      "term": "秋刀魚",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "pacific saury"
+    },
+    {
+      "term": "さんま",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "pacific saury"
+    },
+    {
+      "term": "サンマ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "pacific saury"
+    },
+    {
+      "term": "鰤",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "yellowtail"
+    },
+    {
+      "term": "ブリ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "yellowtail"
+    },
+    {
+      "term": "鱈",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "cod"
+    },
+    {
+      "term": "タラ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "cod"
+    },
+    {
+      "term": "たらこ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "cod roe"
+    },
+    {
+      "term": "明太子",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "pollock roe"
+    },
+    {
+      "term": "いくら",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "salmon roe"
+    },
+    {
+      "term": "イクラ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "salmon roe"
+    },
+    {
+      "term": "かまぼこ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fish cake"
+    },
+    {
+      "term": "蒲鉾",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fish cake"
+    },
+    {
+      "term": "ちくわ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fish cake"
+    },
+    {
+      "term": "竹輪",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fish cake"
+    },
+    {
+      "term": "はんぺん",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fish cake"
+    },
+    {
+      "term": "ししゃも",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "smelt"
+    },
+    {
+      "term": "アンチョビ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "anchovy"
+    },
+    {
+      "term": "ひらめ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "flounder"
+    },
+    {
+      "term": "鮃",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "flounder"
+    },
+    {
+      "term": "フカヒレ",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "shark fin"
+    },
+    {
+      "term": "ナンプラー",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "fish sauce"
+    },
+    {
+      "term": "胡麻",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sesame"
+    },
+    {
+      "term": "ごま",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sesame"
+    },
+    {
+      "term": "ゴマ",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sesame"
+    },
+    {
+      "term": "セサミ",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sesame"
+    },
+    {
+      "term": "胡麻油",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sesame oil"
+    },
+    {
+      "term": "ごま油",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sesame oil"
+    },
+    {
+      "term": "ゴマ油",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sesame oil"
+    },
+    {
+      "term": "すりごま",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "ground sesame"
+    },
+    {
+      "term": "白ごま",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "white sesame"
+    },
+    {
+      "term": "黒ごま",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "black sesame"
+    },
+    {
+      "term": "胡麻だれ",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sesame sauce"
+    },
+    {
+      "term": "練りごま",
+      "lang": "ja",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sesame paste"
+    },
+    {
+      "term": "落花生",
+      "lang": "ja",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "peanut"
+    },
+    {
+      "term": "らっかせい",
+      "lang": "ja",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "peanut"
+    },
+    {
+      "term": "ピーナッツ",
+      "lang": "ja",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "peanut"
+    },
+    {
+      "term": "ピーナツ",
+      "lang": "ja",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "peanut"
+    },
+    {
+      "term": "南京豆",
+      "lang": "ja",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "peanut"
+    },
+    {
+      "term": "ピーナッツバター",
+      "lang": "ja",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "peanut butter"
+    },
+    {
+      "term": "胡桃",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "walnut"
+    },
+    {
+      "term": "くるみ",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "walnut"
+    },
+    {
+      "term": "クルミ",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "walnut"
+    },
+    {
+      "term": "アーモンド",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "almond"
+    },
+    {
+      "term": "カシューナッツ",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "cashew"
+    },
+    {
+      "term": "カシュー",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "cashew"
+    },
+    {
+      "term": "ピスタチオ",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "pistachio"
+    },
+    {
+      "term": "ヘーゼルナッツ",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "hazelnut"
+    },
+    {
+      "term": "マカダミア",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "macadamia"
+    },
+    {
+      "term": "ペカン",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "pecan"
+    },
+    {
+      "term": "ピーカン",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "pecan"
+    },
+    {
+      "term": "ブラジルナッツ",
+      "lang": "ja",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "Brazil nut"
+    },
+    {
+      "term": "ナッツ",
+      "lang": "ja",
+      "allergens": [
+        "treeNut",
+        "peanut"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "nuts"
+    },
+    {
+      "term": "木の実",
+      "lang": "ja",
+      "allergens": [
+        "treeNut",
+        "peanut"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "nuts"
+    },
+    {
+      "term": "ワイン",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "wine"
+    },
+    {
+      "term": "白ワイン",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "white wine"
+    },
+    {
+      "term": "赤ワイン",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "red wine"
+    },
+    {
+      "term": "レーズン",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "raisins"
+    },
+    {
+      "term": "干しぶどう",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "raisins"
+    },
+    {
+      "term": "ドライフルーツ",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "dried fruit"
+    },
+    {
+      "term": "かんぴょう",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "dried gourd strips"
+    },
+    {
+      "term": "日本酒",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "sake (may contain sulfites)"
+    },
+    {
+      "term": "亜硫酸",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sulfite"
+    },
+    {
+      "term": "亜硫酸塩",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sulfites"
+    },
+    {
+      "term": "二酸化硫黄",
+      "lang": "ja",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "sulfur dioxide"
+    },
+    {
+      "term": "セロリ",
+      "lang": "ja",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "celery"
+    },
+    {
+      "term": "せろり",
+      "lang": "ja",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "celery"
+    },
+    {
+      "term": "マスタード",
+      "lang": "ja",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "mustard"
+    },
+    {
+      "term": "粒マスタード",
+      "lang": "ja",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "whole-grain mustard"
+    },
+    {
+      "term": "カラシ",
+      "lang": "ja",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "mustard"
+    },
+    {
+      "term": "からし",
+      "lang": "ja",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "mustard"
+    },
+    {
+      "term": "芥子",
+      "lang": "ja",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "mustard"
+    },
+    {
+      "term": "洋がらし",
+      "lang": "ja",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "mustard"
+    },
+    {
+      "term": "和からし",
+      "lang": "ja",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "Japanese mustard"
+    },
+    {
+      "term": "ルピナス",
+      "lang": "ja",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "lupin"
+    },
+    {
+      "term": "ルピン",
+      "lang": "ja",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": false,
+      "en": "lupin"
+    },
+    {
+      "term": "gamba",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shrimp"
+    },
+    {
+      "term": "gambas",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shrimp"
+    },
+    {
+      "term": "langostino",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "prawn"
+    },
+    {
+      "term": "langostinos",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "prawns"
+    },
+    {
+      "term": "camarón",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shrimp"
+    },
+    {
+      "term": "camarones",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shrimp"
+    },
+    {
+      "term": "cigala",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "langoustine"
+    },
+    {
+      "term": "cigalas",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "langoustines"
+    },
+    {
+      "term": "langosta",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lobster"
+    },
+    {
+      "term": "langostas",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lobster"
+    },
+    {
+      "term": "cangrejo",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "crab"
+    },
+    {
+      "term": "cangrejos",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "crab"
+    },
+    {
+      "term": "centollo",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "spider crab"
+    },
+    {
+      "term": "bogavante",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lobster"
+    },
+    {
+      "term": "percebe",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "goose barnacle"
+    },
+    {
+      "term": "percebes",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "goose barnacles"
+    },
+    {
+      "term": "nécora",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "velvet crab"
+    },
+    {
+      "term": "nécoras",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "velvet crabs"
+    },
+    {
+      "term": "buey de mar",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "brown crab"
+    },
+    {
+      "term": "carabinero",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "scarlet prawn"
+    },
+    {
+      "term": "carabineros",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "scarlet prawns"
+    },
+    {
+      "term": "quisquilla",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shrimp"
+    },
+    {
+      "term": "quisquillas",
+      "lang": "es",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shrimp"
+    },
+    {
+      "term": "marisco",
+      "lang": "es",
+      "allergens": [
+        "crustacean",
+        "mollusc"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "shellfish"
+    },
+    {
+      "term": "mariscos",
+      "lang": "es",
+      "allergens": [
+        "crustacean",
+        "mollusc"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "shellfish"
+    },
+    {
+      "term": "marisquería",
+      "lang": "es",
+      "allergens": [
+        "crustacean",
+        "mollusc"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "seafood"
+    },
+    {
+      "term": "zarzuela",
+      "lang": "es",
+      "allergens": [
+        "crustacean",
+        "mollusc"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "seafood stew"
+    },
+    {
+      "term": "pulpo",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "octopus"
+    },
+    {
+      "term": "pulpos",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "octopus"
+    },
+    {
+      "term": "calamar",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "squid"
+    },
+    {
+      "term": "calamares",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "squid"
+    },
+    {
+      "term": "chipirón",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "baby squid"
+    },
+    {
+      "term": "chipirones",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "baby squid"
+    },
+    {
+      "term": "sepia",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cuttlefish"
+    },
+    {
+      "term": "mejillón",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mussel"
+    },
+    {
+      "term": "mejillones",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mussels"
+    },
+    {
+      "term": "almeja",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "clam"
+    },
+    {
+      "term": "almejas",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "clams"
+    },
+    {
+      "term": "ostra",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "oyster"
+    },
+    {
+      "term": "ostras",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "oysters"
+    },
+    {
+      "term": "vieira",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "scallop"
+    },
+    {
+      "term": "vieiras",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "scallops"
+    },
+    {
+      "term": "berberecho",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cockle"
+    },
+    {
+      "term": "berberechos",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cockles"
+    },
+    {
+      "term": "navaja",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "razor clam"
+    },
+    {
+      "term": "navajas",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "razor clams"
+    },
+    {
+      "term": "caracol",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "snail"
+    },
+    {
+      "term": "caracoles",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "snails"
+    },
+    {
+      "term": "zamburiña",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "scallop"
+    },
+    {
+      "term": "zamburiñas",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "scallops"
+    },
+    {
+      "term": "coquina",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "wedge clam"
+    },
+    {
+      "term": "coquinas",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "wedge clams"
+    },
+    {
+      "term": "potera",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "squid"
+    },
+    {
+      "term": "tinta de calamar",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "squid ink"
+    },
+    {
+      "term": "tinta de chipirón",
+      "lang": "es",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "squid ink"
+    },
+    {
+      "term": "huevo",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg"
+    },
+    {
+      "term": "huevos",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "eggs"
+    },
+    {
+      "term": "yema",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg yolk"
+    },
+    {
+      "term": "yemas",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg yolks"
+    },
+    {
+      "term": "clara",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg white"
+    },
+    {
+      "term": "claras",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg whites"
+    },
+    {
+      "term": "mayonesa",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mayonnaise"
+    },
+    {
+      "term": "merengue",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "meringue"
+    },
+    {
+      "term": "ovoproducto",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg product"
+    },
+    {
+      "term": "tortilla",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "omelet"
+    },
+    {
+      "term": "alioli",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "garlic mayonnaise (egg)"
+    },
+    {
+      "term": "allioli",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "garlic mayonnaise (egg)"
+    },
+    {
+      "term": "revuelto",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "scrambled eggs"
+    },
+    {
+      "term": "flan",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "egg custard"
+    },
+    {
+      "term": "natillas",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "custard"
+    },
+    {
+      "term": "croqueta",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquette"
+    },
+    {
+      "term": "croquetas",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquettes"
+    },
+    {
+      "term": "albóndigas",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "meatballs"
+    },
+    {
+      "term": "rebozado",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "battered"
+    },
+    {
+      "term": "rebozados",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "battered"
+    },
+    {
+      "term": "empanado",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "breaded"
+    },
+    {
+      "term": "empanados",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "breaded"
+    },
+    {
+      "term": "empanada",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "breaded or pie"
+    },
+    {
+      "term": "empanadas",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "breaded or pie"
+    },
+    {
+      "term": "bizcocho",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sponge cake"
+    },
+    {
+      "term": "tarta",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "cake"
+    },
+    {
+      "term": "brioche",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "brioche"
+    },
+    {
+      "term": "pasta fresca",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fresh pasta"
+    },
+    {
+      "term": "buñuelo",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fritter"
+    },
+    {
+      "term": "buñuelos",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fritters"
+    },
+    {
+      "term": "torrija",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "French toast"
+    },
+    {
+      "term": "torrijas",
+      "lang": "es",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "French toast"
+    },
+    {
+      "term": "leche",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "milk"
+    },
+    {
+      "term": "queso",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cheese"
+    },
+    {
+      "term": "quesos",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cheese"
+    },
+    {
+      "term": "nata",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cream"
+    },
+    {
+      "term": "mantequilla",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "butter"
+    },
+    {
+      "term": "crema",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cream"
+    },
+    {
+      "term": "yogur",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "yogurt"
+    },
+    {
+      "term": "yogures",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "yogurt"
+    },
+    {
+      "term": "cuajada",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "curd"
+    },
+    {
+      "term": "requesón",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "ricotta"
+    },
+    {
+      "term": "mascarpone",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mascarpone"
+    },
+    {
+      "term": "manchego",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "Manchego cheese"
+    },
+    {
+      "term": "lácteo",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "dairy"
+    },
+    {
+      "term": "lácteos",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "dairy"
+    },
+    {
+      "term": "suero de leche",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "whey"
+    },
+    {
+      "term": "caseína",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "casein"
+    },
+    {
+      "term": "mozzarella",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mozzarella"
+    },
+    {
+      "term": "parmesano",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "Parmesan"
+    },
+    {
+      "term": "burrata",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "burrata"
+    },
+    {
+      "term": "natillas",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "custard"
+    },
+    {
+      "term": "croqueta",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquette"
+    },
+    {
+      "term": "croquetas",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquettes"
+    },
+    {
+      "term": "helado",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "ice cream"
+    },
+    {
+      "term": "helados",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "ice cream"
+    },
+    {
+      "term": "bechamel",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "béchamel sauce"
+    },
+    {
+      "term": "besamel",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "béchamel sauce"
+    },
+    {
+      "term": "crema catalana",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "custard dessert"
+    },
+    {
+      "term": "arroz con leche",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "rice pudding"
+    },
+    {
+      "term": "chocolate",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "chocolate"
+    },
+    {
+      "term": "pizza",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pizza"
+    },
+    {
+      "term": "gratinado",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "gratin"
+    },
+    {
+      "term": "gratinada",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "gratin"
+    },
+    {
+      "term": "flan",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "custard"
+    },
+    {
+      "term": "tarta",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "cake"
+    },
+    {
+      "term": "churros",
+      "lang": "es",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "churros"
+    },
+    {
+      "term": "trigo",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "wheat"
+    },
+    {
+      "term": "harina",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "flour"
+    },
+    {
+      "term": "pan",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bread"
+    },
+    {
+      "term": "pasta",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pasta"
+    },
+    {
+      "term": "pastas",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pasta"
+    },
+    {
+      "term": "fideos",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "noodles"
+    },
+    {
+      "term": "cuscús",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "couscous"
+    },
+    {
+      "term": "sémola",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "semolina"
+    },
+    {
+      "term": "galleta",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "biscuit"
+    },
+    {
+      "term": "galletas",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "biscuits"
+    },
+    {
+      "term": "pan rallado",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "breadcrumbs"
+    },
+    {
+      "term": "espaguetis",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "spaghetti"
+    },
+    {
+      "term": "macarrones",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "macaroni"
+    },
+    {
+      "term": "tostada",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "toast"
+    },
+    {
+      "term": "tostadas",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "toast"
+    },
+    {
+      "term": "bocadillo",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sandwich"
+    },
+    {
+      "term": "bocadillos",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sandwiches"
+    },
+    {
+      "term": "masa",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "dough"
+    },
+    {
+      "term": "pizza",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pizza"
+    },
+    {
+      "term": "empanada",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pie or breaded"
+    },
+    {
+      "term": "empanadas",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pies or breaded"
+    },
+    {
+      "term": "empanado",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "breaded"
+    },
+    {
+      "term": "empanados",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "breaded"
+    },
+    {
+      "term": "seitán",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "seitan"
+    },
+    {
+      "term": "gluten",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "gluten"
+    },
+    {
+      "term": "cebada",
+      "lang": "es",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "barley"
+    },
+    {
+      "term": "centeno",
+      "lang": "es",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "rye"
+    },
+    {
+      "term": "espelta",
+      "lang": "es",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "spelt"
+    },
+    {
+      "term": "malta",
+      "lang": "es",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "malt"
+    },
+    {
+      "term": "avena",
+      "lang": "es",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "oats"
+    },
+    {
+      "term": "cerveza",
+      "lang": "es",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "beer"
+    },
+    {
+      "term": "kamut",
+      "lang": "es",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "kamut"
+    },
+    {
+      "term": "rebozado",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "battered"
+    },
+    {
+      "term": "rebozados",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "battered"
+    },
+    {
+      "term": "rebozada",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "battered"
+    },
+    {
+      "term": "frito",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fried (often floured)"
+    },
+    {
+      "term": "frita",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fried (often floured)"
+    },
+    {
+      "term": "fritos",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fried (often floured)"
+    },
+    {
+      "term": "fritas",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fried (often floured)"
+    },
+    {
+      "term": "croqueta",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquette"
+    },
+    {
+      "term": "croquetas",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquettes"
+    },
+    {
+      "term": "albóndigas",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "meatballs"
+    },
+    {
+      "term": "bechamel",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "béchamel sauce"
+    },
+    {
+      "term": "besamel",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "béchamel sauce"
+    },
+    {
+      "term": "tempura",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "tempura"
+    },
+    {
+      "term": "churros",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "churros"
+    },
+    {
+      "term": "buñuelo",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fritter"
+    },
+    {
+      "term": "buñuelos",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fritters"
+    },
+    {
+      "term": "a la romana",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "battered rings"
+    },
+    {
+      "term": "gazpacho",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "gazpacho (bread)"
+    },
+    {
+      "term": "salmorejo",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "salmorejo (bread)"
+    },
+    {
+      "term": "migas",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "breadcrumb dish"
+    },
+    {
+      "term": "sopa de ajo",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "garlic soup (bread)"
+    },
+    {
+      "term": "salsa de soja",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "soy sauce (wheat)"
+    },
+    {
+      "term": "tarta",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "cake"
+    },
+    {
+      "term": "bizcocho",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sponge cake"
+    },
+    {
+      "term": "rebozo",
+      "lang": "es",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "batter"
+    },
+    {
+      "term": "soja",
+      "lang": "es",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy"
+    },
+    {
+      "term": "soya",
+      "lang": "es",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy"
+    },
+    {
+      "term": "tofu",
+      "lang": "es",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tofu"
+    },
+    {
+      "term": "edamame",
+      "lang": "es",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "edamame"
+    },
+    {
+      "term": "miso",
+      "lang": "es",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "miso"
+    },
+    {
+      "term": "tempeh",
+      "lang": "es",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tempeh"
+    },
+    {
+      "term": "lecitina de soja",
+      "lang": "es",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy lecithin"
+    },
+    {
+      "term": "salsa de soja",
+      "lang": "es",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy sauce"
+    },
+    {
+      "term": "tamari",
+      "lang": "es",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tamari"
+    },
+    {
+      "term": "sésamo",
+      "lang": "es",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sesame"
+    },
+    {
+      "term": "sesamo",
+      "lang": "es",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sesame"
+    },
+    {
+      "term": "ajonjolí",
+      "lang": "es",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sesame"
+    },
+    {
+      "term": "ajonjoli",
+      "lang": "es",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sesame"
+    },
+    {
+      "term": "tahini",
+      "lang": "es",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tahini"
+    },
+    {
+      "term": "tahin",
+      "lang": "es",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tahini"
+    },
+    {
+      "term": "aceite de sésamo",
+      "lang": "es",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sesame oil"
+    },
+    {
+      "term": "apio",
+      "lang": "es",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "celery"
+    },
+    {
+      "term": "apionabo",
+      "lang": "es",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "celeriac"
+    },
+    {
+      "term": "sal de apio",
+      "lang": "es",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "celery salt"
+    },
+    {
+      "term": "mostaza",
+      "lang": "es",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mustard"
+    },
+    {
+      "term": "mostazas",
+      "lang": "es",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mustard"
+    },
+    {
+      "term": "altramuz",
+      "lang": "es",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin"
+    },
+    {
+      "term": "altramuces",
+      "lang": "es",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin"
+    },
+    {
+      "term": "lupino",
+      "lang": "es",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin"
+    },
+    {
+      "term": "lupinos",
+      "lang": "es",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin"
+    },
+    {
+      "term": "chocho",
+      "lang": "es",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin bean"
+    },
+    {
+      "term": "chochos",
+      "lang": "es",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin beans"
+    },
+    {
+      "term": "pescado",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fish"
+    },
+    {
+      "term": "pescados",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fish"
+    },
+    {
+      "term": "bacalao",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cod"
+    },
+    {
+      "term": "atún",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tuna"
+    },
+    {
+      "term": "anchoa",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "anchovy"
+    },
+    {
+      "term": "anchoas",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "anchovies"
+    },
+    {
+      "term": "boquerón",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "anchovy"
+    },
+    {
+      "term": "boquerones",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "anchovies"
+    },
+    {
+      "term": "merluza",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "hake"
+    },
+    {
+      "term": "sardina",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sardine"
+    },
+    {
+      "term": "sardinas",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sardines"
+    },
+    {
+      "term": "salmón",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "salmon"
+    },
+    {
+      "term": "trucha",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "trout"
+    },
+    {
+      "term": "lubina",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sea bass"
+    },
+    {
+      "term": "dorada",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sea bream"
+    },
+    {
+      "term": "rape",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "monkfish"
+    },
+    {
+      "term": "rodaballo",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "turbot"
+    },
+    {
+      "term": "caballa",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mackerel"
+    },
+    {
+      "term": "pez espada",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "swordfish"
+    },
+    {
+      "term": "bonito",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bonito"
+    },
+    {
+      "term": "atún rojo",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bluefin tuna"
+    },
+    {
+      "term": "ventresca",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tuna belly"
+    },
+    {
+      "term": "mojama",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cured tuna"
+    },
+    {
+      "term": "surimi",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "surimi"
+    },
+    {
+      "term": "fumet",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fish stock"
+    },
+    {
+      "term": "caldo de pescado",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fish stock"
+    },
+    {
+      "term": "huevas",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fish roe"
+    },
+    {
+      "term": "huevas de pescado",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fish roe"
+    },
+    {
+      "term": "lenguado",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sole"
+    },
+    {
+      "term": "gallo",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "John Dory"
+    },
+    {
+      "term": "anguila",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "eel"
+    },
+    {
+      "term": "angula",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "baby eel"
+    },
+    {
+      "term": "gula",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "imitation baby eel"
+    },
+    {
+      "term": "congrio",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "conger eel"
+    },
+    {
+      "term": "besugo",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sea bream"
+    },
+    {
+      "term": "salmonete",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "red mullet"
+    },
+    {
+      "term": "pescaíto",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fried fish"
+    },
+    {
+      "term": "pescadito",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fried fish"
+    },
+    {
+      "term": "atún en lata",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "canned tuna"
+    },
+    {
+      "term": "salazón",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "salted fish"
+    },
+    {
+      "term": "bacalao al pil pil",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cod in garlic oil"
+    },
+    {
+      "term": "paella",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "paella (may use fish stock)"
+    },
+    {
+      "term": "caldereta",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fish stew"
+    },
+    {
+      "term": "zarzuela",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "seafood stew"
+    },
+    {
+      "term": "sopa de pescado",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fish soup"
+    },
+    {
+      "term": "caldo",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "stock (may be fish)"
+    },
+    {
+      "term": "worcestershire",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "Worcestershire sauce (anchovy)"
+    },
+    {
+      "term": "salsa worcester",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "Worcestershire sauce (anchovy)"
+    },
+    {
+      "term": "ensaladilla",
+      "lang": "es",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "Russian salad (tuna)"
+    },
+    {
+      "term": "cacahuete",
+      "lang": "es",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanut"
+    },
+    {
+      "term": "cacahuetes",
+      "lang": "es",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanuts"
+    },
+    {
+      "term": "maní",
+      "lang": "es",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanut"
+    },
+    {
+      "term": "cacahuate",
+      "lang": "es",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanut"
+    },
+    {
+      "term": "cacahuates",
+      "lang": "es",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanuts"
+    },
+    {
+      "term": "mantequilla de cacahuete",
+      "lang": "es",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanut butter"
+    },
+    {
+      "term": "aceite de cacahuete",
+      "lang": "es",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanut oil"
+    },
+    {
+      "term": "nuez",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "walnut"
+    },
+    {
+      "term": "nueces",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "walnuts"
+    },
+    {
+      "term": "almendra",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "almond"
+    },
+    {
+      "term": "almendras",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "almonds"
+    },
+    {
+      "term": "avellana",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "hazelnut"
+    },
+    {
+      "term": "avellanas",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "hazelnuts"
+    },
+    {
+      "term": "pistacho",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pistachio"
+    },
+    {
+      "term": "pistachos",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pistachios"
+    },
+    {
+      "term": "anacardo",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cashew"
+    },
+    {
+      "term": "anacardos",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cashews"
+    },
+    {
+      "term": "pacana",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pecan"
+    },
+    {
+      "term": "pacanas",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pecans"
+    },
+    {
+      "term": "macadamia",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "macadamia"
+    },
+    {
+      "term": "nuez de macadamia",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "macadamia"
+    },
+    {
+      "term": "marzapán",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "marzipan"
+    },
+    {
+      "term": "praliné",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "praline"
+    },
+    {
+      "term": "turrón",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "turron (almond nougat)"
+    },
+    {
+      "term": "frutos secos",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "nuts"
+    },
+    {
+      "term": "picada",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "nut-and-garlic paste"
+    },
+    {
+      "term": "romesco",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "romesco sauce (nuts)"
+    },
+    {
+      "term": "ajo blanco",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "almond garlic soup"
+    },
+    {
+      "term": "polvorón",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "almond shortbread"
+    },
+    {
+      "term": "polvorones",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "almond shortbread"
+    },
+    {
+      "term": "mazapán",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "marzipan"
+    },
+    {
+      "term": "tarta de santiago",
+      "lang": "es",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "almond cake"
+    },
+    {
+      "term": "vino",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "wine"
+    },
+    {
+      "term": "vinos",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "wine"
+    },
+    {
+      "term": "vino blanco",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "white wine"
+    },
+    {
+      "term": "vino tinto",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "red wine"
+    },
+    {
+      "term": "cava",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sparkling wine"
+    },
+    {
+      "term": "jerez",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sherry"
+    },
+    {
+      "term": "sangría",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sangria"
+    },
+    {
+      "term": "sidra",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "cider"
+    },
+    {
+      "term": "vinagre",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "vinegar (often has sulfites)"
+    },
+    {
+      "term": "vinagre de jerez",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sherry vinegar"
+    },
+    {
+      "term": "pasas",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "raisins"
+    },
+    {
+      "term": "pasa",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "raisins"
+    },
+    {
+      "term": "orejones",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "dried apricots"
+    },
+    {
+      "term": "frutos secos desecados",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "dried fruit"
+    },
+    {
+      "term": "conserva",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "canned or preserved food"
+    },
+    {
+      "term": "encurtidos",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pickles"
+    },
+    {
+      "term": "vermut",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "vermouth"
+    },
+    {
+      "term": "sulfito",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sulfite"
+    },
+    {
+      "term": "sulfitos",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sulfites"
+    },
+    {
+      "term": "anhídrido sulfuroso",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sulfur dioxide"
+    },
+    {
+      "term": "dióxido de azufre",
+      "lang": "es",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sulfur dioxide"
+    },
+    {
+      "term": "shrimp",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shrimp"
+    },
+    {
+      "term": "shrimps",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shrimp"
+    },
+    {
+      "term": "prawn",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "prawn"
+    },
+    {
+      "term": "prawns",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "prawns"
+    },
+    {
+      "term": "crab",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "crab"
+    },
+    {
+      "term": "crabs",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "crab"
+    },
+    {
+      "term": "lobster",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lobster"
+    },
+    {
+      "term": "lobsters",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lobster"
+    },
+    {
+      "term": "crayfish",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "crayfish"
+    },
+    {
+      "term": "crawfish",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "crawfish"
+    },
+    {
+      "term": "langoustine",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "langoustine"
+    },
+    {
+      "term": "krill",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "krill"
+    },
+    {
+      "term": "crustacean",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "crustacean"
+    },
+    {
+      "term": "crustaceans",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "crustaceans"
+    },
+    {
+      "term": "scampi",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "scampi"
+    },
+    {
+      "term": "barnacle",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "barnacle"
+    },
+    {
+      "term": "shellfish",
+      "lang": "en",
+      "allergens": [
+        "crustacean"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shellfish (may be crustacean)"
+    },
+    {
+      "term": "squid",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "squid"
+    },
+    {
+      "term": "calamari",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "squid"
+    },
+    {
+      "term": "octopus",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "octopus"
+    },
+    {
+      "term": "clam",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "clam"
+    },
+    {
+      "term": "clams",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "clams"
+    },
+    {
+      "term": "mussel",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mussel"
+    },
+    {
+      "term": "mussels",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mussels"
+    },
+    {
+      "term": "oyster",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "oyster"
+    },
+    {
+      "term": "oysters",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "oysters"
+    },
+    {
+      "term": "scallop",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "scallop"
+    },
+    {
+      "term": "scallops",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "scallops"
+    },
+    {
+      "term": "cuttlefish",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cuttlefish"
+    },
+    {
+      "term": "snail",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "snail"
+    },
+    {
+      "term": "snails",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "snails"
+    },
+    {
+      "term": "escargot",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "snail"
+    },
+    {
+      "term": "whelk",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "whelk"
+    },
+    {
+      "term": "abalone",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "abalone"
+    },
+    {
+      "term": "cockle",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cockle"
+    },
+    {
+      "term": "cockles",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cockles"
+    },
+    {
+      "term": "mollusc",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mollusc"
+    },
+    {
+      "term": "mollusk",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mollusk"
+    },
+    {
+      "term": "shellfish",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "shellfish (may be mollusc)"
+    },
+    {
+      "term": "oyster sauce",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "oyster sauce"
+    },
+    {
+      "term": "squid ink",
+      "lang": "en",
+      "allergens": [
+        "mollusc"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "squid ink"
+    },
+    {
+      "term": "egg",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg"
+    },
+    {
+      "term": "eggs",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "eggs"
+    },
+    {
+      "term": "mayonnaise",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mayonnaise"
+    },
+    {
+      "term": "mayo",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mayonnaise"
+    },
+    {
+      "term": "aioli",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "garlic mayonnaise"
+    },
+    {
+      "term": "meringue",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "meringue"
+    },
+    {
+      "term": "albumen",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg white"
+    },
+    {
+      "term": "yolk",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg yolk"
+    },
+    {
+      "term": "yolks",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg yolks"
+    },
+    {
+      "term": "egg white",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg white"
+    },
+    {
+      "term": "egg whites",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "egg whites"
+    },
+    {
+      "term": "omelet",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "omelet"
+    },
+    {
+      "term": "omelette",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "omelet"
+    },
+    {
+      "term": "frittata",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "frittata"
+    },
+    {
+      "term": "quiche",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "quiche"
+    },
+    {
+      "term": "eggnog",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "eggnog"
+    },
+    {
+      "term": "lecithin",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lecithin (egg or soy)"
+    },
+    {
+      "term": "batter",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "batter"
+    },
+    {
+      "term": "tempura",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "tempura batter"
+    },
+    {
+      "term": "custard",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "custard"
+    },
+    {
+      "term": "mousse",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "mousse"
+    },
+    {
+      "term": "hollandaise",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "hollandaise sauce"
+    },
+    {
+      "term": "béarnaise",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "béarnaise sauce"
+    },
+    {
+      "term": "bearnaise",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "béarnaise sauce"
+    },
+    {
+      "term": "brioche",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "brioche"
+    },
+    {
+      "term": "pancake",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pancake"
+    },
+    {
+      "term": "pancakes",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pancakes"
+    },
+    {
+      "term": "waffle",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "waffle"
+    },
+    {
+      "term": "waffles",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "waffles"
+    },
+    {
+      "term": "french toast",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "French toast"
+    },
+    {
+      "term": "fresh pasta",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fresh pasta"
+    },
+    {
+      "term": "meatball",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "meatballs"
+    },
+    {
+      "term": "meatballs",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "meatballs"
+    },
+    {
+      "term": "croquette",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquette"
+    },
+    {
+      "term": "croquettes",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquettes"
+    },
+    {
+      "term": "breaded",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "breaded"
+    },
+    {
+      "term": "fritter",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fritter"
+    },
+    {
+      "term": "fritters",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fritters"
+    },
+    {
+      "term": "cake",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "cake"
+    },
+    {
+      "term": "ice cream",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "ice cream"
+    },
+    {
+      "term": "caesar",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "Caesar dressing"
+    },
+    {
+      "term": "pudding",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pudding"
+    },
+    {
+      "term": "noodles",
+      "lang": "en",
+      "allergens": [
+        "egg"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "noodles"
+    },
+    {
+      "term": "milk",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "milk"
+    },
+    {
+      "term": "cheese",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cheese"
+    },
+    {
+      "term": "butter",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "butter"
+    },
+    {
+      "term": "cream",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cream"
+    },
+    {
+      "term": "yogurt",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "yogurt"
+    },
+    {
+      "term": "yoghurt",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "yogurt"
+    },
+    {
+      "term": "whey",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "whey"
+    },
+    {
+      "term": "casein",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "casein"
+    },
+    {
+      "term": "ghee",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "ghee"
+    },
+    {
+      "term": "buttermilk",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "buttermilk"
+    },
+    {
+      "term": "dairy",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "dairy"
+    },
+    {
+      "term": "lactose",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lactose"
+    },
+    {
+      "term": "parmesan",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "Parmesan"
+    },
+    {
+      "term": "mozzarella",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mozzarella"
+    },
+    {
+      "term": "cheddar",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cheddar"
+    },
+    {
+      "term": "ricotta",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "ricotta"
+    },
+    {
+      "term": "mascarpone",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mascarpone"
+    },
+    {
+      "term": "paneer",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "paneer"
+    },
+    {
+      "term": "custard",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "custard"
+    },
+    {
+      "term": "ice cream",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "ice cream"
+    },
+    {
+      "term": "whipped cream",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "whipped cream"
+    },
+    {
+      "term": "sour cream",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sour cream"
+    },
+    {
+      "term": "half and half",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "half and half"
+    },
+    {
+      "term": "gratin",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "gratin"
+    },
+    {
+      "term": "béchamel",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "béchamel sauce"
+    },
+    {
+      "term": "bechamel",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "béchamel sauce"
+    },
+    {
+      "term": "alfredo",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "Alfredo sauce"
+    },
+    {
+      "term": "carbonara",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "carbonara"
+    },
+    {
+      "term": "chocolate",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "chocolate"
+    },
+    {
+      "term": "latte",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "latte"
+    },
+    {
+      "term": "pizza",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pizza"
+    },
+    {
+      "term": "pancake",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pancake"
+    },
+    {
+      "term": "pancakes",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pancakes"
+    },
+    {
+      "term": "waffle",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "waffle"
+    },
+    {
+      "term": "waffles",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "waffles"
+    },
+    {
+      "term": "bread",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "bread (often has milk)"
+    },
+    {
+      "term": "brioche",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "brioche"
+    },
+    {
+      "term": "mashed potatoes",
+      "lang": "en",
+      "allergens": [
+        "milk"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "mashed potatoes"
+    },
+    {
+      "term": "wheat",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "wheat"
+    },
+    {
+      "term": "flour",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "flour"
+    },
+    {
+      "term": "bread",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bread"
+    },
+    {
+      "term": "breadcrumbs",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "breadcrumbs"
+    },
+    {
+      "term": "pasta",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pasta"
+    },
+    {
+      "term": "noodles",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "noodles"
+    },
+    {
+      "term": "semolina",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "semolina"
+    },
+    {
+      "term": "couscous",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "couscous"
+    },
+    {
+      "term": "spelt",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "spelt"
+    },
+    {
+      "term": "bulgur",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bulgur"
+    },
+    {
+      "term": "seitan",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "seitan"
+    },
+    {
+      "term": "farro",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "farro"
+    },
+    {
+      "term": "durum",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "durum wheat"
+    },
+    {
+      "term": "panko",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "panko breadcrumbs"
+    },
+    {
+      "term": "cracker",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cracker"
+    },
+    {
+      "term": "crackers",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "crackers"
+    },
+    {
+      "term": "tortilla",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "wheat tortilla"
+    },
+    {
+      "term": "pita",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pita"
+    },
+    {
+      "term": "naan",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "naan"
+    },
+    {
+      "term": "bun",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bun"
+    },
+    {
+      "term": "bagel",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bagel"
+    },
+    {
+      "term": "croissant",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "croissant"
+    },
+    {
+      "term": "baguette",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "baguette"
+    },
+    {
+      "term": "pizza",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pizza"
+    },
+    {
+      "term": "gluten",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "gluten"
+    },
+    {
+      "term": "udon",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "udon noodles"
+    },
+    {
+      "term": "ramen",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "ramen noodles"
+    },
+    {
+      "term": "dumpling",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "dumpling"
+    },
+    {
+      "term": "dumplings",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "dumplings"
+    },
+    {
+      "term": "biscuit",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "biscuit"
+    },
+    {
+      "term": "cookie",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cookie"
+    },
+    {
+      "term": "cake",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cake"
+    },
+    {
+      "term": "pastry",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pastry"
+    },
+    {
+      "term": "barley",
+      "lang": "en",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "barley"
+    },
+    {
+      "term": "rye",
+      "lang": "en",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "rye"
+    },
+    {
+      "term": "malt",
+      "lang": "en",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "malt"
+    },
+    {
+      "term": "beer",
+      "lang": "en",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "beer"
+    },
+    {
+      "term": "oats",
+      "lang": "en",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "oats"
+    },
+    {
+      "term": "brewer's yeast",
+      "lang": "en",
+      "allergens": [
+        "gluten"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "brewer's yeast"
+    },
+    {
+      "term": "batter",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "batter"
+    },
+    {
+      "term": "battered",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "battered"
+    },
+    {
+      "term": "tempura",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "tempura batter"
+    },
+    {
+      "term": "fried",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fried (often floured or battered)"
+    },
+    {
+      "term": "deep-fried",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "deep-fried"
+    },
+    {
+      "term": "breaded",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "breaded"
+    },
+    {
+      "term": "crumbed",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "crumbed"
+    },
+    {
+      "term": "fritter",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fritter"
+    },
+    {
+      "term": "fritters",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fritters"
+    },
+    {
+      "term": "croquette",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquette"
+    },
+    {
+      "term": "croquettes",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "croquettes"
+    },
+    {
+      "term": "roux",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "roux"
+    },
+    {
+      "term": "gravy",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "gravy"
+    },
+    {
+      "term": "soy sauce",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "soy sauce (usually contains wheat)"
+    },
+    {
+      "term": "teriyaki",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "teriyaki"
+    },
+    {
+      "term": "hoisin",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "hoisin sauce"
+    },
+    {
+      "term": "beer batter",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "beer batter"
+    },
+    {
+      "term": "schnitzel",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "schnitzel"
+    },
+    {
+      "term": "katsu",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "katsu cutlet"
+    },
+    {
+      "term": "gnocchi",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "gnocchi"
+    },
+    {
+      "term": "meatball",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "meatballs"
+    },
+    {
+      "term": "meatballs",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "meatballs"
+    },
+    {
+      "term": "dredged",
+      "lang": "en",
+      "allergens": [
+        "wheat",
+        "gluten"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "dredged in flour"
+    },
+    {
+      "term": "soy",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy"
+    },
+    {
+      "term": "soya",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy"
+    },
+    {
+      "term": "soybean",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soybean"
+    },
+    {
+      "term": "soybeans",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soybeans"
+    },
+    {
+      "term": "tofu",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tofu"
+    },
+    {
+      "term": "miso",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "miso"
+    },
+    {
+      "term": "edamame",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "edamame"
+    },
+    {
+      "term": "tempeh",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tempeh"
+    },
+    {
+      "term": "natto",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "natto"
+    },
+    {
+      "term": "soy sauce",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy sauce"
+    },
+    {
+      "term": "tamari",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tamari"
+    },
+    {
+      "term": "soy milk",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy milk"
+    },
+    {
+      "term": "shoyu",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy sauce"
+    },
+    {
+      "term": "soy lecithin",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy lecithin"
+    },
+    {
+      "term": "textured vegetable protein",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "soy protein"
+    },
+    {
+      "term": "teriyaki",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "teriyaki sauce"
+    },
+    {
+      "term": "hoisin",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "hoisin sauce"
+    },
+    {
+      "term": "ponzu",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "ponzu"
+    },
+    {
+      "term": "worcestershire",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "Worcestershire sauce"
+    },
+    {
+      "term": "vegetable oil",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "vegetable oil (may be soy)"
+    },
+    {
+      "term": "margarine",
+      "lang": "en",
+      "allergens": [
+        "soy"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "margarine"
+    },
+    {
+      "term": "sesame",
+      "lang": "en",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sesame"
+    },
+    {
+      "term": "tahini",
+      "lang": "en",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tahini"
+    },
+    {
+      "term": "halva",
+      "lang": "en",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "halva"
+    },
+    {
+      "term": "halvah",
+      "lang": "en",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "halva"
+    },
+    {
+      "term": "hummus",
+      "lang": "en",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "hummus (contains tahini)"
+    },
+    {
+      "term": "sesame oil",
+      "lang": "en",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sesame oil"
+    },
+    {
+      "term": "gomasio",
+      "lang": "en",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sesame salt"
+    },
+    {
+      "term": "benne",
+      "lang": "en",
+      "allergens": [
+        "sesame"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sesame"
+    },
+    {
+      "term": "peanut",
+      "lang": "en",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanut"
+    },
+    {
+      "term": "peanuts",
+      "lang": "en",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanuts"
+    },
+    {
+      "term": "groundnut",
+      "lang": "en",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanut"
+    },
+    {
+      "term": "groundnuts",
+      "lang": "en",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanuts"
+    },
+    {
+      "term": "peanut butter",
+      "lang": "en",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanut butter"
+    },
+    {
+      "term": "peanut oil",
+      "lang": "en",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanut oil"
+    },
+    {
+      "term": "monkey nuts",
+      "lang": "en",
+      "allergens": [
+        "peanut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "peanuts"
+    },
+    {
+      "term": "almond",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "almond"
+    },
+    {
+      "term": "almonds",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "almonds"
+    },
+    {
+      "term": "walnut",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "walnut"
+    },
+    {
+      "term": "walnuts",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "walnuts"
+    },
+    {
+      "term": "cashew",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cashew"
+    },
+    {
+      "term": "cashews",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cashews"
+    },
+    {
+      "term": "hazelnut",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "hazelnut"
+    },
+    {
+      "term": "hazelnuts",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "hazelnuts"
+    },
+    {
+      "term": "pecan",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pecan"
+    },
+    {
+      "term": "pecans",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pecans"
+    },
+    {
+      "term": "pistachio",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pistachio"
+    },
+    {
+      "term": "pistachios",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pistachios"
+    },
+    {
+      "term": "macadamia",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "macadamia"
+    },
+    {
+      "term": "brazil nut",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "Brazil nut"
+    },
+    {
+      "term": "pine nut",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pine nut"
+    },
+    {
+      "term": "marzipan",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "marzipan"
+    },
+    {
+      "term": "praline",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "praline"
+    },
+    {
+      "term": "nougat",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "nougat"
+    },
+    {
+      "term": "nutella",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "hazelnut spread"
+    },
+    {
+      "term": "tree nuts",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tree nuts"
+    },
+    {
+      "term": "chestnut",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "chestnut"
+    },
+    {
+      "term": "frangipane",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "almond cream"
+    },
+    {
+      "term": "pesto",
+      "lang": "en",
+      "allergens": [
+        "treeNut"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pesto (pine nuts or cashews)"
+    },
+    {
+      "term": "fish",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fish"
+    },
+    {
+      "term": "salmon",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "salmon"
+    },
+    {
+      "term": "tuna",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tuna"
+    },
+    {
+      "term": "bonito",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bonito"
+    },
+    {
+      "term": "anchovy",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "anchovy"
+    },
+    {
+      "term": "anchovies",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "anchovies"
+    },
+    {
+      "term": "cod",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "cod"
+    },
+    {
+      "term": "sardine",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sardine"
+    },
+    {
+      "term": "sardines",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sardines"
+    },
+    {
+      "term": "mackerel",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mackerel"
+    },
+    {
+      "term": "trout",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "trout"
+    },
+    {
+      "term": "eel",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "eel"
+    },
+    {
+      "term": "haddock",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "haddock"
+    },
+    {
+      "term": "halibut",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "halibut"
+    },
+    {
+      "term": "sea bass",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sea bass"
+    },
+    {
+      "term": "bream",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bream"
+    },
+    {
+      "term": "snapper",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "snapper"
+    },
+    {
+      "term": "swordfish",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "swordfish"
+    },
+    {
+      "term": "herring",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "herring"
+    },
+    {
+      "term": "tilapia",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "tilapia"
+    },
+    {
+      "term": "pollock",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "pollock"
+    },
+    {
+      "term": "roe",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fish roe"
+    },
+    {
+      "term": "caviar",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "caviar"
+    },
+    {
+      "term": "fish sauce",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "fish sauce"
+    },
+    {
+      "term": "surimi",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "surimi"
+    },
+    {
+      "term": "katsuobushi",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bonito flakes"
+    },
+    {
+      "term": "bonito flakes",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "bonito flakes"
+    },
+    {
+      "term": "sashimi",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "raw fish"
+    },
+    {
+      "term": "sushi",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "sushi"
+    },
+    {
+      "term": "unagi",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "eel"
+    },
+    {
+      "term": "mahi mahi",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mahi mahi"
+    },
+    {
+      "term": "monkfish",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "monkfish"
+    },
+    {
+      "term": "hake",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "hake"
+    },
+    {
+      "term": "broth",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "broth (may be fish stock)"
+    },
+    {
+      "term": "dashi",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "dashi (bonito stock)"
+    },
+    {
+      "term": "fish stock",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fish stock"
+    },
+    {
+      "term": "fumet",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fish stock"
+    },
+    {
+      "term": "worcestershire",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "Worcestershire sauce (anchovy)"
+    },
+    {
+      "term": "caesar",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "Caesar dressing (anchovy)"
+    },
+    {
+      "term": "bouillabaisse",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fish stew"
+    },
+    {
+      "term": "paella",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "paella"
+    },
+    {
+      "term": "nam pla",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "fish sauce"
+    },
+    {
+      "term": "oyster sauce",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "oyster sauce"
+    },
+    {
+      "term": "remoulade",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "remoulade"
+    },
+    {
+      "term": "tartar sauce",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "tartar sauce"
+    },
+    {
+      "term": "kimchi",
+      "lang": "en",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "kimchi (fish sauce)"
+    },
+    {
+      "term": "celery",
+      "lang": "en",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "celery"
+    },
+    {
+      "term": "celeriac",
+      "lang": "en",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "celeriac"
+    },
+    {
+      "term": "celery salt",
+      "lang": "en",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "celery salt"
+    },
+    {
+      "term": "celery seed",
+      "lang": "en",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "celery seed"
+    },
+    {
+      "term": "celery root",
+      "lang": "en",
+      "allergens": [
+        "celery"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "celery root"
+    },
+    {
+      "term": "mustard",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mustard"
+    },
+    {
+      "term": "dijon",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "Dijon mustard"
+    },
+    {
+      "term": "mustard seed",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mustard seed"
+    },
+    {
+      "term": "wasabi mustard",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mustard"
+    },
+    {
+      "term": "mustard oil",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "mustard oil"
+    },
+    {
+      "term": "vinaigrette",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "vinaigrette"
+    },
+    {
+      "term": "mayonnaise",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "mayonnaise"
+    },
+    {
+      "term": "mayo",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "mayonnaise"
+    },
+    {
+      "term": "ketchup",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "ketchup"
+    },
+    {
+      "term": "curry",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "curry"
+    },
+    {
+      "term": "pickle",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pickle"
+    },
+    {
+      "term": "pickles",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pickles"
+    },
+    {
+      "term": "barbecue sauce",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "barbecue sauce"
+    },
+    {
+      "term": "bbq sauce",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "barbecue sauce"
+    },
+    {
+      "term": "hot dog",
+      "lang": "en",
+      "allergens": [
+        "mustard"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "hot dog"
+    },
+    {
+      "term": "lupin",
+      "lang": "en",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin"
+    },
+    {
+      "term": "lupine",
+      "lang": "en",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin"
+    },
+    {
+      "term": "lupini",
+      "lang": "en",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupini beans"
+    },
+    {
+      "term": "lupin flour",
+      "lang": "en",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin flour"
+    },
+    {
+      "term": "lupin seeds",
+      "lang": "en",
+      "allergens": [
+        "lupin"
+      ],
+      "strength": "direct",
+      "wordBoundary": true,
+      "en": "lupin seeds"
+    },
+    {
+      "term": "wine",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "wine"
+    },
+    {
+      "term": "white wine",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "white wine"
+    },
+    {
+      "term": "red wine",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "red wine"
+    },
+    {
+      "term": "sulphite",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sulfite"
+    },
+    {
+      "term": "sulfite",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sulfite"
+    },
+    {
+      "term": "sulphites",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sulfites"
+    },
+    {
+      "term": "sulfites",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sulfites"
+    },
+    {
+      "term": "raisins",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "raisins"
+    },
+    {
+      "term": "dried fruit",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "dried fruit"
+    },
+    {
+      "term": "dried apricot",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "dried apricots"
+    },
+    {
+      "term": "vinegar",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "vinegar"
+    },
+    {
+      "term": "balsamic",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "balsamic vinegar"
+    },
+    {
+      "term": "sherry",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sherry"
+    },
+    {
+      "term": "cider",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "cider"
+    },
+    {
+      "term": "champagne",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sparkling wine"
+    },
+    {
+      "term": "prosecco",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sparkling wine"
+    },
+    {
+      "term": "sparkling wine",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sparkling wine"
+    },
+    {
+      "term": "vermouth",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "vermouth"
+    },
+    {
+      "term": "sangria",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "sangria"
+    },
+    {
+      "term": "pickled",
+      "lang": "en",
+      "allergens": [
+        "sulfite"
+      ],
+      "strength": "implies",
+      "wordBoundary": true,
+      "en": "pickled"
+    }
+  ]
+}

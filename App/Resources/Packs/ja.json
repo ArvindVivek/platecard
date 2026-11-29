@@ -1,0 +1,850 @@
+{
+  "id": "ja",
+  "lang": "ja",
+  "version": 1,
+  "updated": "2026-11-28",
+  "country": "Japan",
+  "headings": [
+    "お品書き",
+    "メニュー",
+    "本日のおすすめ",
+    "飲み物",
+    "デザート",
+    "定食",
+    "おすすめ",
+    "一品料理",
+    "お飲み物",
+    "ドリンク",
+    "お食事",
+    "麺類",
+    "ご飯もの",
+    "揚げ物",
+    "サイドメニュー"
+  ],
+  "phrases": {
+    "contains": "この料理に{allergen}は入っていますか？",
+    "sharedOil": "この料理は、{allergen}を使ったものと同じ油や調理器具で作っていますか？",
+    "without": "この料理を{allergen}なしで作ってもらえますか？",
+    "yes": "はい",
+    "no": "いいえ",
+    "unsure": "わからない",
+    "allergenNames": {
+      "gluten": "グルテン",
+      "wheat": "小麦",
+      "crustacean": "甲殻類(えび・かに)",
+      "mollusc": "軟体動物(いか・たこ・貝)",
+      "egg": "卵",
+      "fish": "魚",
+      "peanut": "ピーナッツ",
+      "soy": "大豆",
+      "milk": "乳製品",
+      "treeNut": "ナッツ類(くるみ・アーモンドなど)",
+      "celery": "セロリ",
+      "mustard": "からし",
+      "sesame": "ごま",
+      "sulfite": "亜硫酸塩",
+      "lupin": "ルピナス"
+    }
+  },
+  "dishes": [
+    {
+      "id": "agedashi-tofu",
+      "names": [
+        "揚げ出し豆腐",
+        "あげだしどうふ",
+        "揚げだし豆腐"
+      ],
+      "romaji": "agedashi dofu",
+      "en": "Fried tofu in broth",
+      "contains": [
+        "soy"
+      ],
+      "often": [
+        "fish",
+        "wheat"
+      ],
+      "noteEn": "The broth is usually made with bonito (fish) flakes and soy sauce, and the tofu is dusted in flour or starch before frying."
+    },
+    {
+      "id": "karaage",
+      "names": [
+        "鶏の唐揚げ",
+        "唐揚げ",
+        "からあげ",
+        "から揚げ",
+        "鶏のから揚げ"
+      ],
+      "romaji": "tori no karaage",
+      "en": "Japanese fried chicken",
+      "contains": [
+        "wheat",
+        "soy"
+      ],
+      "often": [
+        "egg"
+      ],
+      "noteEn": "The marinade is soy sauce based, the coating is flour, and some kitchens add egg to the marinade or batter."
+    },
+    {
+      "id": "ebi-tempura",
+      "names": [
+        "海老天ぷら",
+        "えびてんぷら",
+        "エビ天ぷら",
+        "海老天",
+        "海老天麩羅"
+      ],
+      "romaji": "ebi tempura",
+      "en": "Battered fried shrimp",
+      "contains": [
+        "crustacean",
+        "wheat",
+        "egg"
+      ],
+      "often": [
+        "soy",
+        "fish"
+      ],
+      "noteEn": "The dipping sauce (tentsuyu) is made from soy sauce and fish stock, and the frying oil is often shared with fish items."
+    },
+    {
+      "id": "chawanmushi",
+      "names": [
+        "茶碗蒸し",
+        "ちゃわんむし"
+      ],
+      "romaji": "chawanmushi",
+      "en": "Steamed savory egg custard",
+      "contains": [
+        "egg",
+        "fish"
+      ],
+      "often": [
+        "crustacean",
+        "soy",
+        "wheat"
+      ],
+      "noteEn": "Made with fish stock, and often holds shrimp or fish cake plus soy sauce or mirin seasoning."
+    },
+    {
+      "id": "goma-ae",
+      "names": [
+        "胡麻和え",
+        "ごまあえ",
+        "ごま和え",
+        "ゴマ和え"
+      ],
+      "romaji": "goma-ae",
+      "en": "Vegetables in sesame dressing",
+      "contains": [
+        "sesame",
+        "soy"
+      ],
+      "often": [
+        "wheat"
+      ],
+      "noteEn": "The dressing includes soy sauce, which usually contains wheat."
+    },
+    {
+      "id": "miso-ramen",
+      "names": [
+        "味噌ラーメン",
+        "みそラーメン",
+        "味噌らーめん",
+        "みそらーめん"
+      ],
+      "romaji": "miso ramen",
+      "en": "Ramen noodles in miso broth",
+      "contains": [
+        "wheat",
+        "soy"
+      ],
+      "often": [
+        "egg",
+        "fish",
+        "sesame",
+        "milk"
+      ],
+      "noteEn": "Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk."
+    },
+    {
+      "id": "shoyu-ramen",
+      "names": [
+        "醤油ラーメン",
+        "しょうゆラーメン",
+        "しょう油ラーメン"
+      ],
+      "romaji": "shoyu ramen",
+      "en": "Ramen in soy sauce broth",
+      "contains": [
+        "wheat",
+        "soy"
+      ],
+      "often": [
+        "egg",
+        "fish",
+        "sesame"
+      ],
+      "noteEn": "Usually topped with egg, the broth often uses fish stock, and sesame oil is a common garnish."
+    },
+    {
+      "id": "tonkotsu-ramen",
+      "names": [
+        "豚骨ラーメン",
+        "とんこつラーメン",
+        "とんこつらーめん"
+      ],
+      "romaji": "tonkotsu ramen",
+      "en": "Ramen in pork bone broth",
+      "contains": [
+        "wheat"
+      ],
+      "often": [
+        "soy",
+        "egg",
+        "sesame",
+        "fish",
+        "milk"
+      ],
+      "noteEn": "The seasoning sauce uses soy, it is often topped with egg and sesame, and some broths add fish powder or milk."
+    },
+    {
+      "id": "udon",
+      "names": [
+        "うどん",
+        "饂飩",
+        "ウドン"
+      ],
+      "romaji": "udon",
+      "en": "Thick wheat noodles in broth",
+      "contains": [
+        "wheat"
+      ],
+      "often": [
+        "fish",
+        "soy",
+        "egg"
+      ],
+      "noteEn": "The broth is usually dashi (fish stock) with soy sauce, and tempura or egg toppings are common."
+    },
+    {
+      "id": "kitsune-udon",
+      "names": [
+        "きつねうどん",
+        "キツネうどん"
+      ],
+      "romaji": "kitsune udon",
+      "en": "Udon with sweet fried tofu",
+      "contains": [
+        "wheat",
+        "soy"
+      ],
+      "often": [
+        "fish"
+      ],
+      "noteEn": "The broth is usually dashi made with bonito (fish)."
+    },
+    {
+      "id": "tempura-moriawase",
+      "names": [
+        "天ぷら盛り合わせ",
+        "天ぷら盛合せ",
+        "てんぷら盛り合わせ",
+        "天麩羅盛り合わせ"
+      ],
+      "romaji": "tempura moriawase",
+      "en": "Assorted tempura",
+      "contains": [
+        "wheat",
+        "egg"
+      ],
+      "often": [
+        "crustacean",
+        "fish",
+        "sesame",
+        "soy"
+      ],
+      "noteEn": "The platter often includes shrimp or fish, may be fried in sesame oil, and the dipping sauce is made with soy sauce and fish stock."
+    },
+    {
+      "id": "tonkatsu",
+      "names": [
+        "とんかつ",
+        "豚カツ",
+        "トンカツ",
+        "豚かつ"
+      ],
+      "romaji": "tonkatsu",
+      "en": "Breaded fried pork cutlet",
+      "contains": [
+        "wheat",
+        "egg"
+      ],
+      "often": [
+        "soy",
+        "sesame",
+        "fish",
+        "mustard"
+      ],
+      "noteEn": "The sauce contains soy and often fish extracts, sesame is served on the side, and karashi mustard often comes with it."
+    },
+    {
+      "id": "katsudon",
+      "names": [
+        "カツ丼",
+        "かつどん",
+        "カツどん"
+      ],
+      "romaji": "katsudon",
+      "en": "Pork cutlet and egg over rice",
+      "contains": [
+        "wheat",
+        "egg",
+        "soy"
+      ],
+      "often": [
+        "fish",
+        "sesame"
+      ],
+      "noteEn": "The sauce is made with dashi (fish stock) and soy sauce, and sesame is sometimes added."
+    },
+    {
+      "id": "oyakodon",
+      "names": [
+        "親子丼",
+        "おやこどん"
+      ],
+      "romaji": "oyakodon",
+      "en": "Chicken and egg over rice",
+      "contains": [
+        "egg",
+        "soy"
+      ],
+      "often": [
+        "fish",
+        "wheat"
+      ],
+      "noteEn": "The sauce is made with dashi (fish stock) and soy sauce, which usually contains wheat."
+    },
+    {
+      "id": "gyudon",
+      "names": [
+        "牛丼",
+        "ぎゅうどん"
+      ],
+      "romaji": "gyudon",
+      "en": "Beef bowl over rice",
+      "contains": [
+        "soy"
+      ],
+      "often": [
+        "wheat",
+        "fish",
+        "egg"
+      ],
+      "noteEn": "The sauce uses soy sauce and dashi, and a raw egg topping is common."
+    },
+    {
+      "id": "sushi-nigiri",
+      "names": [
+        "寿司",
+        "握り寿司",
+        "にぎり寿司",
+        "すし",
+        "鮨"
+      ],
+      "romaji": "sushi",
+      "en": "Sushi (rice with raw fish)",
+      "contains": [
+        "fish"
+      ],
+      "often": [
+        "soy",
+        "wheat",
+        "egg",
+        "crustacean",
+        "mollusc",
+        "sesame"
+      ],
+      "noteEn": "Soy sauce for dipping contains soy and wheat, the vinegar rice and toppings may include egg, shrimp or squid, and sesame is a common garnish."
+    },
+    {
+      "id": "sashimi",
+      "names": [
+        "刺身",
+        "さしみ",
+        "お刺身",
+        "刺し身"
+      ],
+      "romaji": "sashimi",
+      "en": "Sliced raw fish",
+      "contains": [
+        "fish"
+      ],
+      "often": [
+        "soy",
+        "mollusc",
+        "crustacean"
+      ],
+      "noteEn": "Served with soy sauce, and platters often include squid, shrimp or shellfish."
+    },
+    {
+      "id": "okonomiyaki",
+      "names": [
+        "お好み焼き",
+        "おこのみやき",
+        "お好み焼"
+      ],
+      "romaji": "okonomiyaki",
+      "en": "Savory cabbage pancake",
+      "contains": [
+        "wheat",
+        "egg"
+      ],
+      "often": [
+        "crustacean",
+        "mollusc",
+        "fish",
+        "soy",
+        "sesame"
+      ],
+      "noteEn": "The sauce contains soy, bonito flakes sit on top, and mixed versions include shrimp or squid."
+    },
+    {
+      "id": "takoyaki",
+      "names": [
+        "たこ焼き",
+        "たこやき",
+        "タコ焼き"
+      ],
+      "romaji": "takoyaki",
+      "en": "Octopus balls",
+      "contains": [
+        "wheat",
+        "egg",
+        "mollusc"
+      ],
+      "often": [
+        "fish",
+        "soy"
+      ],
+      "noteEn": "The batter uses fish stock, and the sauce and bonito flakes contain fish and soy."
+    },
+    {
+      "id": "gyoza",
+      "names": [
+        "餃子",
+        "ぎょうざ",
+        "ギョーザ",
+        "ギョウザ"
+      ],
+      "romaji": "gyoza",
+      "en": "Pan-fried dumplings",
+      "contains": [
+        "wheat",
+        "soy"
+      ],
+      "often": [
+        "sesame",
+        "crustacean",
+        "egg"
+      ],
+      "noteEn": "The dipping sauce and filling contain soy sauce and often sesame oil, and some fillings include shrimp."
+    },
+    {
+      "id": "yakitori",
+      "names": [
+        "焼き鳥",
+        "やきとり",
+        "焼鳥",
+        "ヤキトリ"
+      ],
+      "romaji": "yakitori",
+      "en": "Grilled chicken skewers",
+      "contains": [
+        "soy"
+      ],
+      "often": [
+        "wheat",
+        "sesame",
+        "egg"
+      ],
+      "noteEn": "The tare glaze uses soy sauce (usually with wheat), sesame is common, and tsukune skewers often come with a raw egg dip."
+    },
+    {
+      "id": "teriyaki-chicken",
+      "names": [
+        "照り焼きチキン",
+        "照り焼き",
+        "てりやき",
+        "鶏の照り焼き"
+      ],
+      "romaji": "teriyaki chikin",
+      "en": "Chicken in sweet soy glaze",
+      "contains": [
+        "soy",
+        "wheat"
+      ],
+      "often": [
+        "sesame",
+        "fish"
+      ],
+      "noteEn": "Sesame is a common garnish, and the glaze may contain fish-based stock."
+    },
+    {
+      "id": "sukiyaki",
+      "names": [
+        "すき焼き",
+        "スキヤキ",
+        "鋤焼き"
+      ],
+      "romaji": "sukiyaki",
+      "en": "Beef hot pot with raw egg dip",
+      "contains": [
+        "soy",
+        "wheat",
+        "egg"
+      ],
+      "often": [
+        "fish",
+        "sesame"
+      ],
+      "noteEn": "The broth often includes fish stock, and some versions have sesame sauce."
+    },
+    {
+      "id": "shabu-shabu",
+      "names": [
+        "しゃぶしゃぶ",
+        "シャブシャブ"
+      ],
+      "romaji": "shabu-shabu",
+      "en": "Thinly sliced meat hot pot",
+      "contains": [
+        "soy",
+        "sesame"
+      ],
+      "often": [
+        "wheat",
+        "fish",
+        "mustard"
+      ],
+      "noteEn": "The ponzu and sesame dipping sauces contain soy, and the broth may include kelp or fish stock."
+    },
+    {
+      "id": "yakisoba",
+      "names": [
+        "焼きそば",
+        "やきそば",
+        "焼きソバ"
+      ],
+      "romaji": "yakisoba",
+      "en": "Stir-fried wheat noodles",
+      "contains": [
+        "wheat",
+        "soy"
+      ],
+      "often": [
+        "egg",
+        "fish",
+        "crustacean",
+        "sesame"
+      ],
+      "noteEn": "The sauce contains soy and fish extracts, and toppings often include egg, bonito flakes or dried shrimp."
+    },
+    {
+      "id": "miso-soup",
+      "names": [
+        "味噌汁",
+        "みそしる",
+        "お味噌汁",
+        "みそ汁"
+      ],
+      "romaji": "misoshiru",
+      "en": "Miso soup",
+      "contains": [
+        "soy"
+      ],
+      "often": [
+        "fish",
+        "wheat",
+        "mollusc"
+      ],
+      "noteEn": "The base is dashi (fish stock), some miso contains wheat or barley, and clam versions are common."
+    },
+    {
+      "id": "tamagoyaki",
+      "names": [
+        "卵焼き",
+        "玉子焼き",
+        "たまごやき",
+        "だし巻き卵"
+      ],
+      "romaji": "tamagoyaki",
+      "en": "Rolled Japanese omelet",
+      "contains": [
+        "egg"
+      ],
+      "often": [
+        "fish",
+        "soy"
+      ],
+      "noteEn": "Dashi (fish stock) and soy sauce are mixed into the egg."
+    },
+    {
+      "id": "onigiri",
+      "names": [
+        "おにぎり",
+        "お握り",
+        "御握り",
+        "オニギリ"
+      ],
+      "romaji": "onigiri",
+      "en": "Rice ball",
+      "contains": [],
+      "often": [
+        "fish",
+        "soy",
+        "sesame"
+      ],
+      "noteEn": "Fillings are often salmon, tuna or bonito, wrapped or seasoned with soy sauce, and sesame is common."
+    },
+    {
+      "id": "curry-rice",
+      "names": [
+        "カレーライス",
+        "カレー",
+        "ライスカレー"
+      ],
+      "romaji": "karee raisu",
+      "en": "Japanese curry with rice",
+      "contains": [
+        "wheat"
+      ],
+      "often": [
+        "milk",
+        "soy",
+        "celery",
+        "mustard",
+        "fish"
+      ],
+      "noteEn": "The roux block contains flour and often milk, soy and celery, and some brands include mustard or fish extracts."
+    },
+    {
+      "id": "korokke",
+      "names": [
+        "コロッケ",
+        "ころっけ"
+      ],
+      "romaji": "korokke",
+      "en": "Fried potato croquette",
+      "contains": [
+        "wheat",
+        "egg"
+      ],
+      "often": [
+        "milk",
+        "soy",
+        "fish"
+      ],
+      "noteEn": "The filling is often made with milk or butter, and the tonkatsu sauce on the side contains soy and fish extracts."
+    },
+    {
+      "id": "nikujaga",
+      "names": [
+        "肉じゃが",
+        "にくじゃが"
+      ],
+      "romaji": "nikujaga",
+      "en": "Simmered meat and potatoes",
+      "contains": [
+        "soy"
+      ],
+      "often": [
+        "fish",
+        "wheat"
+      ],
+      "noteEn": "Cooked in dashi (fish stock) with soy sauce and sometimes wheat-based seasoning."
+    },
+    {
+      "id": "hiyayakko",
+      "names": [
+        "冷奴",
+        "ひややっこ",
+        "冷や奴"
+      ],
+      "romaji": "hiyayakko",
+      "en": "Chilled tofu",
+      "contains": [
+        "soy"
+      ],
+      "often": [
+        "fish",
+        "sesame",
+        "wheat"
+      ],
+      "noteEn": "Topped with bonito flakes and soy sauce, and sometimes sesame."
+    },
+    {
+      "id": "natto",
+      "names": [
+        "納豆",
+        "なっとう",
+        "ナットウ"
+      ],
+      "romaji": "nattou",
+      "en": "Fermented soybeans",
+      "contains": [
+        "soy"
+      ],
+      "often": [
+        "mustard",
+        "wheat",
+        "fish"
+      ],
+      "noteEn": "The small sauce packets include mustard and soy sauce, and some contain fish extract."
+    },
+    {
+      "id": "unadon",
+      "names": [
+        "うな丼",
+        "鰻丼",
+        "うなぎ丼",
+        "うな重",
+        "鰻重"
+      ],
+      "romaji": "unadon",
+      "en": "Grilled eel over rice",
+      "contains": [
+        "fish",
+        "soy"
+      ],
+      "often": [
+        "wheat",
+        "sesame"
+      ],
+      "noteEn": "The sweet kabayaki glaze contains soy sauce (usually with wheat), and sansho or sesame may be added."
+    },
+    {
+      "id": "tendon",
+      "names": [
+        "天丼",
+        "てんどん",
+        "天どん"
+      ],
+      "romaji": "tendon",
+      "en": "Tempura over rice",
+      "contains": [
+        "wheat",
+        "egg",
+        "soy"
+      ],
+      "often": [
+        "crustacean",
+        "fish",
+        "sesame"
+      ],
+      "noteEn": "The tempura often includes shrimp or fish, the sauce uses fish stock, and sesame oil is common in the frying."
+    },
+    {
+      "id": "zaru-soba",
+      "names": [
+        "ざるそば",
+        "ざる蕎麦",
+        "もりそば",
+        "盛りそば",
+        "ざるソバ"
+      ],
+      "romaji": "zaru soba",
+      "en": "Cold buckwheat noodles with dipping sauce",
+      "contains": [],
+      "often": [
+        "wheat",
+        "soy",
+        "fish",
+        "egg",
+        "sesame"
+      ],
+      "noteEn": "Most soba contains wheat flour, the dipping sauce is soy and fish stock, and buckwheat itself is not tracked here, so ask about it separately."
+    },
+    {
+      "id": "oden",
+      "names": [
+        "おでん",
+        "オデン"
+      ],
+      "romaji": "oden",
+      "en": "Simmered fish cakes and vegetables",
+      "contains": [
+        "fish"
+      ],
+      "often": [
+        "soy",
+        "wheat",
+        "egg",
+        "mustard"
+      ],
+      "noteEn": "The broth uses soy sauce, fish cakes often contain wheat flour, boiled egg is common, and mustard is served on the side."
+    },
+    {
+      "id": "tantanmen",
+      "names": [
+        "担々麺",
+        "担担麺",
+        "坦々麺",
+        "たんたんめん"
+      ],
+      "romaji": "tantanmen",
+      "en": "Spicy sesame noodle soup",
+      "contains": [
+        "wheat",
+        "sesame",
+        "soy"
+      ],
+      "often": [
+        "peanut",
+        "egg",
+        "fish",
+        "milk"
+      ],
+      "noteEn": "The soup is built on sesame paste and soy, and some shops add peanuts, egg noodles, fish stock or milk."
+    },
+    {
+      "id": "daifuku",
+      "names": [
+        "大福",
+        "だいふく",
+        "大福餅",
+        "苺大福"
+      ],
+      "romaji": "daifuku",
+      "en": "Rice cake with sweet bean filling",
+      "contains": [],
+      "often": [
+        "soy",
+        "wheat",
+        "sesame",
+        "milk"
+      ],
+      "noteEn": "The filling is sweet red bean (often with soy-based additives), and the dusting powder or fillings may include wheat, sesame, soy flour or cream."
+    },
+    {
+      "id": "dorayaki",
+      "names": [
+        "どら焼き",
+        "どらやき",
+        "ドラ焼き"
+      ],
+      "romaji": "dorayaki",
+      "en": "Pancake sandwich with red bean",
+      "contains": [
+        "wheat",
+        "egg"
+      ],
+      "often": [
+        "milk",
+        "soy"
+      ],
+      "noteEn": "Some batters include milk, and the bean filling and flavorings may contain soy."
+    }
+  ]
+}
