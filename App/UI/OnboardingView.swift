@@ -64,11 +64,11 @@ private struct AllergenTile: View {
     var body: some View {
         Button(action: toggle) {
             VStack(spacing: 6) {
-                Image(systemName: selected ? "checkmark.circle.fill" : allergen.symbol)
-                    .font(.title2)
-                    .frame(height: 28)
+                if let symbol = allergen.symbol {
+                    Image(systemName: symbol).font(.title2).frame(height: 28)
+                }
                 Text(allergen.englishName)
-                    .font(.footnote.weight(.semibold))
+                    .font(allergen.symbol == nil ? .body.weight(.semibold) : .footnote.weight(.semibold))
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.85)
@@ -78,6 +78,10 @@ private struct AllergenTile: View {
             .background(selected ? Theme.brand.opacity(0.18) : Color(.secondarySystemBackground),
                         in: RoundedRectangle(cornerRadius: 14))
             .overlay(RoundedRectangle(cornerRadius: 14).stroke(selected ? Theme.brand : .clear, lineWidth: 2))
+            // A check, not color alone, marks a selected tile.
+            .overlay(alignment: .topTrailing) {
+                if selected { Image(systemName: "checkmark.circle.fill").font(.subheadline).padding(6) }
+            }
             .foregroundStyle(selected ? Theme.brand : .primary)
         }
         .buttonStyle(.plain)

@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 @testable import Platecard
 
@@ -119,5 +120,21 @@ final class PackTests: XCTestCase {
         let h = TestData.store.allHeadings()
         XCTAssertTrue(h.contains("お品書き"))
         XCTAssertTrue(h.contains("menu del dia") || h.contains("menú del día"))
+    }
+}
+
+final class AllergenSymbolTests: XCTestCase {
+    /// Every tile icon must exist on this OS; a missing name renders as a blank tile.
+    func testEverySymbolExists() {
+        for a in AllergenID.allCases {
+            guard let s = a.symbol else { continue }
+            XCTAssertNotNil(UIImage(systemName: s), "\(a) uses missing symbol \(s)")
+        }
+    }
+
+    /// Only literal food pictures; everything else is a text-only tile.
+    func testOnlyLiteralSymbols() {
+        XCTAssertEqual(AllergenID.allCases.compactMap(\.symbol).sorted(), ["fish", "wineglass"])
+        XCTAssertNil(AllergenID.crustacean.symbol)
     }
 }

@@ -162,24 +162,14 @@ extension AllergenID {
         }
     }
 
-    /// SF Symbol for the onboarding grid (no emoji).
-    var symbol: String {
+    /// SF Symbol for the onboarding grid, only where the picture is the food itself.
+    /// SF Symbols has no egg, shrimp, nut, milk, grain, or bean, and a stand-in (a tortoise for
+    /// shellfish) misleads, so every other allergen gets a text-only tile.
+    var symbol: String? {
         switch self {
-        case .gluten: "laurel.leading"
-        case .wheat: "leaf"
-        case .crustacean: "tortoise"
-        case .mollusc: "drop.triangle"
-        case .egg: "oval.portrait"
         case .fish: "fish"
-        case .peanut: "circle.grid.2x1"
-        case .soy: "circle.hexagongrid"
-        case .milk: "cup.and.saucer"
-        case .treeNut: "tree"
-        case .celery: "carrot"
-        case .mustard: "flame"
-        case .sesame: "circle.dotted"
-        case .sulfite: "wineglass"
-        case .lupin: "camera.macro"
+        case .sulfite: "wineglass"  // sulfites are best known from wine labels
+        default: nil
         }
     }
 }
