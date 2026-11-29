@@ -80,7 +80,7 @@ For the cloud route:
 
 ## Tests
 
-76 XCTest tests pass on the iOS 27.2 simulator, and the build succeeds. Run them from Xcode (Product > Test) or with `xcodebuild test` against an iOS simulator destination.
+77 XCTest tests pass on the iOS 27.2 simulator, and the build succeeds. Run them from Xcode (Product > Test) or with `xcodebuild test` against an iOS simulator destination.
 
 Recorded OCR text and on-device model outputs used by the tests are in `fixtures/`. The bundled demo menu (`scripts/make-demo-menu.swift`) has four Japanese dishes written in spellings the dish list does not have, plus two lines that are not in the list. On the simulator the on-device model answered all 6 lines in about 6 s (5784 ms and 6205 ms over two runs, console log). It named three of the respellings; the other picks shared too little with their lines, so they add caution but no name (`fixtures/model-outputs/app-match-demo-menu-ios27.2-sim.json`). かき玉汁 (egg-drop soup) is AVOID from the allergen table alone (かき玉 = egg), whatever the model says, and 季節の炊き合わせ gets only an unconfirmed guess with ASK. The cloud route has not been exercised against a real Firebase project.
 

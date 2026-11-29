@@ -9848,6 +9848,136 @@
       "strength": "implies",
       "wordBoundary": false,
       "en": "steamed egg custard"
+    },
+    {
+      "term": "茶わん蒸し",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "steamed egg custard (bonito broth)"
+    },
+    {
+      "term": "茶わんむし",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "steamed egg custard (bonito broth)"
+    },
+    {
+      "term": "揚げ出し",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "fried in bonito broth"
+    },
+    {
+      "term": "かき玉汁",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "egg-drop soup (bonito broth)"
+    },
+    {
+      "term": "かきたま汁",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "egg-drop soup (bonito broth)"
+    },
+    {
+      "term": "吸い物",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "clear soup (bonito broth)"
+    },
+    {
+      "term": "すまし汁",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "clear soup (bonito broth)"
+    },
+    {
+      "term": "みそ汁",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "miso soup (bonito broth)"
+    },
+    {
+      "term": "豚汁",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "pork miso soup (bonito broth)"
+    },
+    {
+      "term": "うどん",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "udon (bonito broth)"
+    },
+    {
+      "term": "饂飩",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "udon (bonito broth)"
+    },
+    {
+      "term": "そば",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "soba (bonito broth)"
+    },
+    {
+      "term": "蕎麦",
+      "lang": "ja",
+      "allergens": [
+        "fish"
+      ],
+      "strength": "implies",
+      "wordBoundary": false,
+      "en": "soba (bonito broth)"
     }
   ]
 }

@@ -55,6 +55,17 @@ final class VerdictEngineTests: XCTestCase {
         }
     }
 
+    func testDashiDishesAskAFishAllergicUser() {
+        // Bonito dashi is the base of all of these, in every common spelling.
+        let fishOnly = AllergyProfile(allergens: [.fish], severe: false)
+        for line in ["茶碗蒸し", "茶わん蒸し", "茶わんむし", "ちゃわんむし", "だし巻き玉子", "かき玉汁",
+                     "揚げ出し豆腐", "みそ汁", "味噌汁", "お吸い物", "きつねうどん", "ざるそば", "天ぷら蕎麦"] {
+            let r = verdict(line, fishOnly)
+            XCTAssertGreaterThanOrEqual(r.verdict, .ask, line)
+            XCTAssertTrue(r.reasons.contains { $0.allergen == .fish }, line)
+        }
+    }
+
     func testKnownDishGetsEnglishName() {
         let r = verdict("茶碗蒸し")
         XCTAssertEqual(r.dish?.id, "chawanmushi")
