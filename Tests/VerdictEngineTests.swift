@@ -171,6 +171,49 @@ final class UpgradeOnlyMergeTests: XCTestCase {
         }
     }
 
+    /// The demo menu's model beat: the app sends exactly the four respelled dishes and the
+    /// non-pack soup to the model (lines are as the app printed them after OCR and price strip).
+    func testDemoMenuSendsOnlyNonExactJapaneseLinesToTheModel() throws {
+        let lines = try TestData.fixtureText("ocr-demo-menu-ios27.2-sim.txt").split(separator: "\n").map(String.init)
+        XCTAssertEqual(lines.count, 16)
+        let targets = lines.filter { ja.fits($0) && (ja.matcher.match($0)?.distance ?? 1) > 0 }
+        XCTAssertEqual(targets, ["茶わんむし", "濃厚とんこつらあめん", "季節の天ぷら盛り", "だし巻き玉子", "かき玉汁"])
+    }
+
+    func testDemoMenuRecordedPicksNameRespellingsAndOnlyGuessTheSoup() throws {
+        let run = try TestData.recordedMatches("app-match-demo-menu-ios27.2-sim.json")
+        XCTAssertEqual(run.items.count, 5)
+        for item in run.items {
+            let rules = ja.evaluate(line: item.line, profile: profile)
+            // らあめん is close enough for the spelling matcher (a near match, not exact), so the
+            // rules already name it and the model only confirms; the other respellings need the model.
+            if item.line == "濃厚とんこつらあめん" {
+                XCTAssertEqual(rules.dish?.id, item.dishId)
+            } else {
+                XCTAssertNil(rules.dish, "\(item.line) must need the model")
+            }
+            let m = ja.merge(rules, model: ModelLineMatch(dishId: item.dishId, englishName: item.englishName),
+                             candidates: ja.matcher.candidates(for: item.line).map(\.dish.id),
+                             route: .onDevice, profile: profile)
+            XCTAssertGreaterThanOrEqual(m.verdict, rules.verdict, item.line)
+            if item.line == "かき玉汁" {
+                XCTAssertNil(m.gloss, "a dish not in the pack never gets a name")
+                XCTAssertNil(m.dish)
+                XCTAssertEqual(m.verdict, .ask, "curry often has fish: an unconfirmed guess, capped at ASK")
+                XCTAssertEqual(m.reasons.first?.evidence, "AI guess, not confirmed: may have fish. Ask.",
+                               "the row shows its first reason: the specific guess, ahead of the generic one")
+                XCTAssertTrue(m.reasons.contains { $0.source == .unknownDish }, "still says it is not in the list")
+            } else {
+                XCTAssertEqual(m.dish?.id, item.dishId, item.line)
+                XCTAssertEqual(m.gloss, m.dish?.en, item.line)
+                XCTAssertEqual(m.glossIsSuggested, rules.dish == nil, "only a model-supplied name is marked suggested")
+                XCTAssertFalse(m.reasons.contains { $0.source == .unknownDish },
+                               "\(item.line): a named dish must not still say it is not in the list")
+                XCTAssertNotNil(m.reasons.first?.allergen, item.line)
+            }
+        }
+    }
+
     func testSameLanguageUnrelatedPickAddsAskButNoName() {
         let rules = ja.evaluate(line: "店長の気まぐれ", profile: profile)
         let merged = ja.merge(rules, model: ModelLineMatch(dishId: "chawanmushi", englishName: "egg custard"),

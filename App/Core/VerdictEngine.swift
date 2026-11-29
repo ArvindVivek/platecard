@@ -52,7 +52,10 @@ struct VerdictEngine: Sendable {
             let added = (dish.contains + dish.often).filter { profile.cares(about: $0) }
                 .map { Reason(allergen: $0, source: .modelMatch,
                               evidence: "AI guess, not confirmed: may have \($0.shortName). Ask.") }
-            out.reasons = dedupe(out.reasons + added)
+            // The list shows the first reason, so the specific guess goes ahead of the generic
+            // "Not in the dish list", but never ahead of a rule the menu text itself triggered.
+            let generic = out.reasons.filter { $0.source == .unknownDish }
+            out.reasons = dedupe(out.reasons.filter { $0.source != .unknownDish } + added + generic)
             out.verdict = max(result.verdict, added.isEmpty ? .noneListed : .ask)
             return out
         }
@@ -61,7 +64,12 @@ struct VerdictEngine: Sendable {
             out.glossIsSuggested = true
         }
         if out.dish == nil { out.dish = dish }
-        out.reasons = dedupe(out.reasons + dishReasons(dish, profile: profile, source: .modelMatch))
+        let added = dishReasons(dish, profile: profile, source: .modelMatch)
+        // A confirmed name replaces "Not in the dish list" when it brings allergen reasons, so the
+        // row does not lead with a line that the name above it contradicts. With none, the old
+        // reason stays so an ASK chip never shows without a why. The verdict cannot drop either way.
+        if !added.isEmpty { out.reasons.removeAll { $0.source == .unknownDish } }
+        out.reasons = dedupe(out.reasons + added)
         let merged = finish(out, profile: profile)
         // Belt and braces: even if a future rule change computed lower, never go below the rules verdict.
         out = merged
