@@ -33,15 +33,16 @@ struct ResultsList: View {
                 proxy.scrollTo(last, anchor: .bottom)
             }
             if model.demo == "model" {
-                // Wait for the model pass (about 5 s warm), then center the last line it named; on the
-                // demo menu that frames two named respellings and the unconfirmed guess below them.
+                // Wait for the model pass (about 5 s warm), then center the line after the last one it
+                // named; on the demo menu that frames a named respelling, the egg-drop soup the table
+                // settles, and the unconfirmed guess below it.
                 var waits = 0
                 while waits < 60, model.scanState != .done || !model.refining.isEmpty {
                     try? await Task.sleep(for: .milliseconds(500))
                     waits += 1
                 }
-                if let named = model.rows.last(where: \.glossIsSuggested)?.id {
-                    proxy.scrollTo(named, anchor: .center)
+                if let i = model.rows.lastIndex(where: \.glossIsSuggested) {
+                    proxy.scrollTo(model.rows[min(i + 1, model.rows.count - 1)].id, anchor: .center)
                 }
             }
         }

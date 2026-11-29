@@ -5,7 +5,9 @@
 // dishes written the way menus really vary, so only the on-device model can name them:
 //   茶わんむし (kana for 碗蒸), 濃厚とんこつらぁめん (modifier + stylized らぁめん),
 //   季節の天ぷら盛り (described, not 盛り合わせ), だし巻き玉子 (玉子 for 卵).
-// かき玉汁 (egg-drop soup) is not in the pack at all, so any model pick stays an unconfirmed guess.
+// かき玉汁 (egg-drop soup) is not in the pack, but the allergen table knows かき玉 = egg.
+// 季節の炊き合わせ (seasonal simmered vegetables) is not in the pack and has no table term, so
+// the rules can only say ASK and any model pick stays an unconfirmed guess.
 import AppKit
 
 let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "sample-menu.png"
@@ -21,6 +23,7 @@ let lines: [(String, CGFloat)] = [
     ("季節の天ぷら盛り　1200円", 30),
     ("だし巻き玉子　520円", 30),
     ("かき玉汁　300円", 30),
+    ("季節の炊き合わせ　650円", 30),
     ("", 20),
     ("MENÚ DEL DÍA", 40),
     ("Gambas al ajillo  9,50 €", 28),
@@ -30,7 +33,7 @@ let lines: [(String, CGFloat)] = [
     ("Ensalada con nueces  8,00 €", 28),
     ("Flan de huevo  4,50 €", 28),
 ]
-let W: CGFloat = 900, H: CGFloat = 1240
+let W: CGFloat = 900, H: CGFloat = 1300
 let img = NSImage(size: NSSize(width: W, height: H))
 img.lockFocus()
 NSColor(calibratedRed: 0.98, green: 0.96, blue: 0.90, alpha: 1).setFill()
