@@ -1,0 +1,11 @@
+{
+  "source": "Platecard app, -PlatecardDemo model -PlatecardForceCloud YES, bundled demo menu, Japan pack, cloud route: Firebase AI Logic (Gemini Developer API) model gemini-4-hydrogen from Remote Config (source: remote), App Check debug provider, project platecard-hybrid, iOS 27.2 simulator (KL-iPhone), 2026-11-28. Console: 'refine: 6 of 17 lines via cloud', 'cloud matched 6 of 6 lines in 7108 ms' (6327 ms on an earlier run with the same dish ids; only two English names were worded differently). Gemini named all four respellings, including 季節の天ぷら盛り as tempura-moriawase, and answered 'unknown' for the two lines not in the pack.",
+  "items": [
+    { "line": "茶わんむし", "dishId": "chawanmushi", "englishName": "Steamed savory egg custard" },
+    { "line": "濃厚とんこつらぁめん", "dishId": "tonkotsu-ramen", "englishName": "Rich pork bone ramen" },
+    { "line": "季節の天ぷら盛り", "dishId": "tempura-moriawase", "englishName": "Seasonal assorted tempura platter" },
+    { "line": "だし巻き玉子", "dishId": "tamagoyaki", "englishName": "Savory rolled Japanese omelet" },
+    { "line": "かき玉汁", "dishId": "unknown", "englishName": "Japanese egg drop soup" },
+    { "line": "季節の炊き合わせ", "dishId": "unknown", "englishName": "Seasonal simmered vegetable medley" }
+  ]
+}

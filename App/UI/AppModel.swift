@@ -73,6 +73,14 @@ final class AppModel {
         }
         monitor.start(queue: DispatchQueue(label: "platecard.network"))
         settings = await FirebaseBoot.fetchSettings()
+        #if DEBUG
+        // `-PlatecardForceCloud YES` turns the on-device model off for this launch only, so the
+        // cloud route can be shown on a machine where the on-device model is available.
+        if UserDefaults.standard.bool(forKey: "PlatecardForceCloud") {
+            settings.onDeviceEnabled = false
+            print("[Platecard] PlatecardForceCloud: on-device model off for this launch")
+        }
+        #endif
         router.settings = settings
         refreshRoute()
         print("[Platecard] route inputs: \(router.inputs) -> \(router.plannedMatchRoute); model: \(router.onDeviceAvailabilityDescription)")

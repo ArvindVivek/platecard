@@ -251,6 +251,28 @@ final class UpgradeOnlyMergeTests: XCTestCase {
         }
     }
 
+    /// The real cloud run (Gemini via Firebase AI Logic) on the demo menu: the four respellings
+    /// are named, and "unknown" leaves the rules' verdict exactly as it was.
+    func testCloudRecordedPicksNameAllRespellingsAndLeaveUnknownsToTheRules() throws {
+        let run = try TestData.recordedMatches("app-match-demo-menu-cloud-gemini-4-hydrogen.json")
+        XCTAssertEqual(run.items.count, 6)
+        for item in run.items {
+            let rules = ja.evaluate(line: item.line, profile: profile)
+            let m = ja.merge(rules, model: ModelLineMatch(dishId: item.dishId, englishName: item.englishName),
+                             candidates: ja.matcher.candidates(for: item.line).map(\.dish.id),
+                             route: .cloud, profile: profile)
+            if item.dishId == "unknown" {
+                XCTAssertNil(m.gloss, item.line)
+                XCTAssertEqual(m.verdict, rules.verdict, item.line)
+                XCTAssertEqual(m.reasons.first?.evidence, rules.reasons.first?.evidence, item.line)
+            } else {
+                XCTAssertEqual(m.dish?.id, item.dishId, item.line)
+                XCTAssertTrue(m.glossIsSuggested, item.line)
+                XCTAssertGreaterThanOrEqual(m.verdict, rules.verdict, item.line)
+            }
+        }
+    }
+
     func testSameLanguageUnrelatedPickAddsAskButNoName() {
         let rules = ja.evaluate(line: "店長の気まぐれ", profile: profile)
         let merged = ja.merge(rules, model: ModelLineMatch(dishId: "chawanmushi", englishName: "egg custard"),

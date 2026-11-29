@@ -6,9 +6,9 @@ Entry for #BuildHybridAI 2026 (Firebase AI Logic hybrid inference). iOS, SwiftUI
 
 ## Screenshots
 
-| Allergy profile | Results (ON DEVICE badge) | Dish detail | Staff card |
-|---|---|---|---|
-| ![Onboarding](docs/screenshots/onboarding.png) | ![Results](docs/screenshots/results.png) | ![Detail](docs/screenshots/detail.png) | ![Staff card](docs/screenshots/card.png) |
+| Allergy profile | Results (ON DEVICE badge) | Cloud route (CLOUD badge) | Dish detail | Staff card |
+|---|---|---|---|---|
+| ![Onboarding](docs/screenshots/onboarding.png) | ![Results](docs/screenshots/results.png) | ![Cloud](docs/screenshots/cloud.png) | ![Detail](docs/screenshots/detail.png) | ![Staff card](docs/screenshots/card.png) |
 
 ## What it does
 
@@ -33,7 +33,10 @@ Entry for #BuildHybridAI 2026 (Firebase AI Logic hybrid inference). iOS, SwiftUI
 | Routing policy (pure, unit-tested) | `App/Core/RoutingPolicy.swift:17-21`, explained at `:25-27` |
 | App Check | `App/Firebase/FirebaseBoot.swift:20` (debug provider in DEBUG) and `:22` (App Attest) |
 | Runs fully without a Firebase plist | `App/Firebase/FirebaseBoot.swift:13` (guarded startup) |
-| Remote Config | `App/Firebase/FirebaseBoot.swift:36`; keys in `App/Firebase/RemoteSettings.swift:16-23` |
+| Remote Config | `App/Firebase/FirebaseBoot.swift:34`; keys in `App/Firebase/RemoteSettings.swift:16-23`; published template `remoteconfig.template.json` (a test pins it to the in-app defaults) |
+| Cloud route ran for real | `docs/screenshots/cloud.png` (CLOUD badge) and `fixtures/model-outputs/app-match-demo-menu-cloud-gemini-4-hydrogen.json` |
+
+**Cloud route: verified on 2026-11-28, 7108 ms** for 6 menu lines (6327 ms on an earlier run). This was the real Firebase project with App Check enforced, `gemini-4-hydrogen` read from the published Remote Config (console: `Remote Config fetched: cloud_model_name=gemini-4-hydrogen (remote)`), on the iOS 27.2 simulator with the on-device model switched off for that launch (`-PlatecardForceCloud YES`, debug builds only). Gemini named all four respelled dishes and answered "unknown" for the two dishes not in the list, which leaves their rules verdicts unchanged.
 
 SDK note: in Firebase iOS SDK 13.x the `HybridModel` API was removed. Routing is therefore our own `RoutingPolicy`, a pure function with unit tests. The cloud model is `gemini-4-hydrogen`, set by the Remote Config key `cloud_model_name`.
 
@@ -75,14 +78,15 @@ For the cloud route:
 2. Add an iOS app with bundle id `dev.platecard.app`.
 3. Enable Firebase AI Logic (Gemini Developer API).
 4. Download `GoogleService-Info.plist` into `App/Firebase/`. It is gitignored; an example file is committed.
-5. Run a debug build and register the App Check debug token printed in the console.
-6. Optional: publish the Remote Config keys (see `App/Firebase/RemoteSettings.swift`).
+5. Register an App Check debug token for the app, and pass it to the simulator app as the environment variable `FIRAAppCheckDebugToken` (with `simctl launch`, set `SIMCTL_CHILD_FIRAAppCheckDebugToken`). Never commit it.
+6. Publish the Remote Config template from the repo root: `npx -y firebase-tools@latest deploy --only remoteconfig --project <your-project>` (uses `firebase.json` and `remoteconfig.template.json`).
+7. To see the cloud route on a machine where the on-device model works, launch a debug build with `-PlatecardForceCloud YES`.
 
 ## Tests
 
-77 XCTest tests pass on the iOS 27.2 simulator, and the build succeeds. Run them from Xcode (Product > Test) or with `xcodebuild test` against an iOS simulator destination.
+79 XCTest tests pass on the iOS 27.2 simulator, and the build succeeds. Run them from Xcode (Product > Test) or with `xcodebuild test` against an iOS simulator destination.
 
-Recorded OCR text and on-device model outputs used by the tests are in `fixtures/`. The bundled demo menu (`scripts/make-demo-menu.swift`) has four Japanese dishes written in spellings the dish list does not have, plus two lines that are not in the list. On the simulator the on-device model answered all 6 lines in about 6 s (5784 ms and 6205 ms over two runs, console log). It named three of the respellings; the other picks shared too little with their lines, so they add caution but no name (`fixtures/model-outputs/app-match-demo-menu-ios27.2-sim.json`). かき玉汁 (egg-drop soup) is AVOID from the allergen table alone (かき玉 = egg), whatever the model says, and 季節の炊き合わせ gets only an unconfirmed guess with ASK. The cloud route has not been exercised against a real Firebase project.
+Recorded OCR text and on-device model outputs used by the tests are in `fixtures/`. The bundled demo menu (`scripts/make-demo-menu.swift`) has four Japanese dishes written in spellings the dish list does not have, plus two lines that are not in the list. On the simulator the on-device model answered all 6 lines in about 6 s (5784 ms and 6205 ms over two runs, console log). It named three of the respellings; the other picks shared too little with their lines, so they add caution but no name (`fixtures/model-outputs/app-match-demo-menu-ios27.2-sim.json`). かき玉汁 (egg-drop soup) is AVOID from the allergen table alone (かき玉 = egg), whatever the model says, and 季節の炊き合わせ gets only an unconfirmed guess with ASK. The same menu on the cloud route is recorded in `fixtures/model-outputs/app-match-demo-menu-cloud-gemini-4-hydrogen.json`.
 
 ## More docs
 
