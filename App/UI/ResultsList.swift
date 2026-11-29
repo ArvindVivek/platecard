@@ -62,7 +62,9 @@ struct ResultRow: View {
             }
             VerdictChip(verdict: row.verdict, noneCopy: noneCopy)
             if let first = row.reasons.first {
-                Text(first.evidence).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                // Full text: a cut-off allergy reason can hide the one word that matters.
+                Text(first.evidence).font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(.vertical, 4)
@@ -94,6 +96,7 @@ struct DishDetail: View {
                     Section("Why") {
                         ForEach(row.reasons, id: \.self) { r in
                             Label(r.evidence, systemImage: icon(r.source))
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         if row.reasons.isEmpty {
                             Text("No listed allergens for your profile. Still ask: kitchens change recipes.")
