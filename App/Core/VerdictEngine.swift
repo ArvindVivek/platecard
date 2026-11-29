@@ -1,0 +1,144 @@
+import Foundation
+
+/// The rules pass (always runs, instant, offline) and the upgrade-only merge for model output.
+/// There is no "safe" verdict: the best a line can get is `.noneListed` ("No listed allergens — still ask").
+struct VerdictEngine: Sendable {
+    let table: AllergenTable
+    let pack: DestinationPack
+    let matcher: FuzzyMatcher
+
+    init(table: AllergenTable, pack: DestinationPack) {
+        self.table = table
+        self.pack = pack
+        self.matcher = FuzzyMatcher(pack: pack)
+    }
+
+    // MARK: Rules pass
+
+    func evaluate(line raw: String, profile: AllergyProfile) -> LineResult {
+        let dish = matcher.match(raw)?.dish
+        var reasons = textReasons(for: raw, profile: profile, source: .menuText)
+        if let dish {
+            reasons += dishReasons(dish, profile: profile, source: nil)
+        } else {
+            reasons.append(Reason(allergen: nil, source: .unknownDish,
+                                  evidence: "Not in the \(pack.country) dish list. Ask what is in it."))
+        }
+        return finish(LineResult(id: UUID(), raw: raw, gloss: dish?.en, glossIsSuggested: false, dish: dish,
+                                 verdict: .noneListed, reasons: dedupe(reasons), route: .rules),
+                      profile: profile)
+    }
+
+    func evaluate(lines: [String], profile: AllergyProfile) -> [LineResult] {
+        lines.map { evaluate(line: $0, profile: profile) }
+    }
+
+    // MARK: Model merge (upgrade-only)
+
+    /// Applies a model's dish pick. The model may only add caution: the verdict after merging is
+    /// never lower than before, and no rules reason is ever removed. An id that was not offered as a
+    /// candidate, or "unknown", adds nothing but the gloss.
+    func merge(_ result: LineResult, model: ModelLineMatch, candidates: [String], route: Route,
+               profile: AllergyProfile) -> LineResult {
+        var out = result
+        let name = model.englishName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if out.gloss == nil, !name.isEmpty {
+            out.gloss = name
+            out.glossIsSuggested = true
+        }
+        guard model.dishId != "unknown", candidates.contains(model.dishId),
+              let dish = pack.dishes.first(where: { $0.id == model.dishId }) else {
+            return out
+        }
+        if out.dish == nil { out.dish = dish }
+        out.reasons = dedupe(out.reasons + dishReasons(dish, profile: profile, source: .modelMatch))
+        out.route = route
+        let merged = finish(out, profile: profile)
+        // Belt and braces: even if a future rule change computed lower, never go below the rules verdict.
+        out = merged
+        out.verdict = max(merged.verdict, result.verdict)
+        return out
+    }
+
+    /// Applies a cloud recipe (ingredient words). Recipe hits can raise a line to ASK, never to AVOID,
+    /// because a typical recipe is not this kitchen's recipe.
+    func mergeRecipe(_ result: LineResult, ingredients: [String], profile: AllergyProfile) -> LineResult {
+        var out = result
+        var added: [Reason] = []
+        for word in ingredients {
+            for hit in table.scan(word) {
+                for a in hit.entry.allergens where profile.cares(about: a) {
+                    added.append(Reason(allergen: a, source: .cloudRecipe,
+                                        evidence: "Typical recipe (suggested) includes \(word)"))
+                }
+            }
+        }
+        out.reasons = dedupe(out.reasons + added)
+        out.route = .cloud
+        let rulesVerdict = result.verdict
+        let recipeVerdict: Verdict = added.isEmpty ? .noneListed : .ask
+        out.verdict = max(rulesVerdict, recipeVerdict)
+        return out
+    }
+
+    // MARK: Helpers
+
+    private func textReasons(for text: String, profile: AllergyProfile, source: Reason.Source) -> [Reason] {
+        var out: [Reason] = []
+        for hit in table.scan(text) {
+            for a in hit.entry.allergens where profile.cares(about: a) {
+                switch hit.entry.strength {
+                case .direct:
+                    out.append(Reason(allergen: a, source: source,
+                                      evidence: "Menu says \(hit.entry.term) = \(hit.entry.en)"))
+                case .implies:
+                    out.append(Reason(allergen: a, source: .impliedTerm,
+                                      evidence: "\(hit.entry.term) (\(hit.entry.en)) usually has \(a.shortName)"))
+                }
+            }
+        }
+        return out
+    }
+
+    private func dishReasons(_ dish: PackDish, profile: AllergyProfile, source: Reason.Source?) -> [Reason] {
+        let label = source == .modelMatch ? "Suggested match \(dish.en)" : dish.en
+        var out: [Reason] = []
+        let fromModel = source == .modelMatch
+        for a in dish.contains where profile.cares(about: a) {
+            out.append(Reason(allergen: a, source: fromModel ? .modelContains : .packContains,
+                              evidence: "\(label) contains \(a.shortName)"))
+        }
+        for a in dish.often where profile.cares(about: a) && !dish.contains.contains(a) {
+            out.append(Reason(allergen: a, source: fromModel ? .modelMatch : .packOften,
+                              evidence: "\(label) often has \(a.shortName). \(dish.noteEn)"))
+        }
+        return out
+    }
+
+    /// Computes the verdict from the reasons. Most severe wins.
+    private func finish(_ r: LineResult, profile: AllergyProfile) -> LineResult {
+        var out = r
+        var v: Verdict = .noneListed
+        for reason in out.reasons { v = max(v, Self.severity(of: reason)) }
+        if v == .noneListed && profile.severe {
+            out.reasons.append(Reason(allergen: nil, source: .crossContact,
+                                      evidence: "Severe allergy: ask about shared oil and cross-contact."))
+            v = .ask
+        }
+        out.verdict = v
+        return out
+    }
+
+    static func severity(of reason: Reason) -> Verdict {
+        switch reason.source {
+        // A model-picked dish that always contains the allergen raises to AVOID; "often" raises to ASK.
+        case .menuText, .packContains, .modelContains: return .avoid
+        case .packOften, .impliedTerm, .unknownDish, .cloudRecipe, .crossContact, .modelMatch: return .ask
+        }
+    }
+
+    private func dedupe(_ reasons: [Reason]) -> [Reason] {
+        var seen = Set<Reason>()
+        return reasons.filter { seen.insert($0).inserted }
+    }
+}
