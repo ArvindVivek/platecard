@@ -1,0 +1,46 @@
+import Foundation
+
+/// Remote Config keys (spec section 4) with in-app defaults. The app behaves identically with
+/// these defaults when Firebase is not configured.
+struct RemoteSettings: Equatable, Sendable {
+    /// Billing-free Spark text model (docs/research.md, "Spark text models").
+    var cloudModelName = "gemini-4-hydrogen"
+    var onDeviceEnabled = true
+    var cloudExplainEnabled = true
+    var chunkLines = MatchPrompt.defaultChunk
+    var verdictCopyNone = "No listed allergens — still ask"
+    var warningBanner = ""
+
+    static let defaults = RemoteSettings()
+
+    enum Key: String, CaseIterable {
+        case cloudModelName = "cloud_model_name"
+        case onDeviceEnabled = "on_device_enabled"
+        case cloudExplainEnabled = "cloud_explain_enabled"
+        case chunkLines = "chunk_lines"
+        case verdictCopyNone = "verdict_copy_none"
+        case warningBanner = "warning_banner"
+    }
+
+    /// Defaults dictionary handed to `RemoteConfig.setDefaults`.
+    var asDefaults: [String: NSObject] {
+        [
+            Key.cloudModelName.rawValue: cloudModelName as NSString,
+            Key.onDeviceEnabled.rawValue: NSNumber(value: onDeviceEnabled),
+            Key.cloudExplainEnabled.rawValue: NSNumber(value: cloudExplainEnabled),
+            Key.chunkLines.rawValue: NSNumber(value: chunkLines),
+            Key.verdictCopyNone.rawValue: verdictCopyNone as NSString,
+            Key.warningBanner.rawValue: warningBanner as NSString,
+        ]
+    }
+
+    /// Guards against a bad remote value: the "still ask" copy must never be replaced by
+    /// something that drops the "ask" or says "safe".
+    static func sanitizedVerdictCopy(_ s: String) -> String {
+        let lower = s.lowercased()
+        if s.isEmpty || !lower.contains("ask") || lower.range(of: #"\bsafe\b"#, options: .regularExpression) != nil {
+            return defaults.verdictCopyNone
+        }
+        return s
+    }
+}
