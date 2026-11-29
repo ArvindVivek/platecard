@@ -1,0 +1,89 @@
+name: Platecard
+options:
+  bundleIdPrefix: dev.platecard
+  deploymentTarget:
+    iOS: "27.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    # Off so the optional GoogleService-Info.plist copy step can read a file that may not exist.
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk.git
+    from: "13.2.0"
+targets:
+  Platecard:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - "**/GoogleService-Info.plist"
+          - "**/GoogleService-Info.example.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.platecard.app
+        PRODUCT_NAME: Platecard
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Platecard
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSCameraUsageDescription: "Platecard reads the menu in your photo on this phone."
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Platecard reads the menu in the photo you pick."
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        OTHER_LDFLAGS: "-ObjC"
+    dependencies:
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseAILogic
+      - package: Firebase
+        product: FirebaseAppCheck
+      - package: Firebase
+        product: FirebaseRemoteConfig
+    postBuildScripts:
+      - name: Copy GoogleService-Info.plist if present
+        basedOnDependencyAnalysis: false
+        script: |
+          # The real plist is gitignored. Without it the app runs on-device and rules-only routes.
+          SRC="${SRCROOT}/App/Firebase/GoogleService-Info.plist"
+          if [ -f "${SRC}" ]; then cp "${SRC}" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist"; fi
+  PlatecardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+      - path: fixtures
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: Platecard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.platecard.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Platecard.app/Platecard"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  Platecard:
+    build:
+      targets:
+        Platecard: all
+        PlatecardTests: [test]
+    test:
+      targets:
+        - PlatecardTests
+      environmentVariables:
+        PLATECARD_UNDER_TEST: "1"
+    run:
+      environmentVariables:
+        FIRDebugEnabled: "0"
