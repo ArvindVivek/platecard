@@ -5,6 +5,10 @@ struct ResultsList: View {
     @State private var selected: LineResult.ID?
 
     var body: some View {
+        ScrollViewReader { proxy in list(proxy) }
+    }
+
+    private func list(_ proxy: ScrollViewProxy) -> some View {
         List {
             Section {
                 ForEach(model.rows) { row in
@@ -23,6 +27,10 @@ struct ResultsList: View {
         .task {
             if model.demo == "detail" || model.demo == "card" {
                 selected = model.rows.first { $0.verdict == .avoid }?.id
+            }
+            if model.demo == "end", let last = model.rows.last?.id {
+                try? await Task.sleep(for: .seconds(1))
+                proxy.scrollTo(last, anchor: .bottom)
             }
         }
         .sheet(item: Binding(get: { selected.flatMap { id in model.rows.first { $0.id == id } } },

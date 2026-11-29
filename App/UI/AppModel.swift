@@ -49,7 +49,7 @@ final class AppModel {
         #endif
     }
 
-    /// Screenshot hook (DEBUG only): `-PlatecardDemo onboarding|results|detail|card` sets the probe
+    /// Screenshot hook (DEBUG only): `-PlatecardDemo onboarding|results|end|detail|card` sets the probe
     /// profile (fish, shellfish, egg) and opens that screen, so captures need no taps.
     private(set) var demo: String?
 
