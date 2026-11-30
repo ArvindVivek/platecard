@@ -1,0 +1,223 @@
+{
+ "about": "Recorded by running the Swift Core (App/Core/*.swift) on macOS through fixtures/parity/oracle/main.swift. Both the iOS tests and the web tests must reproduce every expectation exactly.",
+ "tolerance": "compare distances within 1e-9",
+ "count": 8,
+ "candidates": [
+  {
+   "expected": [
+    {
+     "distance": 0,
+     "id": "ebi-tempura"
+    },
+    {
+     "distance": 0.8,
+     "id": "tendon"
+    },
+    {
+     "distance": 0.8333333333333334,
+     "id": "tempura-moriawase"
+    },
+    {
+     "distance": 0.875,
+     "id": "shoyu-ramen"
+    },
+    {
+     "distance": 0.875,
+     "id": "tonkotsu-ramen"
+    }
+   ],
+   "line": "えび天ぷら",
+   "match": "ebi-tempura",
+   "pack": "ja"
+  },
+  {
+   "expected": [
+    {
+     "distance": 0.058823529411764705,
+     "id": "tortilla-espanola"
+    },
+    {
+     "distance": 0.6470588235294118,
+     "id": "natillas"
+    },
+    {
+     "distance": 0.65,
+     "id": "zarzuela-de-mariscos"
+    },
+    {
+     "distance": 0.6666666666666666,
+     "id": "sardinas-a-la-plancha"
+    },
+    {
+     "distance": 0.6842105263157895,
+     "id": "mejillones-al-vapor"
+    }
+   ],
+   "line": "Tortilla esparola",
+   "match": "tortilla-espanola",
+   "pack": "es"
+  },
+  {
+   "expected": [
+    {
+     "distance": 0,
+     "id": "croquetas-de-jamon"
+    },
+    {
+     "distance": 0.5454545454545454,
+     "id": "huevos-rotos"
+    },
+    {
+     "distance": 0.5555555555555556,
+     "id": "sopa-de-ajo"
+    },
+    {
+     "distance": 0.6,
+     "id": "zarzuela-de-mariscos"
+    },
+    {
+     "distance": 0.6111111111111112,
+     "id": "turron"
+    }
+   ],
+   "line": "Croquetas de jamón",
+   "match": "croquetas-de-jamon",
+   "pack": "es"
+  },
+  {
+   "expected": [
+    {
+     "distance": 0.5714285714285714,
+     "id": "fabada-asturiana"
+    },
+    {
+     "distance": 0.6190476190476191,
+     "id": "calamares-a-la-romana"
+    },
+    {
+     "distance": 0.625,
+     "id": "mejillones-al-vapor"
+    },
+    {
+     "distance": 0.6666666666666666,
+     "id": "callos-a-la-madrilena"
+    },
+    {
+     "distance": 0.6666666666666666,
+     "id": "crema-catalana"
+    }
+   ],
+   "line": "Hamburguesa americana",
+   "match": null,
+   "pack": "es"
+  },
+  {
+   "expected": [
+    {
+     "distance": 0.06666666666666668,
+     "id": "gambas-al-ajillo"
+    },
+    {
+     "distance": 0.5833333333333334,
+     "id": "pollo-al-ajillo"
+    },
+    {
+     "distance": 0.625,
+     "id": "bacalao-al-pil-pil"
+    },
+    {
+     "distance": 0.625,
+     "id": "ensaladilla-rusa"
+    },
+    {
+     "distance": 0.6666666666666666,
+     "id": "fabada-asturiana"
+    }
+   ],
+   "line": "gambas al ajillo con pan",
+   "match": "gambas-al-ajillo",
+   "pack": "es"
+  },
+  {
+   "expected": [
+    {
+     "distance": 0.3,
+     "id": "tonkotsu-ramen"
+    },
+    {
+     "distance": 0.7,
+     "id": "miso-ramen"
+    },
+    {
+     "distance": 0.7,
+     "id": "shoyu-ramen"
+    },
+    {
+     "distance": 0.7,
+     "id": "tantanmen"
+    },
+    {
+     "distance": 0.7,
+     "id": "tonkatsu"
+    }
+   ],
+   "line": "濃厚とんこつらぁめん",
+   "match": null,
+   "pack": "ja"
+  },
+  {
+   "expected": [
+    {
+     "distance": 0.625,
+     "id": "ebi-tempura"
+    },
+    {
+     "distance": 0.625,
+     "id": "tempura-moriawase"
+    },
+    {
+     "distance": 0.75,
+     "id": "karaage"
+    },
+    {
+     "distance": 0.875,
+     "id": "curry-rice"
+    },
+    {
+     "distance": 0.875,
+     "id": "dorayaki"
+    }
+   ],
+   "line": "季節の天ぷら盛り",
+   "match": null,
+   "pack": "ja"
+  },
+  {
+   "expected": [
+    {
+     "distance": 0.3333333333333333,
+     "id": "chawanmushi"
+    },
+    {
+     "distance": 0.8,
+     "id": "oden"
+    },
+    {
+     "distance": 0.8,
+     "id": "sushi-nigiri"
+    },
+    {
+     "distance": 0.8,
+     "id": "tendon"
+    },
+    {
+     "distance": 0.8,
+     "id": "tonkatsu"
+    }
+   ],
+   "line": "茶わんむし",
+   "match": null,
+   "pack": "ja"
+  }
+ ]
+}

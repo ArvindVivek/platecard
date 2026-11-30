@@ -1,0 +1,1272 @@
+{
+ "about": "Recorded by running the Swift Core (App/Core/*.swift) on macOS through fixtures/parity/oracle/main.swift. Both the iOS tests and the web tests must reproduce every expectation exactly.",
+ "rule": "id = lang + '_' + sha256hex(utf8(fold(name)))",
+ "count": 253,
+ "keys": [
+  {
+   "id": "ja_014b6e153062e8695f70250c514903371add4d08ac641f14b54d15cb5a3c01df",
+   "lang": "ja",
+   "name": "揚げ出し豆腐"
+  },
+  {
+   "id": "ja_ee5f1cc6fce5986e1c20e3e7de19002fd5409f68ed4a5f3dc1a222ee3c76c64a",
+   "lang": "ja",
+   "name": "あげだしどうふ"
+  },
+  {
+   "id": "ja_9fe00421f6e6124ce2acc7a0905e9c216835b3eb36bb38b85584f6cff523dde3",
+   "lang": "ja",
+   "name": "揚げだし豆腐"
+  },
+  {
+   "id": "ja_bda81ed853264680ca86698d450252cabe925268ba341c5f641511f331ed88b8",
+   "lang": "ja",
+   "name": "鶏の唐揚げ"
+  },
+  {
+   "id": "ja_4e2516eba44f103e0bda00d36c345bb55465e990ffc757a120e635fae35868f4",
+   "lang": "ja",
+   "name": "唐揚げ"
+  },
+  {
+   "id": "ja_4cf29d199cb39bd4d4f397fedae09a7cccda436fd410e026c1e73ab656b996d9",
+   "lang": "ja",
+   "name": "からあげ"
+  },
+  {
+   "id": "ja_99839feabdf248a49b79a1ad9c0d5cd0549c9e6a0a78e7737fc88d805e5dd853",
+   "lang": "ja",
+   "name": "から揚げ"
+  },
+  {
+   "id": "ja_77c1140dce059481a2f54f0a855be47948ba89444d13698d658a1f84b27b7db2",
+   "lang": "ja",
+   "name": "鶏のから揚げ"
+  },
+  {
+   "id": "ja_b25b84a7a38c2a6f2a5e04669f8dcfdfdb847ed32630e8f102550cc7a957ac0d",
+   "lang": "ja",
+   "name": "海老天ぷら"
+  },
+  {
+   "id": "ja_c27cf6f87a7b44767f767eea8dc2e89fe1f37ccdfda104214dbe1f4ecb73bafd",
+   "lang": "ja",
+   "name": "えびてんぷら"
+  },
+  {
+   "id": "ja_ee2575986a04730df96546ff25e73e255706f9e705d34d077e50435dfcb33169",
+   "lang": "ja",
+   "name": "エビ天ぷら"
+  },
+  {
+   "id": "ja_e2de8680b27848a89ee96f853941d4771855a554bc1064906a92fbd6e1f647cc",
+   "lang": "ja",
+   "name": "海老天"
+  },
+  {
+   "id": "ja_c44e259c150571f043604cb261a597f98924d5e9bcdd24feb579b9c29db8fb95",
+   "lang": "ja",
+   "name": "海老天麩羅"
+  },
+  {
+   "id": "ja_1db618702f460fda2e4fd4be45cfd5c4a45a06e2d14cb275d35228f2194a45a4",
+   "lang": "ja",
+   "name": "茶碗蒸し"
+  },
+  {
+   "id": "ja_ecaf98d98bbe86a27518a950fb8be7efc6b5ccae5b76a317027de266362f942b",
+   "lang": "ja",
+   "name": "ちゃわんむし"
+  },
+  {
+   "id": "ja_54d30e60b4c2f3dbbafc0a229dd10dab47e9f2671081a99dc90c1a147e738ed9",
+   "lang": "ja",
+   "name": "胡麻和え"
+  },
+  {
+   "id": "ja_0a4ab113d03a2a21c4f6e6a11c3c174057901aa862c0796ab32ce3e4104d0821",
+   "lang": "ja",
+   "name": "ごまあえ"
+  },
+  {
+   "id": "ja_b413fae76a60f2fc72e1bc3c6b4191d95b2c443f0fa81372ca0bf77cf4a42e23",
+   "lang": "ja",
+   "name": "ごま和え"
+  },
+  {
+   "id": "ja_b413fae76a60f2fc72e1bc3c6b4191d95b2c443f0fa81372ca0bf77cf4a42e23",
+   "lang": "ja",
+   "name": "ゴマ和え"
+  },
+  {
+   "id": "ja_63ba663f2750d262c0fd77869d6e42afa426872bd29170ea590e5fb558589be4",
+   "lang": "ja",
+   "name": "味噌ラーメン"
+  },
+  {
+   "id": "ja_2b134fbfb7f2b0d138b5fcdf8e387bdcdc63c735063082926a673ad624374843",
+   "lang": "ja",
+   "name": "みそラーメン"
+  },
+  {
+   "id": "ja_63ba663f2750d262c0fd77869d6e42afa426872bd29170ea590e5fb558589be4",
+   "lang": "ja",
+   "name": "味噌らーめん"
+  },
+  {
+   "id": "ja_2b134fbfb7f2b0d138b5fcdf8e387bdcdc63c735063082926a673ad624374843",
+   "lang": "ja",
+   "name": "みそらーめん"
+  },
+  {
+   "id": "ja_4a45466f90f1f0d37b616506f26c3a73b7019e799f6c214ef69688fe4c13cf1c",
+   "lang": "ja",
+   "name": "醤油ラーメン"
+  },
+  {
+   "id": "ja_29b8dd455fbba6c26da541ccddfc32719cf113b78b8c2ec202b5d36bd5e7079c",
+   "lang": "ja",
+   "name": "しょうゆラーメン"
+  },
+  {
+   "id": "ja_a436966a910fa7a8c234c10aad8706396ec580286faabec2345edb1240bddb2e",
+   "lang": "ja",
+   "name": "しょう油ラーメン"
+  },
+  {
+   "id": "ja_f12d86fcf39f27fa7a47fdd35e5e80fce1fb5e02323b747b6c9342d51cb3ba2a",
+   "lang": "ja",
+   "name": "豚骨ラーメン"
+  },
+  {
+   "id": "ja_50cf40e44c0c462362c0ee21fea1e82d58f20b34f261d67fc0579944909129d0",
+   "lang": "ja",
+   "name": "とんこつラーメン"
+  },
+  {
+   "id": "ja_50cf40e44c0c462362c0ee21fea1e82d58f20b34f261d67fc0579944909129d0",
+   "lang": "ja",
+   "name": "とんこつらーめん"
+  },
+  {
+   "id": "ja_63e6f12b7f836590aaf6c7af664da0e166a40917de4084e253252663a2b18557",
+   "lang": "ja",
+   "name": "うどん"
+  },
+  {
+   "id": "ja_eaa0daaf21a10700b933ab9b6307c717ea5a1907a94eeb475c59ae589565a2dd",
+   "lang": "ja",
+   "name": "饂飩"
+  },
+  {
+   "id": "ja_63e6f12b7f836590aaf6c7af664da0e166a40917de4084e253252663a2b18557",
+   "lang": "ja",
+   "name": "ウドン"
+  },
+  {
+   "id": "ja_973e11b80f8e44d8aa785ccb60856e2404295bb521658a925bab6951a998cdf2",
+   "lang": "ja",
+   "name": "きつねうどん"
+  },
+  {
+   "id": "ja_973e11b80f8e44d8aa785ccb60856e2404295bb521658a925bab6951a998cdf2",
+   "lang": "ja",
+   "name": "キツネうどん"
+  },
+  {
+   "id": "ja_31232bf698830efd9550669b0355876478c749dc47df4859e5e52f603248520b",
+   "lang": "ja",
+   "name": "天ぷら盛り合わせ"
+  },
+  {
+   "id": "ja_dba9d4b2b1498dce83cc3e4a65f53a0087e157ca55430fd45e343e1090775e90",
+   "lang": "ja",
+   "name": "天ぷら盛合せ"
+  },
+  {
+   "id": "ja_9baca65230cdc91ff929c2f673dceb71741025b1f7753d0923befada692dcc34",
+   "lang": "ja",
+   "name": "てんぷら盛り合わせ"
+  },
+  {
+   "id": "ja_46cd443a681b86e4d9c3cda992760434de06d01f536c81d3d1daf74133b70edc",
+   "lang": "ja",
+   "name": "天麩羅盛り合わせ"
+  },
+  {
+   "id": "ja_902ccfcbd31c77a59ee8a27794939f6860e44bbf9e53d850a71dace44cbc8096",
+   "lang": "ja",
+   "name": "とんかつ"
+  },
+  {
+   "id": "ja_71d4cb14b35571345c68a3e05b73d34b935010efeb49cb06a149966395ad2cb6",
+   "lang": "ja",
+   "name": "豚カツ"
+  },
+  {
+   "id": "ja_902ccfcbd31c77a59ee8a27794939f6860e44bbf9e53d850a71dace44cbc8096",
+   "lang": "ja",
+   "name": "トンカツ"
+  },
+  {
+   "id": "ja_71d4cb14b35571345c68a3e05b73d34b935010efeb49cb06a149966395ad2cb6",
+   "lang": "ja",
+   "name": "豚かつ"
+  },
+  {
+   "id": "ja_4eb07428bbd207d2f721832ad4cd1249b06592cbfcbe99753fed43d109d77556",
+   "lang": "ja",
+   "name": "カツ丼"
+  },
+  {
+   "id": "ja_f5a2978be4cc9f637500be2a989e606c4407ba179456e4f5945f000734530041",
+   "lang": "ja",
+   "name": "かつどん"
+  },
+  {
+   "id": "ja_f5a2978be4cc9f637500be2a989e606c4407ba179456e4f5945f000734530041",
+   "lang": "ja",
+   "name": "カツどん"
+  },
+  {
+   "id": "ja_116def894bc4fea9ac7a59711ff2bdcaf38913bedf99ca7e3bafaaa727cdcf5d",
+   "lang": "ja",
+   "name": "親子丼"
+  },
+  {
+   "id": "ja_5d4f09c6817170d00ab5dcac94b89d053af233406471462e21c84ce8060bd4ae",
+   "lang": "ja",
+   "name": "おやこどん"
+  },
+  {
+   "id": "ja_7c5974855db29c51f5640a73daf68b44e3678d2e0030bb427de7a8c9d886552d",
+   "lang": "ja",
+   "name": "牛丼"
+  },
+  {
+   "id": "ja_2657d6aa8c3c2abe62a95b51f11d72367b6fc35bec08c16d959622ff72c6f25c",
+   "lang": "ja",
+   "name": "ぎゅうどん"
+  },
+  {
+   "id": "ja_b66b04c2509a7c34f658312d5ff1258eacc8cae4c43c63e7af815b9d0022928a",
+   "lang": "ja",
+   "name": "寿司"
+  },
+  {
+   "id": "ja_e4aab27e4c6bbd247d025670e3ea27f12354be8c82b4918d876a2575a751291b",
+   "lang": "ja",
+   "name": "握り寿司"
+  },
+  {
+   "id": "ja_a4982e8552e41db3154dfcf05422839ac4ae8ce299e277ea45bd4889b6416e89",
+   "lang": "ja",
+   "name": "にぎり寿司"
+  },
+  {
+   "id": "ja_e41391686efa1cd9d877378d94fc5ba117996b12d6e35f417e781ee8aaf91155",
+   "lang": "ja",
+   "name": "すし"
+  },
+  {
+   "id": "ja_14e37d736d14d7c36b732966508d90498323ba4f75f8349c6df84a1cf30be95b",
+   "lang": "ja",
+   "name": "鮨"
+  },
+  {
+   "id": "ja_36930458f2b0b3d00e632a90e95176e5ad47c77987ad28b92597dfdcd79104b8",
+   "lang": "ja",
+   "name": "刺身"
+  },
+  {
+   "id": "ja_398f71fd6c636887ca70c9554943874ce34a1493ca30d2bf376b05e808259d82",
+   "lang": "ja",
+   "name": "さしみ"
+  },
+  {
+   "id": "ja_d47f170dce6c6837957d3f25158608babcfb71cf18b3decc61861eebaeb1e3a5",
+   "lang": "ja",
+   "name": "お刺身"
+  },
+  {
+   "id": "ja_a50990ae561d7831dab1f1283530e36075d638dc940cf41f5ba20f729514ad7c",
+   "lang": "ja",
+   "name": "刺し身"
+  },
+  {
+   "id": "ja_0891e1a3c69d0b9434c5079f68f3f3246660a940ef921506d6d85b8036bbd64c",
+   "lang": "ja",
+   "name": "お好み焼き"
+  },
+  {
+   "id": "ja_565b912dd9df44a2cf4d9c9541d4fb091f8bf5cbac1a497e49c645ae918f02e9",
+   "lang": "ja",
+   "name": "おこのみやき"
+  },
+  {
+   "id": "ja_96d06708892fbd650de989f61b382ea5e2777fade8ab0178d37245e57d9c8e6a",
+   "lang": "ja",
+   "name": "お好み焼"
+  },
+  {
+   "id": "ja_a033ad4ee2ea06c0fc4aa2d81b0d6a3522fdcbe22be2bb5debf90afee8efca51",
+   "lang": "ja",
+   "name": "たこ焼き"
+  },
+  {
+   "id": "ja_0c82de7ef9958cfe6a8af51c6385b9bbfd54d8311f22991e51d5605da013b0de",
+   "lang": "ja",
+   "name": "たこやき"
+  },
+  {
+   "id": "ja_a033ad4ee2ea06c0fc4aa2d81b0d6a3522fdcbe22be2bb5debf90afee8efca51",
+   "lang": "ja",
+   "name": "タコ焼き"
+  },
+  {
+   "id": "ja_ba430b74a6dc97dddc42005c65f08a63f90a7c6f9f2eee0a67ff390eca9d7d6f",
+   "lang": "ja",
+   "name": "餃子"
+  },
+  {
+   "id": "ja_2f5e54ca35f4c79a8b2dfee8a07fc5d963f83428fea8be6cdb7e7130cb27f7ef",
+   "lang": "ja",
+   "name": "ぎょうざ"
+  },
+  {
+   "id": "ja_9dbf85c8021d18b26c73315cfdc6b6b252c615e3e425cc3e47bae2b12208705a",
+   "lang": "ja",
+   "name": "ギョーザ"
+  },
+  {
+   "id": "ja_2f5e54ca35f4c79a8b2dfee8a07fc5d963f83428fea8be6cdb7e7130cb27f7ef",
+   "lang": "ja",
+   "name": "ギョウザ"
+  },
+  {
+   "id": "ja_fef547208e0aff9a2499d06cf06bd0eb7745d82e738c841a308fe366b0345802",
+   "lang": "ja",
+   "name": "焼き鳥"
+  },
+  {
+   "id": "ja_2fc34afa13622608a8a87c272f321f6d61f58c993f746fdf3ebdda06d839d880",
+   "lang": "ja",
+   "name": "やきとり"
+  },
+  {
+   "id": "ja_234bf023226d9d1d23e33196610b5a639984e46d11ab766eccf0777cd880ae38",
+   "lang": "ja",
+   "name": "焼鳥"
+  },
+  {
+   "id": "ja_2fc34afa13622608a8a87c272f321f6d61f58c993f746fdf3ebdda06d839d880",
+   "lang": "ja",
+   "name": "ヤキトリ"
+  },
+  {
+   "id": "ja_a8221b13e6a3218da4045f265b80f6216bfddeebce7791107e8988451b564e56",
+   "lang": "ja",
+   "name": "照り焼きチキン"
+  },
+  {
+   "id": "ja_ec201de72f0ed31a0612e6b42e998c977a3fff5afe65a65e8a641e236cb2bb06",
+   "lang": "ja",
+   "name": "照り焼き"
+  },
+  {
+   "id": "ja_945523c520be1913468cb14947d2dd75248985057b72166667ed67ed513a4724",
+   "lang": "ja",
+   "name": "てりやき"
+  },
+  {
+   "id": "ja_f4c4cb93a5575b75f902a5d5d78fde48681ddecb5d1cf3e1ba437812dd403c3e",
+   "lang": "ja",
+   "name": "鶏の照り焼き"
+  },
+  {
+   "id": "ja_9da132c4beaaf17ee2dfc9cfd97e88fa9ce99a3b7868ac05eb5c7e7ae92c629b",
+   "lang": "ja",
+   "name": "すき焼き"
+  },
+  {
+   "id": "ja_6a945c6e497395b30b25409c6dcdf9ccd9386383e11cb2eaf9e53995a1ac26ab",
+   "lang": "ja",
+   "name": "スキヤキ"
+  },
+  {
+   "id": "ja_62b8317c1ce25d2056b9dcd205911f9a7b11e05001e388f251128c04787ddd0e",
+   "lang": "ja",
+   "name": "鋤焼き"
+  },
+  {
+   "id": "ja_94eb53d28aedb8751aca8e14b97c4bc17b18b9ff4614aa6e5beeed8b1143a177",
+   "lang": "ja",
+   "name": "しゃぶしゃぶ"
+  },
+  {
+   "id": "ja_94eb53d28aedb8751aca8e14b97c4bc17b18b9ff4614aa6e5beeed8b1143a177",
+   "lang": "ja",
+   "name": "シャブシャブ"
+  },
+  {
+   "id": "ja_a7973a0e844b957a8da40a80338ab681e1ee2ec728b0074962bee4630f1b2dfa",
+   "lang": "ja",
+   "name": "焼きそば"
+  },
+  {
+   "id": "ja_36172769d8c4ccb9854a359bfa214a1f9e7aa2a71ae595db681e5cae8aa8fb74",
+   "lang": "ja",
+   "name": "やきそば"
+  },
+  {
+   "id": "ja_a7973a0e844b957a8da40a80338ab681e1ee2ec728b0074962bee4630f1b2dfa",
+   "lang": "ja",
+   "name": "焼きソバ"
+  },
+  {
+   "id": "ja_be09bfa12154193903da56709569b616635ab4601521907d01aba651f3b75a48",
+   "lang": "ja",
+   "name": "味噌汁"
+  },
+  {
+   "id": "ja_2205c125e9be30ba6c7eb75b086716f0a220e4fc61d8737c31a217d763d5a560",
+   "lang": "ja",
+   "name": "みそしる"
+  },
+  {
+   "id": "ja_ca55464bc986e79339f6443e024de5d85daf201ff248665cd5679fea0bf038c8",
+   "lang": "ja",
+   "name": "お味噌汁"
+  },
+  {
+   "id": "ja_ee09bf27dd6d63d86cbdf1c3f87f85554052f6ee5fcbceabf48087c5c649412c",
+   "lang": "ja",
+   "name": "みそ汁"
+  },
+  {
+   "id": "ja_370f444458c500d75e6f0a8c0c26d43f1cc7c82d659fdb44fcd6086bf668e384",
+   "lang": "ja",
+   "name": "卵焼き"
+  },
+  {
+   "id": "ja_dc2f186de475bcf2ba06756a0da2ef1fcefa4725162036c30ceb78652bc3b323",
+   "lang": "ja",
+   "name": "玉子焼き"
+  },
+  {
+   "id": "ja_1478d0b309a1a38967ee33feb86126568f66a0bf99bf9e4f6c6fdee9ac6ba26a",
+   "lang": "ja",
+   "name": "たまごやき"
+  },
+  {
+   "id": "ja_c87fcb8df1c096eda01610699e79034ea072d44a8f02d2832bf218c74b757ef5",
+   "lang": "ja",
+   "name": "だし巻き卵"
+  },
+  {
+   "id": "ja_62675a6eb99ecb376258d1dfb7f62aa9c02636e1ddf500124537e28d42904b79",
+   "lang": "ja",
+   "name": "おにぎり"
+  },
+  {
+   "id": "ja_08dee98aa394f280e524b7c24e6eff7ea2ecd01360c0e1ed3fe84a7e68d3335a",
+   "lang": "ja",
+   "name": "お握り"
+  },
+  {
+   "id": "ja_e60232d7990eedbbbbc94cb2a482a5ef9415aecf5dd0b364b2d471990bec7dba",
+   "lang": "ja",
+   "name": "御握り"
+  },
+  {
+   "id": "ja_62675a6eb99ecb376258d1dfb7f62aa9c02636e1ddf500124537e28d42904b79",
+   "lang": "ja",
+   "name": "オニギリ"
+  },
+  {
+   "id": "ja_7f8984f0307928b0373b3df7a688a3ed19d2cbdb7e6db5df239b66ff8043eb18",
+   "lang": "ja",
+   "name": "カレーライス"
+  },
+  {
+   "id": "ja_267b576d25e8d7f85d50cf8a8151bc725e86db9bae8fc7cf8fa596161adb2cab",
+   "lang": "ja",
+   "name": "カレー"
+  },
+  {
+   "id": "ja_5b864c338798e6144db1273826181a4f9d2c97795536a51f5dc4c1336f92d83c",
+   "lang": "ja",
+   "name": "ライスカレー"
+  },
+  {
+   "id": "ja_8337e0a690806e1dcead0382e7673c166d922c62e9077e09c8ace7da6ff662f2",
+   "lang": "ja",
+   "name": "コロッケ"
+  },
+  {
+   "id": "ja_8337e0a690806e1dcead0382e7673c166d922c62e9077e09c8ace7da6ff662f2",
+   "lang": "ja",
+   "name": "ころっけ"
+  },
+  {
+   "id": "ja_ee20d305d0700576f62a2201452c4596eaccb6e8a04cee89eaf39a8c133c4fe7",
+   "lang": "ja",
+   "name": "肉じゃが"
+  },
+  {
+   "id": "ja_b6a23a12a4ed3273caa40e012deb366723ce6e9d68be293846450449e06735d2",
+   "lang": "ja",
+   "name": "にくじゃが"
+  },
+  {
+   "id": "ja_cde0f0b127554ca810f94c3ee9d7ee57de3a793f51e47456b1b5de651398f0af",
+   "lang": "ja",
+   "name": "冷奴"
+  },
+  {
+   "id": "ja_d2cbfd165da50ca79e81f450f940a0db4aeef60c4e3d28bbdd2436f43f4370a2",
+   "lang": "ja",
+   "name": "ひややっこ"
+  },
+  {
+   "id": "ja_c809e083a995f16ed7f6dae7e058b5055d0acc4b1065d1a9d1ad9d6794276e44",
+   "lang": "ja",
+   "name": "冷や奴"
+  },
+  {
+   "id": "ja_398d632cb1ebcfed93e73c26242eecbf0311a5f7666d98dbea13d834c2cf8b7e",
+   "lang": "ja",
+   "name": "納豆"
+  },
+  {
+   "id": "ja_ceb4384abddf69511061698d20df4de04202243c0d1825e0fa8a4b0396e1175e",
+   "lang": "ja",
+   "name": "なっとう"
+  },
+  {
+   "id": "ja_ceb4384abddf69511061698d20df4de04202243c0d1825e0fa8a4b0396e1175e",
+   "lang": "ja",
+   "name": "ナットウ"
+  },
+  {
+   "id": "ja_106b8abe1a219b0b14e0a064cfe861f7da7345aa49fa3c93582201b63587f84e",
+   "lang": "ja",
+   "name": "うな丼"
+  },
+  {
+   "id": "ja_2d407e7bfe1f48d7cee18fd7f16f40f960774827b6b134adea439e4651944bc2",
+   "lang": "ja",
+   "name": "鰻丼"
+  },
+  {
+   "id": "ja_1950072747a7a16c135f421f02abf4c31f32dac5c1c5f54e0ac948f942d29eaf",
+   "lang": "ja",
+   "name": "うなぎ丼"
+  },
+  {
+   "id": "ja_c1f4217154281634dc4e7d32ca104fa0d62ca175485b67dd247cea17d2a85628",
+   "lang": "ja",
+   "name": "うな重"
+  },
+  {
+   "id": "ja_fe1ac06732d6de49b185a09778d62573c818537fc5f9ecd703399fa4addebd63",
+   "lang": "ja",
+   "name": "鰻重"
+  },
+  {
+   "id": "ja_a152329840b348b65040af2654cbc6ec93737b77a74f1515dfb10d317cddfa65",
+   "lang": "ja",
+   "name": "天丼"
+  },
+  {
+   "id": "ja_faa5db4e9d691e065a3ac8515e1d7ca34bf92ce353b14a46ba395caed403ac63",
+   "lang": "ja",
+   "name": "てんどん"
+  },
+  {
+   "id": "ja_e1f4baf353a8d7bf80bbf178bdd121ba0695ac916eecb0070e0f4882c9d03c8b",
+   "lang": "ja",
+   "name": "天どん"
+  },
+  {
+   "id": "ja_a5e205b473ff2f3658b04250070cc6dce52bb9ba463bc1cd00952bde07934081",
+   "lang": "ja",
+   "name": "ざるそば"
+  },
+  {
+   "id": "ja_9eca98b0c91cad0883db9c701dcfa4d46e0277e95a108a08b8f16079c9b87198",
+   "lang": "ja",
+   "name": "ざる蕎麦"
+  },
+  {
+   "id": "ja_b84e050737a57af2330debd1b0c670b6f80febfe5465b8c14c6048b724313bbf",
+   "lang": "ja",
+   "name": "もりそば"
+  },
+  {
+   "id": "ja_e2813bbcc4d8acf4f9050c7a6c3896e07162a747b24f9793ac5a22accf88381d",
+   "lang": "ja",
+   "name": "盛りそば"
+  },
+  {
+   "id": "ja_a5e205b473ff2f3658b04250070cc6dce52bb9ba463bc1cd00952bde07934081",
+   "lang": "ja",
+   "name": "ざるソバ"
+  },
+  {
+   "id": "ja_9d929a25c1a8114ddade91fe6aae3c27739a81a58bc31fbf516c72322f5d927f",
+   "lang": "ja",
+   "name": "おでん"
+  },
+  {
+   "id": "ja_9d929a25c1a8114ddade91fe6aae3c27739a81a58bc31fbf516c72322f5d927f",
+   "lang": "ja",
+   "name": "オデン"
+  },
+  {
+   "id": "ja_85e2bdfcc2380527ff96a2d98ea2c9372d422bc6123226afd5cf3e0ae315b5f2",
+   "lang": "ja",
+   "name": "担々麺"
+  },
+  {
+   "id": "ja_3f0b1e3639f552a973d5b3bf201868d3144d3d40b70ec042c6f06bf341f17d2a",
+   "lang": "ja",
+   "name": "担担麺"
+  },
+  {
+   "id": "ja_ca22020d26268cab8d7195f2f721eb41e06cfeb334d7c1e8c68b376ca9e4e753",
+   "lang": "ja",
+   "name": "坦々麺"
+  },
+  {
+   "id": "ja_d53ed0172b9af4a9d01f547975cbfa9836d1c6ddf080f023f3d0daf2485da6b2",
+   "lang": "ja",
+   "name": "たんたんめん"
+  },
+  {
+   "id": "ja_6f6aedaae4ac72e0b592ce34f949e5428cc4a33a7454fdd06d17f90cdb93fa53",
+   "lang": "ja",
+   "name": "大福"
+  },
+  {
+   "id": "ja_323bff28ecf1dff62c3aad938249702621f2fc37f9599b2966013c941ad06925",
+   "lang": "ja",
+   "name": "だいふく"
+  },
+  {
+   "id": "ja_b430c9a8b87e32b0fd2809b1aad494a51bea058026018b6fefc0df0b5f211267",
+   "lang": "ja",
+   "name": "大福餅"
+  },
+  {
+   "id": "ja_e890593933e659e2cceaf34c8d2d6538d4309d9a3b9a25e8421f940ebdfbf398",
+   "lang": "ja",
+   "name": "苺大福"
+  },
+  {
+   "id": "ja_c46d7f93640a4c3789eb1c4d780a800ec706a6d20a3af97c1d18896581f9edb0",
+   "lang": "ja",
+   "name": "どら焼き"
+  },
+  {
+   "id": "ja_b55a73c0de18ccfb958566bc39ecaf78e55f8c5e62e00a005e9d6781aed27e77",
+   "lang": "ja",
+   "name": "どらやき"
+  },
+  {
+   "id": "ja_c46d7f93640a4c3789eb1c4d780a800ec706a6d20a3af97c1d18896581f9edb0",
+   "lang": "ja",
+   "name": "ドラ焼き"
+  },
+  {
+   "id": "es_1c012e18fe9445437714faaadc45f637c56d2ffc913b73bc26c8ca7dd0cd2619",
+   "lang": "es",
+   "name": "Gambas al ajillo"
+  },
+  {
+   "id": "es_1c012e18fe9445437714faaadc45f637c56d2ffc913b73bc26c8ca7dd0cd2619",
+   "lang": "es",
+   "name": "gambas al ajillo"
+  },
+  {
+   "id": "es_3064f847a566dbcb6a6314d15b3b9a8f1bf3602e7cbe68051109cae2f97d42a0",
+   "lang": "es",
+   "name": "Tortilla española"
+  },
+  {
+   "id": "es_3064f847a566dbcb6a6314d15b3b9a8f1bf3602e7cbe68051109cae2f97d42a0",
+   "lang": "es",
+   "name": "tortilla espanola"
+  },
+  {
+   "id": "es_bff9cf7ad114a405d2093e260170a3fe1a0a6c9fad9e540482d1de9aeddb51f8",
+   "lang": "es",
+   "name": "Tortilla de patatas"
+  },
+  {
+   "id": "es_643d503951dc726833e840362d7f88de6603df592dcdaab49a48d53779a3e12c",
+   "lang": "es",
+   "name": "tortilla de patata"
+  },
+  {
+   "id": "es_56907e7e8194673cc2ad2cb559d218df3e43bbdec1ebb09c5ab16dae41492c2d",
+   "lang": "es",
+   "name": "Croquetas de jamón"
+  },
+  {
+   "id": "es_56907e7e8194673cc2ad2cb559d218df3e43bbdec1ebb09c5ab16dae41492c2d",
+   "lang": "es",
+   "name": "croquetas de jamon"
+  },
+  {
+   "id": "es_7aaa2fbfc5877d91d594d51e2fc18c86057e703f9744ca10a1d969ee4463b169",
+   "lang": "es",
+   "name": "Croquetas de jamon iberico"
+  },
+  {
+   "id": "es_28eef347372fb109f74b3e6510f34436557c2e357f3352f6514f8995963ff21c",
+   "lang": "es",
+   "name": "Pulpo a la gallega"
+  },
+  {
+   "id": "es_28eef347372fb109f74b3e6510f34436557c2e357f3352f6514f8995963ff21c",
+   "lang": "es",
+   "name": "pulpo a la gallega"
+  },
+  {
+   "id": "es_8ccb44947f70327b28561dd80969d3b6eb7d69e98583b13ba7d11e04cdb873ed",
+   "lang": "es",
+   "name": "Pulpo á feira"
+  },
+  {
+   "id": "es_8ccb44947f70327b28561dd80969d3b6eb7d69e98583b13ba7d11e04cdb873ed",
+   "lang": "es",
+   "name": "pulpo a feira"
+  },
+  {
+   "id": "es_365541b951b4160eb510fb913fb1b20f943f0fedddca3193e89c65351a05f2ae",
+   "lang": "es",
+   "name": "Ensalada con nueces"
+  },
+  {
+   "id": "es_365541b951b4160eb510fb913fb1b20f943f0fedddca3193e89c65351a05f2ae",
+   "lang": "es",
+   "name": "ensalada con nueces"
+  },
+  {
+   "id": "es_d785d00e7e30f1539fbc994ecbd673e7d74e6c3b4ccddcca5ef4d7ae9a1376e2",
+   "lang": "es",
+   "name": "Ensalada de nueces"
+  },
+  {
+   "id": "es_a74ccaea1534ed369502f3f20ebcf77dba2d02eaf56981b83e35c54fca7554c9",
+   "lang": "es",
+   "name": "Flan de huevo"
+  },
+  {
+   "id": "es_a74ccaea1534ed369502f3f20ebcf77dba2d02eaf56981b83e35c54fca7554c9",
+   "lang": "es",
+   "name": "flan de huevo"
+  },
+  {
+   "id": "es_9ceb0283c37063c997aa5e3b7d9d55211d7dc636affbf614affa5f15f7881b74",
+   "lang": "es",
+   "name": "Flan casero"
+  },
+  {
+   "id": "es_714397df0a3a37f769b52a3560fbf1e30c4e916b936b840853a0a46727a0d244",
+   "lang": "es",
+   "name": "Paella de marisco"
+  },
+  {
+   "id": "es_714397df0a3a37f769b52a3560fbf1e30c4e916b936b840853a0a46727a0d244",
+   "lang": "es",
+   "name": "paella de marisco"
+  },
+  {
+   "id": "es_85785c712b949202307f70428c4999d15c899bbc62ab770b89dbefecd4e62b59",
+   "lang": "es",
+   "name": "Paella marinera"
+  },
+  {
+   "id": "es_74fe3221a535f457e5da99ed0c889e871c4df691bf11e23a0c3f85e7c48ca41c",
+   "lang": "es",
+   "name": "Paella valenciana"
+  },
+  {
+   "id": "es_74fe3221a535f457e5da99ed0c889e871c4df691bf11e23a0c3f85e7c48ca41c",
+   "lang": "es",
+   "name": "paella valenciana"
+  },
+  {
+   "id": "es_6e2ccdbd2b5d5dcb6a8576ea4fb71706e6a620ee2002c64ad3b2919b2020b3b0",
+   "lang": "es",
+   "name": "Gazpacho"
+  },
+  {
+   "id": "es_5573f26d614a2d0c0a133141cc91ab143735dd7ae08e0f5685ecda33a67b99de",
+   "lang": "es",
+   "name": "gazpacho andaluz"
+  },
+  {
+   "id": "es_ccaef423a96f13dc2586cd7303760354eff56965b34811046517dbf71b460ce9",
+   "lang": "es",
+   "name": "Salmorejo"
+  },
+  {
+   "id": "es_ab57c4cd5483844e79a59b879a772b460850dd5ed2ff27ccb43eb1e02a86cab3",
+   "lang": "es",
+   "name": "salmorejo cordobés"
+  },
+  {
+   "id": "es_ab57c4cd5483844e79a59b879a772b460850dd5ed2ff27ccb43eb1e02a86cab3",
+   "lang": "es",
+   "name": "salmorejo cordobes"
+  },
+  {
+   "id": "es_b9456014f0a9974933bf04521baa732cdf78b663a715e24a3be14a9f7860ea8f",
+   "lang": "es",
+   "name": "Patatas bravas"
+  },
+  {
+   "id": "es_b9456014f0a9974933bf04521baa732cdf78b663a715e24a3be14a9f7860ea8f",
+   "lang": "es",
+   "name": "patatas bravas"
+  },
+  {
+   "id": "es_6acddd4bdfd44429012e601f82ae52ee7a77adc89366d38a74dd2348501b0011",
+   "lang": "es",
+   "name": "Calamares a la romana"
+  },
+  {
+   "id": "es_6acddd4bdfd44429012e601f82ae52ee7a77adc89366d38a74dd2348501b0011",
+   "lang": "es",
+   "name": "calamares a la romana"
+  },
+  {
+   "id": "es_aec0970153ce0697fb2560196365c025ced60ff86fb2b63b81614e7955387b6b",
+   "lang": "es",
+   "name": "Calamares fritos"
+  },
+  {
+   "id": "es_1caaf8c5260dfcb3ad2469278cb19fc897e5ea9785ff81f8fa04c6768cdf9c7c",
+   "lang": "es",
+   "name": "Boquerones en vinagre"
+  },
+  {
+   "id": "es_1caaf8c5260dfcb3ad2469278cb19fc897e5ea9785ff81f8fa04c6768cdf9c7c",
+   "lang": "es",
+   "name": "boquerones en vinagre"
+  },
+  {
+   "id": "es_368b32aa8ade0e26e2581ffd0c73504bb715000edd64ce4105b2c81c7408caeb",
+   "lang": "es",
+   "name": "Albóndigas"
+  },
+  {
+   "id": "es_368b32aa8ade0e26e2581ffd0c73504bb715000edd64ce4105b2c81c7408caeb",
+   "lang": "es",
+   "name": "albondigas"
+  },
+  {
+   "id": "es_08129d5dfd9d2dad463e1452fa124954369e54e58de3fbb2a5f20ae5a8632963",
+   "lang": "es",
+   "name": "Albóndigas en salsa"
+  },
+  {
+   "id": "es_08129d5dfd9d2dad463e1452fa124954369e54e58de3fbb2a5f20ae5a8632963",
+   "lang": "es",
+   "name": "albondigas en salsa"
+  },
+  {
+   "id": "es_aa7476d9baf93ad078a12ebd63b712c88ed773a1f197cb4245a251f15e1ee470",
+   "lang": "es",
+   "name": "Sopa de ajo"
+  },
+  {
+   "id": "es_aa7476d9baf93ad078a12ebd63b712c88ed773a1f197cb4245a251f15e1ee470",
+   "lang": "es",
+   "name": "sopa de ajo"
+  },
+  {
+   "id": "es_8353c27e8372cb69351aed26ad2f306f3dfebd48db311e712397f9fdb91da00c",
+   "lang": "es",
+   "name": "Sopa castellana"
+  },
+  {
+   "id": "es_90aefdd6258702ef6fec88c26d5c421436284859e69148ca107c942643ce8d05",
+   "lang": "es",
+   "name": "Fabada asturiana"
+  },
+  {
+   "id": "es_90aefdd6258702ef6fec88c26d5c421436284859e69148ca107c942643ce8d05",
+   "lang": "es",
+   "name": "fabada asturiana"
+  },
+  {
+   "id": "es_82b956e443066b3179e9493507c12344a87585d36d3aa92ae02710b1f1d1da5f",
+   "lang": "es",
+   "name": "Fabada"
+  },
+  {
+   "id": "es_b854fe52b3dd691087b85a3d4accb9b8a4bbeca6fb8de134bd9abade64ec9d80",
+   "lang": "es",
+   "name": "Cocido madrileño"
+  },
+  {
+   "id": "es_b854fe52b3dd691087b85a3d4accb9b8a4bbeca6fb8de134bd9abade64ec9d80",
+   "lang": "es",
+   "name": "cocido madrileno"
+  },
+  {
+   "id": "es_2294c3a39038592e18d59a1feb681676763e577b8e3f47402aaadaffbd30a937",
+   "lang": "es",
+   "name": "Cocido"
+  },
+  {
+   "id": "es_e51b8bcb14829038cc8f9a71dcdf35e56113d95b1784c7adaf6721b416b945b5",
+   "lang": "es",
+   "name": "Empanada gallega"
+  },
+  {
+   "id": "es_e51b8bcb14829038cc8f9a71dcdf35e56113d95b1784c7adaf6721b416b945b5",
+   "lang": "es",
+   "name": "empanada gallega"
+  },
+  {
+   "id": "es_4987904d867521fbeb8fa014970b094ee000f78d5632fa37eed8861a4447bab5",
+   "lang": "es",
+   "name": "Empanada"
+  },
+  {
+   "id": "es_7a88068c8378bec81508083372579557cff6550ae54bf36f4659e5d5055b0137",
+   "lang": "es",
+   "name": "Pan con tomate"
+  },
+  {
+   "id": "es_7a88068c8378bec81508083372579557cff6550ae54bf36f4659e5d5055b0137",
+   "lang": "es",
+   "name": "pan con tomate"
+  },
+  {
+   "id": "es_68e59d40a20a5e79594478d446dfb104eae0af40a032e7f2886212f4f9dbbcf2",
+   "lang": "es",
+   "name": "Pa amb tomàquet"
+  },
+  {
+   "id": "es_77dae011adcd524fafcf03a206af9fd0cb0dc059abfb7131770a07a313563a58",
+   "lang": "es",
+   "name": "Ensaladilla rusa"
+  },
+  {
+   "id": "es_77dae011adcd524fafcf03a206af9fd0cb0dc059abfb7131770a07a313563a58",
+   "lang": "es",
+   "name": "ensaladilla rusa"
+  },
+  {
+   "id": "es_c1a38df360d8e47244d20f14428854aba12bbd65fb321dd1cd998bc6f216cfec",
+   "lang": "es",
+   "name": "Huevos rotos"
+  },
+  {
+   "id": "es_c1a38df360d8e47244d20f14428854aba12bbd65fb321dd1cd998bc6f216cfec",
+   "lang": "es",
+   "name": "huevos rotos"
+  },
+  {
+   "id": "es_1b0557308a7bea3d81b803ce5f7ef4bd6d40b4b8e50f59ef4b75ce684c55e864",
+   "lang": "es",
+   "name": "Huevos rotos con jamón"
+  },
+  {
+   "id": "es_1b0557308a7bea3d81b803ce5f7ef4bd6d40b4b8e50f59ef4b75ce684c55e864",
+   "lang": "es",
+   "name": "huevos rotos con jamon"
+  },
+  {
+   "id": "es_b2554a51503bd7dccbbc9d79e0e4de1a1309dbebe15d868430aac3c4c5a15d5b",
+   "lang": "es",
+   "name": "Merluza a la vasca"
+  },
+  {
+   "id": "es_b2554a51503bd7dccbbc9d79e0e4de1a1309dbebe15d868430aac3c4c5a15d5b",
+   "lang": "es",
+   "name": "merluza a la vasca"
+  },
+  {
+   "id": "es_40179450014d8c3454063bc32fcb90af937b59ecd49339ffd2953c6421c4ddc5",
+   "lang": "es",
+   "name": "Merluza en salsa verde"
+  },
+  {
+   "id": "es_f93bf3db9998341bc0d2a5054b69cd7c9e7df19e16aedc54bc3430577ba53f98",
+   "lang": "es",
+   "name": "Bacalao al pil pil"
+  },
+  {
+   "id": "es_a350cc8bc6876cab57088e02c26f4b465b9089fb3b59ca5a39b49a4f225484c4",
+   "lang": "es",
+   "name": "bacalao al pil-pil"
+  },
+  {
+   "id": "es_b9babbd002772c97f153044006c43324ae5c32c344926bfe836754920dacf1f6",
+   "lang": "es",
+   "name": "Bacalao al pilpil"
+  },
+  {
+   "id": "es_90a5529e1d01fd280b69e32ccee38e995ca3b28dbb00d5960b35bc5dcb718ab1",
+   "lang": "es",
+   "name": "Sardinas a la plancha"
+  },
+  {
+   "id": "es_90a5529e1d01fd280b69e32ccee38e995ca3b28dbb00d5960b35bc5dcb718ab1",
+   "lang": "es",
+   "name": "sardinas a la plancha"
+  },
+  {
+   "id": "es_4d83fb64237846d8eb7fbd5a1b77b1b632bde9f821234536559ac99e17f8cf08",
+   "lang": "es",
+   "name": "Sardinas asadas"
+  },
+  {
+   "id": "es_1e4148882495f4b8dc9bbd650c8e9ed555f533274a35b49297b4bf0c142bfef3",
+   "lang": "es",
+   "name": "Pescaíto frito"
+  },
+  {
+   "id": "es_1e4148882495f4b8dc9bbd650c8e9ed555f533274a35b49297b4bf0c142bfef3",
+   "lang": "es",
+   "name": "pescaito frito"
+  },
+  {
+   "id": "es_951c1551ef74a9c07c469d1db94798682f0bb625882be285302b38543ea15350",
+   "lang": "es",
+   "name": "Fritura de pescado"
+  },
+  {
+   "id": "es_951c1551ef74a9c07c469d1db94798682f0bb625882be285302b38543ea15350",
+   "lang": "es",
+   "name": "fritura de pescado"
+  },
+  {
+   "id": "es_1dfd50c73c19e89adab476c275a0effc1b97f57a5910824d5717a212062bc964",
+   "lang": "es",
+   "name": "Chipirones en su tinta"
+  },
+  {
+   "id": "es_1dfd50c73c19e89adab476c275a0effc1b97f57a5910824d5717a212062bc964",
+   "lang": "es",
+   "name": "chipirones en su tinta"
+  },
+  {
+   "id": "es_1b0d8f626a8dc068509f204af7a476cf0d8977c755b1a44bd7ac2e51ca0d0f5f",
+   "lang": "es",
+   "name": "Zarzuela de mariscos"
+  },
+  {
+   "id": "es_1b0d8f626a8dc068509f204af7a476cf0d8977c755b1a44bd7ac2e51ca0d0f5f",
+   "lang": "es",
+   "name": "zarzuela de mariscos"
+  },
+  {
+   "id": "es_87fb4df4f61c7c15521cdf0ce460559eb475cdf52d8e45eccfca1b53350ba269",
+   "lang": "es",
+   "name": "Zarzuela"
+  },
+  {
+   "id": "es_2fd7eeb57a71b43e5dfc735ce4f9677b614a136ea0c90738f29ca09cdacb6724",
+   "lang": "es",
+   "name": "Almejas a la marinera"
+  },
+  {
+   "id": "es_2fd7eeb57a71b43e5dfc735ce4f9677b614a136ea0c90738f29ca09cdacb6724",
+   "lang": "es",
+   "name": "almejas a la marinera"
+  },
+  {
+   "id": "es_fbfd6f746f4d46c554c82297efba7bad9a4eb6b2ef557d46a4ce6d0e0daf11cf",
+   "lang": "es",
+   "name": "Churros con chocolate"
+  },
+  {
+   "id": "es_fbfd6f746f4d46c554c82297efba7bad9a4eb6b2ef557d46a4ce6d0e0daf11cf",
+   "lang": "es",
+   "name": "churros con chocolate"
+  },
+  {
+   "id": "es_c3664049707a495590813f9a6a8035813452221dba9998c9e740f2d5bb816e91",
+   "lang": "es",
+   "name": "Churros"
+  },
+  {
+   "id": "es_53f4ca8f99e8cdeec52e1d0a75ab434a7b853771fc28eb4ce4e5a73931007f69",
+   "lang": "es",
+   "name": "Crema catalana"
+  },
+  {
+   "id": "es_53f4ca8f99e8cdeec52e1d0a75ab434a7b853771fc28eb4ce4e5a73931007f69",
+   "lang": "es",
+   "name": "crema catalana"
+  },
+  {
+   "id": "es_7231fdd7e7c30d427b81a916e82841fcb7e294eff15a796c5a59573473abd892",
+   "lang": "es",
+   "name": "Tarta de Santiago"
+  },
+  {
+   "id": "es_7231fdd7e7c30d427b81a916e82841fcb7e294eff15a796c5a59573473abd892",
+   "lang": "es",
+   "name": "tarta de santiago"
+  },
+  {
+   "id": "es_f4f5d547e7073377346ac42e70245e26938725c5ade6f6783c98425eb4ce0ba0",
+   "lang": "es",
+   "name": "Arroz con leche"
+  },
+  {
+   "id": "es_f4f5d547e7073377346ac42e70245e26938725c5ade6f6783c98425eb4ce0ba0",
+   "lang": "es",
+   "name": "arroz con leche"
+  },
+  {
+   "id": "es_83f015557242fcf07c72aa6f39aff9462475e0a0b3e4cce9e8e9ef18b7c05276",
+   "lang": "es",
+   "name": "Natillas"
+  },
+  {
+   "id": "es_83f015557242fcf07c72aa6f39aff9462475e0a0b3e4cce9e8e9ef18b7c05276",
+   "lang": "es",
+   "name": "natillas"
+  },
+  {
+   "id": "es_6292c7eb47b1f4ecef3cb9818025b8c4f5da7837c9fd5a8031dea1219c1420a9",
+   "lang": "es",
+   "name": "Turrón"
+  },
+  {
+   "id": "es_6292c7eb47b1f4ecef3cb9818025b8c4f5da7837c9fd5a8031dea1219c1420a9",
+   "lang": "es",
+   "name": "turron"
+  },
+  {
+   "id": "es_7a67bf2ecd0bd8f1967306144afc6f22e6ea3114f1f9833338de666597db6ed0",
+   "lang": "es",
+   "name": "Turron de Jijona"
+  },
+  {
+   "id": "es_77cae09059f135c03884305ce735ebb0cd04825ad0f78374ca109948ca8ef3db",
+   "lang": "es",
+   "name": "turron de alicante"
+  },
+  {
+   "id": "es_0ae6fcb674ea56fff8ea2ef2546647eafc334742d753441fa462d917be566cb6",
+   "lang": "es",
+   "name": "Migas"
+  },
+  {
+   "id": "es_0ae6fcb674ea56fff8ea2ef2546647eafc334742d753441fa462d917be566cb6",
+   "lang": "es",
+   "name": "migas"
+  },
+  {
+   "id": "es_8c752f9ae0d8bdd6d0882a92fe06b5cd0c915c352576119dc29e84ff4d481a3a",
+   "lang": "es",
+   "name": "Migas extremeñas"
+  },
+  {
+   "id": "es_8c752f9ae0d8bdd6d0882a92fe06b5cd0c915c352576119dc29e84ff4d481a3a",
+   "lang": "es",
+   "name": "migas extremenas"
+  },
+  {
+   "id": "es_718b40c201c7412c5ad7ffb9a321185da246c95db0af038a21143cef74bdfa96",
+   "lang": "es",
+   "name": "Callos a la madrileña"
+  },
+  {
+   "id": "es_718b40c201c7412c5ad7ffb9a321185da246c95db0af038a21143cef74bdfa96",
+   "lang": "es",
+   "name": "callos a la madrilena"
+  },
+  {
+   "id": "es_a86d5bd6bce4ac86ac9cbcc0534fdb777bc034191a967ea1e2fef6fad772e7fe",
+   "lang": "es",
+   "name": "Callos"
+  },
+  {
+   "id": "es_6709efd0daddb66832f6f91c52ca71a9c1fac80a9e30a46e10ea2854d8e4e9cf",
+   "lang": "es",
+   "name": "Pollo al ajillo"
+  },
+  {
+   "id": "es_6709efd0daddb66832f6f91c52ca71a9c1fac80a9e30a46e10ea2854d8e4e9cf",
+   "lang": "es",
+   "name": "pollo al ajillo"
+  },
+  {
+   "id": "es_a59876f4b30e7000d1dcf126c3a409a7a00d968e8a9d435dd5e29838eebaf972",
+   "lang": "es",
+   "name": "Sangría"
+  },
+  {
+   "id": "es_a59876f4b30e7000d1dcf126c3a409a7a00d968e8a9d435dd5e29838eebaf972",
+   "lang": "es",
+   "name": "sangria"
+  },
+  {
+   "id": "es_f4d51ec1a642c47f84aad00d6591f261066614648bce311397d2ac05f2f34ad3",
+   "lang": "es",
+   "name": "Queso manchego"
+  },
+  {
+   "id": "es_f4d51ec1a642c47f84aad00d6591f261066614648bce311397d2ac05f2f34ad3",
+   "lang": "es",
+   "name": "queso manchego"
+  },
+  {
+   "id": "es_33b918f0a7e6fa943937a417d4ba6311305ad3c7674f5bc20fd39e7e75b315ed",
+   "lang": "es",
+   "name": "Tabla de quesos"
+  },
+  {
+   "id": "es_33b918f0a7e6fa943937a417d4ba6311305ad3c7674f5bc20fd39e7e75b315ed",
+   "lang": "es",
+   "name": "tabla de quesos"
+  },
+  {
+   "id": "es_072d3834b0714fa2c801fcdc0da24fbf6fd306d305d1d5d4667e9ff8ddbb0053",
+   "lang": "es",
+   "name": "Mejillones al vapor"
+  },
+  {
+   "id": "es_072d3834b0714fa2c801fcdc0da24fbf6fd306d305d1d5d4667e9ff8ddbb0053",
+   "lang": "es",
+   "name": "mejillones al vapor"
+  },
+  {
+   "id": "es_beb8ec57251e730ea89f479548b97a1b3fb13ee5485eca7f24b3ea4902921926",
+   "lang": "es",
+   "name": "Mejillones a la marinera"
+  },
+  {
+   "id": "ja_941ccf8de83834534515d84ab8ddfc2c574950ec1763ea44ab49c92d649988e1",
+   "lang": "ja",
+   "name": "店長の気まぐれ"
+  },
+  {
+   "id": "ja_6a33e598077235c0423caef5833dc1c9a00b9148d6d3a00ea7e6376abfa29dc3",
+   "lang": "ja",
+   "name": "かき玉汁"
+  },
+  {
+   "id": "es_3064f847a566dbcb6a6314d15b3b9a8f1bf3602e7cbe68051109cae2f97d42a0",
+   "lang": "es",
+   "name": "TORTILLA ESPAÑOLA"
+  },
+  {
+   "id": "es_28eef347372fb109f74b3e6510f34436557c2e357f3352f6514f8995963ff21c",
+   "lang": "es",
+   "name": "  Pulpo   a la gallega "
+  }
+ ]
+}

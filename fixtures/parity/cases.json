@@ -1,0 +1,2278 @@
+{
+ "about": "Recorded by running the Swift Core (App/Core/*.swift) on macOS through fixtures/parity/oracle/main.swift. Both the iOS tests and the web tests must reproduce every expectation exactly.",
+ "verdicts": "avoid | ask | noneListed (Verdict enum case names)",
+ "count": 81,
+ "cases": [
+  {
+   "line": "揚げ出し豆腐",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: dashi broth is often fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "揚げ出し (fried in bonito broth) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Fried tofu in broth often has fish. The broth is usually made with bonito (fish) flakes and soy sauce, and the tofu is dusted in flour or starch before frying.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "agedashi-tofu",
+   "expectedGloss": "Fried tofu in broth"
+  },
+  {
+   "line": "鶏の唐揚げ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: batter often has egg",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Japanese fried chicken often has egg. The marinade is soy sauce based, the coating is flour, and some kitchens add egg to the marinade or batter.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "karaage",
+   "expectedGloss": "Japanese fried chicken"
+  },
+  {
+   "line": "海老天ぷら",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: 海老 = shrimp, written on the menu",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says 海老 = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "天ぷら (tempura batter) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Battered fried shrimp contains shellfish",
+     "source": "packContains"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Battered fried shrimp contains egg",
+     "source": "packContains"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Battered fried shrimp often has fish. The dipping sauce (tentsuyu) is made from soy sauce and fish stock, and the frying oil is often shared with fish items.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "ebi-tempura",
+   "expectedGloss": "Battered fried shrimp"
+  },
+  {
+   "line": "茶碗蒸し",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: egg custard",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "茶碗蒸し (steamed egg custard) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "茶碗蒸し (steamed egg custard (dashi)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Steamed savory egg custard contains egg",
+     "source": "packContains"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Steamed savory egg custard contains fish",
+     "source": "packContains"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Steamed savory egg custard often has shellfish. Made with fish stock, and often holds shrimp or fish cake plus soy sauce or mirin seasoning.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "chawanmushi",
+   "expectedGloss": "Steamed savory egg custard"
+  },
+  {
+   "line": "胡麻和え",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: sesame and soy only",
+   "expectedVerdict": "noneListed",
+   "expectedReasons": [],
+   "expectedDishId": "goma-ae",
+   "expectedGloss": "Vegetables in sesame dressing"
+  },
+  {
+   "line": "味噌ラーメン",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: egg and fish stock often",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "ラーメン (ramen noodles) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Ramen noodles in miso broth often has egg. Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk.",
+     "source": "packOften"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Ramen noodles in miso broth often has fish. Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "miso-ramen",
+   "expectedGloss": "Ramen noodles in miso broth"
+  },
+  {
+   "line": "Gambas al ajillo",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: gambas = shrimp",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says gambas = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Garlic shrimp in olive oil contains shellfish",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "gambas-al-ajillo",
+   "expectedGloss": "Garlic shrimp in olive oil"
+  },
+  {
+   "line": "Tortilla espanola",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: egg",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "tortilla (omelet) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Spanish potato omelet contains egg",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "tortilla-espanola",
+   "expectedGloss": "Spanish potato omelet"
+  },
+  {
+   "line": "Croquetas de jamon",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: egg in the coating",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "croquetas (croquettes) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Ham croquettes contains egg",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "croquetas-de-jamon",
+   "expectedGloss": "Ham croquettes"
+  },
+  {
+   "line": "Pulpo a la gallega",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu",
+   "expectedVerdict": "noneListed",
+   "expectedReasons": [],
+   "expectedDishId": "pulpo-a-la-gallega",
+   "expectedGloss": "Galician-style octopus"
+  },
+  {
+   "line": "Ensalada con nueces",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu",
+   "expectedVerdict": "noneListed",
+   "expectedReasons": [],
+   "expectedDishId": "ensalada-con-nueces",
+   "expectedGloss": "Salad with walnuts"
+  },
+  {
+   "line": "Flan de huevo",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "probe menu: huevo = egg",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Menu says huevo = egg",
+     "source": "menuText"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "flan (egg custard) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Egg custard with caramel contains egg",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "flan-de-huevo",
+   "expectedGloss": "Egg custard with caramel"
+  },
+  {
+   "line": "かき玉汁",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "egg-drop soup, not a pack dish: the table alone says egg",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Menu says かき玉 = egg",
+     "source": "menuText"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "かき玉汁 (egg-drop soup (bonito broth)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "かきたまうどん",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "egg compound",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Menu says かきたま = egg",
+     "source": "menuText"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Thick wheat noodles in broth often has egg. The broth is usually dashi (fish stock) with soy sauce, and tempura or egg toppings are common.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "udon",
+   "expectedGloss": "Thick wheat noodles in broth"
+  },
+  {
+   "line": "玉とじ丼",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "egg compound",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Menu says 玉とじ = simmered with beaten egg",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "カツ卵とじ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "egg compound",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Menu says 卵 = egg",
+     "source": "menuText"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "カツ (breaded cutlet (egg wash)) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Menu says 卵とじ = simmered with beaten egg",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "温玉のせ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "egg compound",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Menu says 温玉 = soft-boiled egg",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "味玉ラーメン",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "egg compound",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "ラーメン (ramen noodles) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Menu says 味玉 = marinated egg",
+     "source": "menuText"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Ramen noodles in miso broth often has egg. Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "miso-ramen",
+   "expectedGloss": "Ramen noodles in miso broth"
+  },
+  {
+   "line": "目玉焼き",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "egg compound",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Menu says 目玉焼き = fried egg",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "天津飯",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "egg compound",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Menu says 天津飯 = crab omelet over rice",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "親子煮",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "egg compound",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "親子 (chicken and egg dish) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "玉ねぎ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "onion: must NOT trigger egg",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "玉ねぎのサラダ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "onion salad: must NOT trigger egg",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "玉こんにゃく",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "konjac balls: must NOT trigger egg",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "茶わん蒸し",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "茶わん蒸し (steamed egg custard (bonito broth)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "茶わんむし",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "茶わんむし (steamed egg custard (bonito broth)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "ちゃわんむし",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "ちゃわんむし (steamed egg custard (dashi)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Steamed savory egg custard contains fish",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "chawanmushi",
+   "expectedGloss": "Steamed savory egg custard"
+  },
+  {
+   "line": "だし巻き玉子",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "だし (dashi (usually bonito stock)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "ダシ (dashi (usually bonito stock)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "揚げ出し豆腐",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "agedashi tofu: dashi -> fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "揚げ出し (fried in bonito broth) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Fried tofu in broth often has fish. The broth is usually made with bonito (fish) flakes and soy sauce, and the tofu is dusted in flour or starch before frying.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "agedashi-tofu",
+   "expectedGloss": "Fried tofu in broth"
+  },
+  {
+   "line": "みそ汁",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "みそ汁 (miso soup (bonito broth)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Miso soup often has fish. The base is dashi (fish stock), some miso contains wheat or barley, and clam versions are common.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "miso-soup",
+   "expectedGloss": "Miso soup"
+  },
+  {
+   "line": "味噌汁",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "味噌汁 (miso soup (dashi)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Miso soup often has fish. The base is dashi (fish stock), some miso contains wheat or barley, and clam versions are common.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "miso-soup",
+   "expectedGloss": "Miso soup"
+  },
+  {
+   "line": "お吸い物",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "吸い物 (clear soup (bonito broth)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "きつねうどん",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "うどん (udon (bonito broth)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Udon with sweet fried tofu often has fish. The broth is usually dashi made with bonito (fish).",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "kitsune-udon",
+   "expectedGloss": "Udon with sweet fried tofu"
+  },
+  {
+   "line": "ざるそば",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "そば (soba (bonito broth)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Cold buckwheat noodles with dipping sauce often has fish. Most soba contains wheat flour, the dipping sauce is soy and fish stock, and buckwheat itself is not tracked here, so ask about it separately.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "zaru-soba",
+   "expectedGloss": "Cold buckwheat noodles with dipping sauce"
+  },
+  {
+   "line": "天ぷら蕎麦",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "dashi: fish",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "蕎麦 (soba (bonito broth)) usually has fish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "エビフライ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "crustacean"
+    ],
+    "severe": false
+   },
+   "note": "katakana shrimp",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says えび = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says エビ = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "えびフライ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "crustacean"
+    ],
+    "severe": false
+   },
+   "note": "hiragana shrimp",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says えび = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says エビ = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "ｴﾋﾞﾌﾗｲ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "crustacean"
+    ],
+    "severe": false
+   },
+   "note": "half-width katakana shrimp",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says えび = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says エビ = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "えび天ぷら",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "crustacean"
+    ],
+    "severe": false
+   },
+   "note": "respelled pack dish",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says えび = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says エビ = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Battered fried shrimp contains shellfish",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "ebi-tempura",
+   "expectedGloss": "Battered fried shrimp"
+  },
+  {
+   "line": "店長の気まぐれ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "unknown dish: ASK",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "Hamburguesa americana",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "unknown dish: ASK",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Not in the Spain dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "海老天ぷら",
+   "pack": "ja",
+   "profile": {
+    "allergens": [],
+    "severe": false
+   },
+   "note": "empty profile never avoids",
+   "expectedVerdict": "noneListed",
+   "expectedReasons": [],
+   "expectedDishId": "ebi-tempura",
+   "expectedGloss": "Battered fried shrimp"
+  },
+  {
+   "line": "胡麻和え",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": true
+   },
+   "note": "severe raises none listed to ASK",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Severe allergy: ask about shared oil and cross-contact.",
+     "source": "crossContact"
+    }
+   ],
+   "expectedDishId": "goma-ae",
+   "expectedGloss": "Vegetables in sesame dressing"
+  },
+  {
+   "line": "海老天ぷら",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "crustacean"
+    ],
+    "severe": true
+   },
+   "note": "severe never lowers AVOID",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says 海老 = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Battered fried shrimp contains shellfish",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "ebi-tempura",
+   "expectedGloss": "Battered fried shrimp"
+  },
+  {
+   "line": "Pulpo a la gallega",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": true
+   },
+   "note": "severe: cross-contact",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Severe allergy: ask about shared oil and cross-contact.",
+     "source": "crossContact"
+    }
+   ],
+   "expectedDishId": "pulpo-a-la-gallega",
+   "expectedGloss": "Galician-style octopus"
+  },
+  {
+   "line": "鶏の唐揚げ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "gluten"
+    ],
+    "severe": false
+   },
+   "note": "karaage batter is wheat, which matters to gluten",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "wheat",
+     "evidence": "唐揚げ (fried chicken (karaage)) usually has wheat",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "gluten",
+     "evidence": "唐揚げ (fried chicken (karaage)) usually has gluten",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "唐揚 (fried chicken (karaage)) usually has wheat",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "gluten",
+     "evidence": "唐揚 (fried chicken (karaage)) usually has gluten",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "揚げ (deep-fried) usually has wheat",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "gluten",
+     "evidence": "揚げ (deep-fried) usually has gluten",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Japanese fried chicken contains wheat",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "karaage",
+   "expectedGloss": "Japanese fried chicken"
+  },
+  {
+   "line": "うどん",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "wheat"
+    ],
+    "severe": false
+   },
+   "note": "wheat noodles",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "wheat",
+     "evidence": "Menu says うどん = udon noodles",
+     "source": "menuText"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Menu says ウドン = udon noodles",
+     "source": "menuText"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Thick wheat noodles in broth contains wheat",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "udon",
+   "expectedGloss": "Thick wheat noodles in broth"
+  },
+  {
+   "line": "Pan con tomate",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "gluten"
+    ],
+    "severe": false
+   },
+   "note": "bread",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "wheat",
+     "evidence": "Menu says pan = bread",
+     "source": "menuText"
+    },
+    {
+     "allergen": "gluten",
+     "evidence": "Menu says pan = bread",
+     "source": "menuText"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Bread with tomato contains wheat",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "pan-con-tomate",
+   "expectedGloss": "Bread with tomato"
+  },
+  {
+   "line": "Cerveza",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "gluten"
+    ],
+    "severe": false
+   },
+   "note": "beer: gluten",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "gluten",
+     "evidence": "Menu says cerveza = beer",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Spain dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "Calamares a la romana",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "mollusc"
+    ],
+    "severe": false
+   },
+   "note": "squid",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "mollusc",
+     "evidence": "Menu says calamares = squid",
+     "source": "menuText"
+    },
+    {
+     "allergen": "mollusc",
+     "evidence": "Battered fried squid rings contains mollusks",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "calamares-a-la-romana",
+   "expectedGloss": "Battered fried squid rings"
+  },
+  {
+   "line": "たこ焼き",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "mollusc"
+    ],
+    "severe": false
+   },
+   "note": "octopus",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "mollusc",
+     "evidence": "Menu says たこ = octopus",
+     "source": "menuText"
+    },
+    {
+     "allergen": "mollusc",
+     "evidence": "Menu says タコ = octopus",
+     "source": "menuText"
+    },
+    {
+     "allergen": "mollusc",
+     "evidence": "Octopus balls contains mollusks",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "takoyaki",
+   "expectedGloss": "Octopus balls"
+  },
+  {
+   "line": "Pollo con cacahuetes",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "peanut"
+    ],
+    "severe": false
+   },
+   "note": "peanut",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "peanut",
+     "evidence": "Menu says cacahuetes = peanuts",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Spain dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "ピーナッツ和え",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "peanut"
+    ],
+    "severe": false
+   },
+   "note": "peanut",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "peanut",
+     "evidence": "Menu says ピーナッツ = peanut",
+     "source": "menuText"
+    },
+    {
+     "allergen": "peanut",
+     "evidence": "ナッツ (nuts) usually has peanut",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "冷奴",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "soy"
+    ],
+    "severe": false
+   },
+   "note": "tofu",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "soy",
+     "evidence": "Chilled tofu contains soy",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "hiyayakko",
+   "expectedGloss": "Chilled tofu"
+  },
+  {
+   "line": "醤油ラーメン",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "soy",
+     "wheat"
+    ],
+    "severe": false
+   },
+   "note": "soy sauce",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "soy",
+     "evidence": "Menu says 醤油 = soy sauce",
+     "source": "menuText"
+    },
+    {
+     "allergen": "soy",
+     "evidence": "醤油ラーメン (soy sauce ramen) usually has soy",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "醤油 (soy sauce (usually contains wheat)) usually has wheat",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Menu says ラーメン = ramen noodles",
+     "source": "menuText"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Ramen in soy sauce broth contains wheat",
+     "source": "packContains"
+    },
+    {
+     "allergen": "soy",
+     "evidence": "Ramen in soy sauce broth contains soy",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "shoyu-ramen",
+   "expectedGloss": "Ramen in soy sauce broth"
+  },
+  {
+   "line": "Queso manchego",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "milk"
+    ],
+    "severe": false
+   },
+   "note": "cheese",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "milk",
+     "evidence": "Menu says queso = cheese",
+     "source": "menuText"
+    },
+    {
+     "allergen": "milk",
+     "evidence": "Menu says manchego = Manchego cheese",
+     "source": "menuText"
+    },
+    {
+     "allergen": "milk",
+     "evidence": "Manchego cheese contains milk",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "queso-manchego",
+   "expectedGloss": "Manchego cheese"
+  },
+  {
+   "line": "Arroz con leche",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "milk"
+    ],
+    "severe": false
+   },
+   "note": "milk",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "milk",
+     "evidence": "Menu says leche = milk",
+     "source": "menuText"
+    },
+    {
+     "allergen": "milk",
+     "evidence": "arroz con leche (rice pudding) usually has milk",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "milk",
+     "evidence": "Rice pudding contains milk",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "arroz-con-leche",
+   "expectedGloss": "Rice pudding"
+  },
+  {
+   "line": "Ensalada con nueces",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "treeNut"
+    ],
+    "severe": false
+   },
+   "note": "walnuts",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "treeNut",
+     "evidence": "Menu says nueces = walnuts",
+     "source": "menuText"
+    },
+    {
+     "allergen": "treeNut",
+     "evidence": "Salad with walnuts contains tree nuts",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "ensalada-con-nueces",
+   "expectedGloss": "Salad with walnuts"
+  },
+  {
+   "line": "アーモンド豆腐",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "treeNut"
+    ],
+    "severe": false
+   },
+   "note": "almond",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "treeNut",
+     "evidence": "Menu says アーモンド = almond",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "Crema de apio",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "celery"
+    ],
+    "severe": false
+   },
+   "note": "celery",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "celery",
+     "evidence": "Menu says apio = celery",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Spain dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "Salchichas con mostaza",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "mustard"
+    ],
+    "severe": false
+   },
+   "note": "mustard",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "mustard",
+     "evidence": "Menu says mostaza = mustard",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Spain dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "おでん",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "mustard"
+    ],
+    "severe": false
+   },
+   "note": "oden is served with karashi",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "mustard",
+     "evidence": "Simmered fish cakes and vegetables often has mustard. The broth uses soy sauce, fish cakes often contain wheat flour, boiled egg is common, and mustard is served on the side.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "oden",
+   "expectedGloss": "Simmered fish cakes and vegetables"
+  },
+  {
+   "line": "Tostada con sésamo",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "sesame"
+    ],
+    "severe": false
+   },
+   "note": "sesame with accent",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "sesame",
+     "evidence": "Menu says sésamo = sesame",
+     "source": "menuText"
+    },
+    {
+     "allergen": "sesame",
+     "evidence": "Menu says sesamo = sesame",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Spain dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "胡麻和え",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "sesame"
+    ],
+    "severe": false
+   },
+   "note": "sesame",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "sesame",
+     "evidence": "Menu says 胡麻 = sesame",
+     "source": "menuText"
+    },
+    {
+     "allergen": "sesame",
+     "evidence": "Vegetables in sesame dressing contains sesame",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "goma-ae",
+   "expectedGloss": "Vegetables in sesame dressing"
+  },
+  {
+   "line": "Mejillones al vino blanco",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "sulfite"
+    ],
+    "severe": false
+   },
+   "note": "wine: sulfites",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "sulfite",
+     "evidence": "vino (wine) usually has sulfites",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "sulfite",
+     "evidence": "vino blanco (white wine) usually has sulfites",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Spain dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "Altramuces",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "lupin"
+    ],
+    "severe": false
+   },
+   "note": "lupin beans",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "lupin",
+     "evidence": "Menu says altramuces = lupin",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Spain dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "Boquerones en vinagre",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "fish"
+    ],
+    "severe": false
+   },
+   "note": "anchovies",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "fish",
+     "evidence": "Menu says boquerones = anchovies",
+     "source": "menuText"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Marinated white anchovies contains fish",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "boquerones-en-vinagre",
+   "expectedGloss": "Marinated white anchovies"
+  },
+  {
+   "line": "Paella de marisco",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "crustacean",
+     "mollusc"
+    ],
+    "severe": false
+   },
+   "note": "seafood",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "marisco (shellfish) usually has shellfish",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "mollusc",
+     "evidence": "marisco (shellfish) usually has mollusks",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Seafood paella contains shellfish",
+     "source": "packContains"
+    },
+    {
+     "allergen": "mollusc",
+     "evidence": "Seafood paella contains mollusks",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "paella-de-marisco",
+   "expectedGloss": "Seafood paella"
+  },
+  {
+   "line": "Tortilla española",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "accent folds",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "tortilla (omelet) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Spanish potato omelet contains egg",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "tortilla-espanola",
+   "expectedGloss": "Spanish potato omelet"
+  },
+  {
+   "line": "TORTILLA ESPAÑOLA",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "upper case and accent fold",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "tortilla (omelet) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Spanish potato omelet contains egg",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "tortilla-espanola",
+   "expectedGloss": "Spanish potato omelet"
+  },
+  {
+   "line": "Tortilla esparola",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "OCR slip still matches",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "tortilla (omelet) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Spanish potato omelet contains egg",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "tortilla-espanola",
+   "expectedGloss": "Spanish potato omelet"
+  },
+  {
+   "line": "Tortilla espariola",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "OCR slip from the demo menu",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "tortilla (omelet) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Spanish potato omelet contains egg",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "tortilla-espanola",
+   "expectedGloss": "Spanish potato omelet"
+  },
+  {
+   "line": "Croquetas de jamón",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "egg",
+     "milk",
+     "wheat"
+    ],
+    "severe": false
+   },
+   "note": "accented pack spelling",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "croquetas (croquettes) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "milk",
+     "evidence": "croquetas (croquettes) usually has milk",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "croquetas (croquettes) usually has wheat",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "milk",
+     "evidence": "Ham croquettes contains milk",
+     "source": "packContains"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Ham croquettes contains wheat",
+     "source": "packContains"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Ham croquettes contains egg",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "croquetas-de-jamon",
+   "expectedGloss": "Ham croquettes"
+  },
+  {
+   "line": "Pescaíto frito",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "fish",
+     "gluten"
+    ],
+    "severe": false
+   },
+   "note": "accented i",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "wheat",
+     "evidence": "frito (fried (often floured)) usually has wheat",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "gluten",
+     "evidence": "frito (fried (often floured)) usually has gluten",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Menu says pescaíto = fried fish",
+     "source": "menuText"
+    },
+    {
+     "allergen": "fish",
+     "evidence": "Mixed fried fish contains fish",
+     "source": "packContains"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Mixed fried fish contains wheat",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "pescaito-frito",
+   "expectedGloss": "Mixed fried fish"
+  },
+  {
+   "line": "Huevos rotos",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "plural huevos",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Menu says huevos = eggs",
+     "source": "menuText"
+    },
+    {
+     "allergen": "egg",
+     "evidence": "Fried eggs over potatoes contains egg",
+     "source": "packContains"
+    }
+   ],
+   "expectedDishId": "huevos-rotos",
+   "expectedGloss": "Fried eggs over potatoes"
+  },
+  {
+   "line": "Huevones",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "word boundary: huevo must not fire inside a longer word",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Not in the Spain dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "Gambas al ajillo con pan",
+   "pack": "es",
+   "profile": {
+    "allergens": [
+     "crustacean",
+     "gluten"
+    ],
+    "severe": false
+   },
+   "note": "contained name plus bread",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says gambas = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Menu says pan = bread",
+     "source": "menuText"
+    },
+    {
+     "allergen": "gluten",
+     "evidence": "Menu says pan = bread",
+     "source": "menuText"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Garlic shrimp in olive oil contains shellfish",
+     "source": "packContains"
+    },
+    {
+     "allergen": "wheat",
+     "evidence": "Garlic shrimp in olive oil often has wheat. Often finished with white wine or sherry, and some kitchens add flour or bread to thicken the oil.",
+     "source": "packOften"
+    }
+   ],
+   "expectedDishId": "gambas-al-ajillo",
+   "expectedGloss": "Garlic shrimp in olive oil"
+  },
+  {
+   "line": "Gambas al ajillo",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "Latin line against the Japan pack",
+   "expectedVerdict": "avoid",
+   "expectedReasons": [
+    {
+     "allergen": "crustacean",
+     "evidence": "Menu says gambas = shrimp",
+     "source": "menuText"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "濃厚とんこつらぁめん",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "demo menu: needs the model to be named",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "季節の天ぷら盛り",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "demo menu",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "天ぷら (tempura batter) usually has egg",
+     "source": "impliedTerm"
+    },
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  },
+  {
+   "line": "季節の炊き合わせ",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "note": "demo menu: not in the pack",
+   "expectedVerdict": "ask",
+   "expectedReasons": [
+    {
+     "allergen": null,
+     "evidence": "Not in the Japan dish list. Ask what is in it.",
+     "source": "unknownDish"
+    }
+   ],
+   "expectedDishId": null,
+   "expectedGloss": null
+  }
+ ]
+}

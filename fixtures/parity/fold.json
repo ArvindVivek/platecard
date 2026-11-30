@@ -1,0 +1,4076 @@
+{
+ "about": "Recorded by running the Swift Core (App/Core/*.swift) on macOS through fixtures/parity/oracle/main.swift. Both the iOS tests and the web tests must reproduce every expectation exactly.",
+ "count": 814,
+ "fold": [
+  {
+   "folded": "jamon iberico",
+   "input": "Jamón IBÉRICO",
+   "isCJK": false
+  },
+  {
+   "folded": "tortilla espanola",
+   "input": "Tortilla española",
+   "isCJK": false
+  },
+  {
+   "folded": "えび",
+   "input": "エビ",
+   "isCJK": true
+  },
+  {
+   "folded": "えび",
+   "input": "えび",
+   "isCJK": true
+  },
+  {
+   "folded": "えび",
+   "input": "ｴﾋﾞ",
+   "isCJK": false
+  },
+  {
+   "folded": "ごま",
+   "input": "ごま",
+   "isCJK": true
+  },
+  {
+   "folded": "こま",
+   "input": "こま",
+   "isCJK": true
+  },
+  {
+   "folded": "ゔぁいおりん",
+   "input": "ヴァイオリン",
+   "isCJK": true
+  },
+  {
+   "folded": "かけ",
+   "input": "ヵヶ",
+   "isCJK": true
+  },
+  {
+   "folded": "わ゙ゐ゙ゑ゙を゙",
+   "input": "ヷヸヹヺ",
+   "isCJK": true
+  },
+  {
+   "folded": "らあめん",
+   "input": "ラーメン",
+   "isCJK": true
+  },
+  {
+   "folded": "らあめん",
+   "input": "ﾗｰﾒﾝ",
+   "isCJK": false
+  },
+  {
+   "folded": "abc 123",
+   "input": "Ａｂｃ　１２３",
+   "isCJK": false
+  },
+  {
+   "folded": "a-b-c-d-e-f-g-h",
+   "input": "a‐b‑c‒d–e—f―g−h",
+   "isCJK": false
+  },
+  {
+   "folded": "multiple spaces and tabs",
+   "input": "  multiple   spaces\tand\ttabs\n",
+   "isCJK": false
+  },
+  {
+   "folded": "nandu",
+   "input": "Ñandú",
+   "isCJK": false
+  },
+  {
+   "folded": "creme brulee",
+   "input": "Crème brûlée",
+   "isCJK": false
+  },
+  {
+   "folded": "平成",
+   "input": "㍻",
+   "isCJK": false
+  },
+  {
+   "folded": "filete",
+   "input": "ﬁlete",
+   "isCJK": false
+  },
+  {
+   "folded": "ca",
+   "input": "ÇA",
+   "isCJK": false
+  },
+  {
+   "folded": "ß",
+   "input": "ß",
+   "isCJK": false
+  },
+  {
+   "folded": "σασ",
+   "input": "ΣΑΣ",
+   "isCJK": false
+  },
+  {
+   "folded": "茶わんむし風",
+   "input": "茶わんむし風",
+   "isCJK": true
+  },
+  {
+   "folded": "pescaito frito",
+   "input": "Pescaíto frito",
+   "isCJK": false
+  },
+  {
+   "folded": "ぱん",
+   "input": "ﾊﾟﾝ",
+   "isCJK": false
+  },
+  {
+   "folded": "ゝゞゝゞ",
+   "input": "ゝゞヽヾ",
+   "isCJK": true
+  },
+  {
+   "folded": "ㇰ",
+   "input": "ㇰ",
+   "isCJK": false
+  },
+  {
+   "folded": "u",
+   "input": "Ü",
+   "isCJK": false
+  },
+  {
+   "folded": "dz",
+   "input": "Ǆ",
+   "isCJK": false
+  },
+  {
+   "folded": "1",
+   "input": "①",
+   "isCJK": false
+  },
+  {
+   "folded": "1⁄2",
+   "input": "½",
+   "isCJK": false
+  },
+  {
+   "folded": "tm",
+   "input": "™",
+   "isCJK": false
+  },
+  {
+   "folded": "menu del dia",
+   "input": "Ｍｅｎú　ＤＥＬ　Ｄía",
+   "isCJK": false
+  },
+  {
+   "folded": "぀",
+   "input": "぀",
+   "isCJK": true
+  },
+  {
+   "folded": "ぁ",
+   "input": "ぁ",
+   "isCJK": true
+  },
+  {
+   "folded": "あ",
+   "input": "あ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぃ",
+   "input": "ぃ",
+   "isCJK": true
+  },
+  {
+   "folded": "い",
+   "input": "い",
+   "isCJK": true
+  },
+  {
+   "folded": "ぅ",
+   "input": "ぅ",
+   "isCJK": true
+  },
+  {
+   "folded": "う",
+   "input": "う",
+   "isCJK": true
+  },
+  {
+   "folded": "ぇ",
+   "input": "ぇ",
+   "isCJK": true
+  },
+  {
+   "folded": "え",
+   "input": "え",
+   "isCJK": true
+  },
+  {
+   "folded": "ぉ",
+   "input": "ぉ",
+   "isCJK": true
+  },
+  {
+   "folded": "お",
+   "input": "お",
+   "isCJK": true
+  },
+  {
+   "folded": "か",
+   "input": "か",
+   "isCJK": true
+  },
+  {
+   "folded": "が",
+   "input": "が",
+   "isCJK": true
+  },
+  {
+   "folded": "き",
+   "input": "き",
+   "isCJK": true
+  },
+  {
+   "folded": "ぎ",
+   "input": "ぎ",
+   "isCJK": true
+  },
+  {
+   "folded": "く",
+   "input": "く",
+   "isCJK": true
+  },
+  {
+   "folded": "ぐ",
+   "input": "ぐ",
+   "isCJK": true
+  },
+  {
+   "folded": "け",
+   "input": "け",
+   "isCJK": true
+  },
+  {
+   "folded": "げ",
+   "input": "げ",
+   "isCJK": true
+  },
+  {
+   "folded": "こ",
+   "input": "こ",
+   "isCJK": true
+  },
+  {
+   "folded": "ご",
+   "input": "ご",
+   "isCJK": true
+  },
+  {
+   "folded": "さ",
+   "input": "さ",
+   "isCJK": true
+  },
+  {
+   "folded": "ざ",
+   "input": "ざ",
+   "isCJK": true
+  },
+  {
+   "folded": "し",
+   "input": "し",
+   "isCJK": true
+  },
+  {
+   "folded": "じ",
+   "input": "じ",
+   "isCJK": true
+  },
+  {
+   "folded": "す",
+   "input": "す",
+   "isCJK": true
+  },
+  {
+   "folded": "ず",
+   "input": "ず",
+   "isCJK": true
+  },
+  {
+   "folded": "せ",
+   "input": "せ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぜ",
+   "input": "ぜ",
+   "isCJK": true
+  },
+  {
+   "folded": "そ",
+   "input": "そ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぞ",
+   "input": "ぞ",
+   "isCJK": true
+  },
+  {
+   "folded": "た",
+   "input": "た",
+   "isCJK": true
+  },
+  {
+   "folded": "だ",
+   "input": "だ",
+   "isCJK": true
+  },
+  {
+   "folded": "ち",
+   "input": "ち",
+   "isCJK": true
+  },
+  {
+   "folded": "ぢ",
+   "input": "ぢ",
+   "isCJK": true
+  },
+  {
+   "folded": "っ",
+   "input": "っ",
+   "isCJK": true
+  },
+  {
+   "folded": "つ",
+   "input": "つ",
+   "isCJK": true
+  },
+  {
+   "folded": "づ",
+   "input": "づ",
+   "isCJK": true
+  },
+  {
+   "folded": "て",
+   "input": "て",
+   "isCJK": true
+  },
+  {
+   "folded": "で",
+   "input": "で",
+   "isCJK": true
+  },
+  {
+   "folded": "と",
+   "input": "と",
+   "isCJK": true
+  },
+  {
+   "folded": "ど",
+   "input": "ど",
+   "isCJK": true
+  },
+  {
+   "folded": "な",
+   "input": "な",
+   "isCJK": true
+  },
+  {
+   "folded": "に",
+   "input": "に",
+   "isCJK": true
+  },
+  {
+   "folded": "ぬ",
+   "input": "ぬ",
+   "isCJK": true
+  },
+  {
+   "folded": "ね",
+   "input": "ね",
+   "isCJK": true
+  },
+  {
+   "folded": "の",
+   "input": "の",
+   "isCJK": true
+  },
+  {
+   "folded": "は",
+   "input": "は",
+   "isCJK": true
+  },
+  {
+   "folded": "ば",
+   "input": "ば",
+   "isCJK": true
+  },
+  {
+   "folded": "ぱ",
+   "input": "ぱ",
+   "isCJK": true
+  },
+  {
+   "folded": "ひ",
+   "input": "ひ",
+   "isCJK": true
+  },
+  {
+   "folded": "び",
+   "input": "び",
+   "isCJK": true
+  },
+  {
+   "folded": "ぴ",
+   "input": "ぴ",
+   "isCJK": true
+  },
+  {
+   "folded": "ふ",
+   "input": "ふ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぶ",
+   "input": "ぶ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぷ",
+   "input": "ぷ",
+   "isCJK": true
+  },
+  {
+   "folded": "へ",
+   "input": "へ",
+   "isCJK": true
+  },
+  {
+   "folded": "べ",
+   "input": "べ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぺ",
+   "input": "ぺ",
+   "isCJK": true
+  },
+  {
+   "folded": "ほ",
+   "input": "ほ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぼ",
+   "input": "ぼ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぽ",
+   "input": "ぽ",
+   "isCJK": true
+  },
+  {
+   "folded": "ま",
+   "input": "ま",
+   "isCJK": true
+  },
+  {
+   "folded": "み",
+   "input": "み",
+   "isCJK": true
+  },
+  {
+   "folded": "む",
+   "input": "む",
+   "isCJK": true
+  },
+  {
+   "folded": "め",
+   "input": "め",
+   "isCJK": true
+  },
+  {
+   "folded": "も",
+   "input": "も",
+   "isCJK": true
+  },
+  {
+   "folded": "ゃ",
+   "input": "ゃ",
+   "isCJK": true
+  },
+  {
+   "folded": "や",
+   "input": "や",
+   "isCJK": true
+  },
+  {
+   "folded": "ゅ",
+   "input": "ゅ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゆ",
+   "input": "ゆ",
+   "isCJK": true
+  },
+  {
+   "folded": "ょ",
+   "input": "ょ",
+   "isCJK": true
+  },
+  {
+   "folded": "よ",
+   "input": "よ",
+   "isCJK": true
+  },
+  {
+   "folded": "ら",
+   "input": "ら",
+   "isCJK": true
+  },
+  {
+   "folded": "り",
+   "input": "り",
+   "isCJK": true
+  },
+  {
+   "folded": "る",
+   "input": "る",
+   "isCJK": true
+  },
+  {
+   "folded": "れ",
+   "input": "れ",
+   "isCJK": true
+  },
+  {
+   "folded": "ろ",
+   "input": "ろ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゎ",
+   "input": "ゎ",
+   "isCJK": true
+  },
+  {
+   "folded": "わ",
+   "input": "わ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐ",
+   "input": "ゐ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑ",
+   "input": "ゑ",
+   "isCJK": true
+  },
+  {
+   "folded": "を",
+   "input": "を",
+   "isCJK": true
+  },
+  {
+   "folded": "ん",
+   "input": "ん",
+   "isCJK": true
+  },
+  {
+   "folded": "ゔ",
+   "input": "ゔ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゕ",
+   "input": "ゕ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゖ",
+   "input": "ゖ",
+   "isCJK": true
+  },
+  {
+   "folded": "゗",
+   "input": "゗",
+   "isCJK": true
+  },
+  {
+   "folded": "゘",
+   "input": "゘",
+   "isCJK": true
+  },
+  {
+   "folded": "゙",
+   "input": "゙",
+   "isCJK": true
+  },
+  {
+   "folded": "゚",
+   "input": "゚",
+   "isCJK": true
+  },
+  {
+   "folded": "",
+   "input": "゛",
+   "isCJK": true
+  },
+  {
+   "folded": "",
+   "input": "゜",
+   "isCJK": true
+  },
+  {
+   "folded": "ゝ",
+   "input": "ゝ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゞ",
+   "input": "ゞ",
+   "isCJK": true
+  },
+  {
+   "folded": "より",
+   "input": "ゟ",
+   "isCJK": true
+  },
+  {
+   "folded": "゠",
+   "input": "゠",
+   "isCJK": true
+  },
+  {
+   "folded": "ぁ",
+   "input": "ァ",
+   "isCJK": true
+  },
+  {
+   "folded": "あ",
+   "input": "ア",
+   "isCJK": true
+  },
+  {
+   "folded": "ぃ",
+   "input": "ィ",
+   "isCJK": true
+  },
+  {
+   "folded": "い",
+   "input": "イ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぅ",
+   "input": "ゥ",
+   "isCJK": true
+  },
+  {
+   "folded": "う",
+   "input": "ウ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぇ",
+   "input": "ェ",
+   "isCJK": true
+  },
+  {
+   "folded": "え",
+   "input": "エ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぉ",
+   "input": "ォ",
+   "isCJK": true
+  },
+  {
+   "folded": "お",
+   "input": "オ",
+   "isCJK": true
+  },
+  {
+   "folded": "か",
+   "input": "カ",
+   "isCJK": true
+  },
+  {
+   "folded": "が",
+   "input": "ガ",
+   "isCJK": true
+  },
+  {
+   "folded": "き",
+   "input": "キ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぎ",
+   "input": "ギ",
+   "isCJK": true
+  },
+  {
+   "folded": "く",
+   "input": "ク",
+   "isCJK": true
+  },
+  {
+   "folded": "ぐ",
+   "input": "グ",
+   "isCJK": true
+  },
+  {
+   "folded": "け",
+   "input": "ケ",
+   "isCJK": true
+  },
+  {
+   "folded": "げ",
+   "input": "ゲ",
+   "isCJK": true
+  },
+  {
+   "folded": "こ",
+   "input": "コ",
+   "isCJK": true
+  },
+  {
+   "folded": "ご",
+   "input": "ゴ",
+   "isCJK": true
+  },
+  {
+   "folded": "さ",
+   "input": "サ",
+   "isCJK": true
+  },
+  {
+   "folded": "ざ",
+   "input": "ザ",
+   "isCJK": true
+  },
+  {
+   "folded": "し",
+   "input": "シ",
+   "isCJK": true
+  },
+  {
+   "folded": "じ",
+   "input": "ジ",
+   "isCJK": true
+  },
+  {
+   "folded": "す",
+   "input": "ス",
+   "isCJK": true
+  },
+  {
+   "folded": "ず",
+   "input": "ズ",
+   "isCJK": true
+  },
+  {
+   "folded": "せ",
+   "input": "セ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぜ",
+   "input": "ゼ",
+   "isCJK": true
+  },
+  {
+   "folded": "そ",
+   "input": "ソ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぞ",
+   "input": "ゾ",
+   "isCJK": true
+  },
+  {
+   "folded": "た",
+   "input": "タ",
+   "isCJK": true
+  },
+  {
+   "folded": "だ",
+   "input": "ダ",
+   "isCJK": true
+  },
+  {
+   "folded": "ち",
+   "input": "チ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぢ",
+   "input": "ヂ",
+   "isCJK": true
+  },
+  {
+   "folded": "っ",
+   "input": "ッ",
+   "isCJK": true
+  },
+  {
+   "folded": "つ",
+   "input": "ツ",
+   "isCJK": true
+  },
+  {
+   "folded": "づ",
+   "input": "ヅ",
+   "isCJK": true
+  },
+  {
+   "folded": "て",
+   "input": "テ",
+   "isCJK": true
+  },
+  {
+   "folded": "で",
+   "input": "デ",
+   "isCJK": true
+  },
+  {
+   "folded": "と",
+   "input": "ト",
+   "isCJK": true
+  },
+  {
+   "folded": "ど",
+   "input": "ド",
+   "isCJK": true
+  },
+  {
+   "folded": "な",
+   "input": "ナ",
+   "isCJK": true
+  },
+  {
+   "folded": "に",
+   "input": "ニ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぬ",
+   "input": "ヌ",
+   "isCJK": true
+  },
+  {
+   "folded": "ね",
+   "input": "ネ",
+   "isCJK": true
+  },
+  {
+   "folded": "の",
+   "input": "ノ",
+   "isCJK": true
+  },
+  {
+   "folded": "は",
+   "input": "ハ",
+   "isCJK": true
+  },
+  {
+   "folded": "ば",
+   "input": "バ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぱ",
+   "input": "パ",
+   "isCJK": true
+  },
+  {
+   "folded": "ひ",
+   "input": "ヒ",
+   "isCJK": true
+  },
+  {
+   "folded": "び",
+   "input": "ビ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぴ",
+   "input": "ピ",
+   "isCJK": true
+  },
+  {
+   "folded": "ふ",
+   "input": "フ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぶ",
+   "input": "ブ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぷ",
+   "input": "プ",
+   "isCJK": true
+  },
+  {
+   "folded": "へ",
+   "input": "ヘ",
+   "isCJK": true
+  },
+  {
+   "folded": "べ",
+   "input": "ベ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぺ",
+   "input": "ペ",
+   "isCJK": true
+  },
+  {
+   "folded": "ほ",
+   "input": "ホ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぼ",
+   "input": "ボ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぽ",
+   "input": "ポ",
+   "isCJK": true
+  },
+  {
+   "folded": "ま",
+   "input": "マ",
+   "isCJK": true
+  },
+  {
+   "folded": "み",
+   "input": "ミ",
+   "isCJK": true
+  },
+  {
+   "folded": "む",
+   "input": "ム",
+   "isCJK": true
+  },
+  {
+   "folded": "め",
+   "input": "メ",
+   "isCJK": true
+  },
+  {
+   "folded": "も",
+   "input": "モ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゃ",
+   "input": "ャ",
+   "isCJK": true
+  },
+  {
+   "folded": "や",
+   "input": "ヤ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゅ",
+   "input": "ュ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゆ",
+   "input": "ユ",
+   "isCJK": true
+  },
+  {
+   "folded": "ょ",
+   "input": "ョ",
+   "isCJK": true
+  },
+  {
+   "folded": "よ",
+   "input": "ヨ",
+   "isCJK": true
+  },
+  {
+   "folded": "ら",
+   "input": "ラ",
+   "isCJK": true
+  },
+  {
+   "folded": "り",
+   "input": "リ",
+   "isCJK": true
+  },
+  {
+   "folded": "る",
+   "input": "ル",
+   "isCJK": true
+  },
+  {
+   "folded": "れ",
+   "input": "レ",
+   "isCJK": true
+  },
+  {
+   "folded": "ろ",
+   "input": "ロ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゎ",
+   "input": "ヮ",
+   "isCJK": true
+  },
+  {
+   "folded": "わ",
+   "input": "ワ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐ",
+   "input": "ヰ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑ",
+   "input": "ヱ",
+   "isCJK": true
+  },
+  {
+   "folded": "を",
+   "input": "ヲ",
+   "isCJK": true
+  },
+  {
+   "folded": "ん",
+   "input": "ン",
+   "isCJK": true
+  },
+  {
+   "folded": "ゔ",
+   "input": "ヴ",
+   "isCJK": true
+  },
+  {
+   "folded": "か",
+   "input": "ヵ",
+   "isCJK": true
+  },
+  {
+   "folded": "け",
+   "input": "ヶ",
+   "isCJK": true
+  },
+  {
+   "folded": "わ゙",
+   "input": "ヷ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐ゙",
+   "input": "ヸ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑ゙",
+   "input": "ヹ",
+   "isCJK": true
+  },
+  {
+   "folded": "を゙",
+   "input": "ヺ",
+   "isCJK": true
+  },
+  {
+   "folded": "・",
+   "input": "・",
+   "isCJK": true
+  },
+  {
+   "folded": "ー",
+   "input": "ー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゝ",
+   "input": "ヽ",
+   "isCJK": true
+  },
+  {
+   "folded": "ゞ",
+   "input": "ヾ",
+   "isCJK": true
+  },
+  {
+   "folded": "こと",
+   "input": "ヿ",
+   "isCJK": true
+  },
+  {
+   "folded": "ㇱ",
+   "input": "ㇱ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇲ",
+   "input": "ㇲ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇳ",
+   "input": "ㇳ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇴ",
+   "input": "ㇴ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇵ",
+   "input": "ㇵ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇶ",
+   "input": "ㇶ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇷ",
+   "input": "ㇷ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇸ",
+   "input": "ㇸ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇹ",
+   "input": "ㇹ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇺ",
+   "input": "ㇺ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇻ",
+   "input": "ㇻ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇼ",
+   "input": "ㇼ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇽ",
+   "input": "ㇽ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇾ",
+   "input": "ㇾ",
+   "isCJK": false
+  },
+  {
+   "folded": "ㇿ",
+   "input": "ㇿ",
+   "isCJK": false
+  },
+  {
+   "folded": "ぁあ",
+   "input": "ぁー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぁああ",
+   "input": "ぁーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぁあa",
+   "input": "ぁーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ああ",
+   "input": "あー",
+   "isCJK": true
+  },
+  {
+   "folded": "あああ",
+   "input": "あーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ああa",
+   "input": "あーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぃい",
+   "input": "ぃー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぃいい",
+   "input": "ぃーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぃいa",
+   "input": "ぃーa",
+   "isCJK": true
+  },
+  {
+   "folded": "いい",
+   "input": "いー",
+   "isCJK": true
+  },
+  {
+   "folded": "いいい",
+   "input": "いーー",
+   "isCJK": true
+  },
+  {
+   "folded": "いいa",
+   "input": "いーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぅう",
+   "input": "ぅー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぅうう",
+   "input": "ぅーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぅうa",
+   "input": "ぅーa",
+   "isCJK": true
+  },
+  {
+   "folded": "うう",
+   "input": "うー",
+   "isCJK": true
+  },
+  {
+   "folded": "ううう",
+   "input": "うーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ううa",
+   "input": "うーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぇえ",
+   "input": "ぇー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぇええ",
+   "input": "ぇーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぇえa",
+   "input": "ぇーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ええ",
+   "input": "えー",
+   "isCJK": true
+  },
+  {
+   "folded": "えええ",
+   "input": "えーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ええa",
+   "input": "えーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぉお",
+   "input": "ぉー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぉおお",
+   "input": "ぉーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぉおa",
+   "input": "ぉーa",
+   "isCJK": true
+  },
+  {
+   "folded": "おお",
+   "input": "おー",
+   "isCJK": true
+  },
+  {
+   "folded": "おおお",
+   "input": "おーー",
+   "isCJK": true
+  },
+  {
+   "folded": "おおa",
+   "input": "おーa",
+   "isCJK": true
+  },
+  {
+   "folded": "かあ",
+   "input": "かー",
+   "isCJK": true
+  },
+  {
+   "folded": "かああ",
+   "input": "かーー",
+   "isCJK": true
+  },
+  {
+   "folded": "かあa",
+   "input": "かーa",
+   "isCJK": true
+  },
+  {
+   "folded": "があ",
+   "input": "がー",
+   "isCJK": true
+  },
+  {
+   "folded": "がああ",
+   "input": "がーー",
+   "isCJK": true
+  },
+  {
+   "folded": "があa",
+   "input": "がーa",
+   "isCJK": true
+  },
+  {
+   "folded": "きい",
+   "input": "きー",
+   "isCJK": true
+  },
+  {
+   "folded": "きいい",
+   "input": "きーー",
+   "isCJK": true
+  },
+  {
+   "folded": "きいa",
+   "input": "きーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぎい",
+   "input": "ぎー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぎいい",
+   "input": "ぎーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぎいa",
+   "input": "ぎーa",
+   "isCJK": true
+  },
+  {
+   "folded": "くう",
+   "input": "くー",
+   "isCJK": true
+  },
+  {
+   "folded": "くうう",
+   "input": "くーー",
+   "isCJK": true
+  },
+  {
+   "folded": "くうa",
+   "input": "くーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぐう",
+   "input": "ぐー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぐうう",
+   "input": "ぐーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぐうa",
+   "input": "ぐーa",
+   "isCJK": true
+  },
+  {
+   "folded": "けえ",
+   "input": "けー",
+   "isCJK": true
+  },
+  {
+   "folded": "けええ",
+   "input": "けーー",
+   "isCJK": true
+  },
+  {
+   "folded": "けえa",
+   "input": "けーa",
+   "isCJK": true
+  },
+  {
+   "folded": "げえ",
+   "input": "げー",
+   "isCJK": true
+  },
+  {
+   "folded": "げええ",
+   "input": "げーー",
+   "isCJK": true
+  },
+  {
+   "folded": "げえa",
+   "input": "げーa",
+   "isCJK": true
+  },
+  {
+   "folded": "こお",
+   "input": "こー",
+   "isCJK": true
+  },
+  {
+   "folded": "こおお",
+   "input": "こーー",
+   "isCJK": true
+  },
+  {
+   "folded": "こおa",
+   "input": "こーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ごお",
+   "input": "ごー",
+   "isCJK": true
+  },
+  {
+   "folded": "ごおお",
+   "input": "ごーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ごおa",
+   "input": "ごーa",
+   "isCJK": true
+  },
+  {
+   "folded": "さあ",
+   "input": "さー",
+   "isCJK": true
+  },
+  {
+   "folded": "さああ",
+   "input": "さーー",
+   "isCJK": true
+  },
+  {
+   "folded": "さあa",
+   "input": "さーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ざあ",
+   "input": "ざー",
+   "isCJK": true
+  },
+  {
+   "folded": "ざああ",
+   "input": "ざーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ざあa",
+   "input": "ざーa",
+   "isCJK": true
+  },
+  {
+   "folded": "しい",
+   "input": "しー",
+   "isCJK": true
+  },
+  {
+   "folded": "しいい",
+   "input": "しーー",
+   "isCJK": true
+  },
+  {
+   "folded": "しいa",
+   "input": "しーa",
+   "isCJK": true
+  },
+  {
+   "folded": "じい",
+   "input": "じー",
+   "isCJK": true
+  },
+  {
+   "folded": "じいい",
+   "input": "じーー",
+   "isCJK": true
+  },
+  {
+   "folded": "じいa",
+   "input": "じーa",
+   "isCJK": true
+  },
+  {
+   "folded": "すう",
+   "input": "すー",
+   "isCJK": true
+  },
+  {
+   "folded": "すうう",
+   "input": "すーー",
+   "isCJK": true
+  },
+  {
+   "folded": "すうa",
+   "input": "すーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ずう",
+   "input": "ずー",
+   "isCJK": true
+  },
+  {
+   "folded": "ずうう",
+   "input": "ずーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ずうa",
+   "input": "ずーa",
+   "isCJK": true
+  },
+  {
+   "folded": "せえ",
+   "input": "せー",
+   "isCJK": true
+  },
+  {
+   "folded": "せええ",
+   "input": "せーー",
+   "isCJK": true
+  },
+  {
+   "folded": "せえa",
+   "input": "せーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぜえ",
+   "input": "ぜー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぜええ",
+   "input": "ぜーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぜえa",
+   "input": "ぜーa",
+   "isCJK": true
+  },
+  {
+   "folded": "そお",
+   "input": "そー",
+   "isCJK": true
+  },
+  {
+   "folded": "そおお",
+   "input": "そーー",
+   "isCJK": true
+  },
+  {
+   "folded": "そおa",
+   "input": "そーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぞお",
+   "input": "ぞー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぞおお",
+   "input": "ぞーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぞおa",
+   "input": "ぞーa",
+   "isCJK": true
+  },
+  {
+   "folded": "たあ",
+   "input": "たー",
+   "isCJK": true
+  },
+  {
+   "folded": "たああ",
+   "input": "たーー",
+   "isCJK": true
+  },
+  {
+   "folded": "たあa",
+   "input": "たーa",
+   "isCJK": true
+  },
+  {
+   "folded": "だあ",
+   "input": "だー",
+   "isCJK": true
+  },
+  {
+   "folded": "だああ",
+   "input": "だーー",
+   "isCJK": true
+  },
+  {
+   "folded": "だあa",
+   "input": "だーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ちい",
+   "input": "ちー",
+   "isCJK": true
+  },
+  {
+   "folded": "ちいい",
+   "input": "ちーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ちいa",
+   "input": "ちーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぢい",
+   "input": "ぢー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぢいい",
+   "input": "ぢーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぢいa",
+   "input": "ぢーa",
+   "isCJK": true
+  },
+  {
+   "folded": "っう",
+   "input": "っー",
+   "isCJK": true
+  },
+  {
+   "folded": "っうう",
+   "input": "っーー",
+   "isCJK": true
+  },
+  {
+   "folded": "っうa",
+   "input": "っーa",
+   "isCJK": true
+  },
+  {
+   "folded": "つう",
+   "input": "つー",
+   "isCJK": true
+  },
+  {
+   "folded": "つうう",
+   "input": "つーー",
+   "isCJK": true
+  },
+  {
+   "folded": "つうa",
+   "input": "つーa",
+   "isCJK": true
+  },
+  {
+   "folded": "づう",
+   "input": "づー",
+   "isCJK": true
+  },
+  {
+   "folded": "づうう",
+   "input": "づーー",
+   "isCJK": true
+  },
+  {
+   "folded": "づうa",
+   "input": "づーa",
+   "isCJK": true
+  },
+  {
+   "folded": "てえ",
+   "input": "てー",
+   "isCJK": true
+  },
+  {
+   "folded": "てええ",
+   "input": "てーー",
+   "isCJK": true
+  },
+  {
+   "folded": "てえa",
+   "input": "てーa",
+   "isCJK": true
+  },
+  {
+   "folded": "でえ",
+   "input": "でー",
+   "isCJK": true
+  },
+  {
+   "folded": "でええ",
+   "input": "でーー",
+   "isCJK": true
+  },
+  {
+   "folded": "でえa",
+   "input": "でーa",
+   "isCJK": true
+  },
+  {
+   "folded": "とお",
+   "input": "とー",
+   "isCJK": true
+  },
+  {
+   "folded": "とおお",
+   "input": "とーー",
+   "isCJK": true
+  },
+  {
+   "folded": "とおa",
+   "input": "とーa",
+   "isCJK": true
+  },
+  {
+   "folded": "どお",
+   "input": "どー",
+   "isCJK": true
+  },
+  {
+   "folded": "どおお",
+   "input": "どーー",
+   "isCJK": true
+  },
+  {
+   "folded": "どおa",
+   "input": "どーa",
+   "isCJK": true
+  },
+  {
+   "folded": "なあ",
+   "input": "なー",
+   "isCJK": true
+  },
+  {
+   "folded": "なああ",
+   "input": "なーー",
+   "isCJK": true
+  },
+  {
+   "folded": "なあa",
+   "input": "なーa",
+   "isCJK": true
+  },
+  {
+   "folded": "にい",
+   "input": "にー",
+   "isCJK": true
+  },
+  {
+   "folded": "にいい",
+   "input": "にーー",
+   "isCJK": true
+  },
+  {
+   "folded": "にいa",
+   "input": "にーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぬう",
+   "input": "ぬー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぬうう",
+   "input": "ぬーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぬうa",
+   "input": "ぬーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ねえ",
+   "input": "ねー",
+   "isCJK": true
+  },
+  {
+   "folded": "ねええ",
+   "input": "ねーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ねえa",
+   "input": "ねーa",
+   "isCJK": true
+  },
+  {
+   "folded": "のお",
+   "input": "のー",
+   "isCJK": true
+  },
+  {
+   "folded": "のおお",
+   "input": "のーー",
+   "isCJK": true
+  },
+  {
+   "folded": "のおa",
+   "input": "のーa",
+   "isCJK": true
+  },
+  {
+   "folded": "はあ",
+   "input": "はー",
+   "isCJK": true
+  },
+  {
+   "folded": "はああ",
+   "input": "はーー",
+   "isCJK": true
+  },
+  {
+   "folded": "はあa",
+   "input": "はーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ばあ",
+   "input": "ばー",
+   "isCJK": true
+  },
+  {
+   "folded": "ばああ",
+   "input": "ばーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ばあa",
+   "input": "ばーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぱあ",
+   "input": "ぱー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぱああ",
+   "input": "ぱーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぱあa",
+   "input": "ぱーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ひい",
+   "input": "ひー",
+   "isCJK": true
+  },
+  {
+   "folded": "ひいい",
+   "input": "ひーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ひいa",
+   "input": "ひーa",
+   "isCJK": true
+  },
+  {
+   "folded": "びい",
+   "input": "びー",
+   "isCJK": true
+  },
+  {
+   "folded": "びいい",
+   "input": "びーー",
+   "isCJK": true
+  },
+  {
+   "folded": "びいa",
+   "input": "びーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぴい",
+   "input": "ぴー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぴいい",
+   "input": "ぴーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぴいa",
+   "input": "ぴーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ふう",
+   "input": "ふー",
+   "isCJK": true
+  },
+  {
+   "folded": "ふうう",
+   "input": "ふーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ふうa",
+   "input": "ふーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぶう",
+   "input": "ぶー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぶうう",
+   "input": "ぶーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぶうa",
+   "input": "ぶーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぷう",
+   "input": "ぷー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぷうう",
+   "input": "ぷーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぷうa",
+   "input": "ぷーa",
+   "isCJK": true
+  },
+  {
+   "folded": "へえ",
+   "input": "へー",
+   "isCJK": true
+  },
+  {
+   "folded": "へええ",
+   "input": "へーー",
+   "isCJK": true
+  },
+  {
+   "folded": "へえa",
+   "input": "へーa",
+   "isCJK": true
+  },
+  {
+   "folded": "べえ",
+   "input": "べー",
+   "isCJK": true
+  },
+  {
+   "folded": "べええ",
+   "input": "べーー",
+   "isCJK": true
+  },
+  {
+   "folded": "べえa",
+   "input": "べーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぺえ",
+   "input": "ぺー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぺええ",
+   "input": "ぺーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぺえa",
+   "input": "ぺーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ほお",
+   "input": "ほー",
+   "isCJK": true
+  },
+  {
+   "folded": "ほおお",
+   "input": "ほーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ほおa",
+   "input": "ほーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぼお",
+   "input": "ぼー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぼおお",
+   "input": "ぼーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぼおa",
+   "input": "ぼーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぽお",
+   "input": "ぽー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぽおお",
+   "input": "ぽーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぽおa",
+   "input": "ぽーa",
+   "isCJK": true
+  },
+  {
+   "folded": "まあ",
+   "input": "まー",
+   "isCJK": true
+  },
+  {
+   "folded": "まああ",
+   "input": "まーー",
+   "isCJK": true
+  },
+  {
+   "folded": "まあa",
+   "input": "まーa",
+   "isCJK": true
+  },
+  {
+   "folded": "みい",
+   "input": "みー",
+   "isCJK": true
+  },
+  {
+   "folded": "みいい",
+   "input": "みーー",
+   "isCJK": true
+  },
+  {
+   "folded": "みいa",
+   "input": "みーa",
+   "isCJK": true
+  },
+  {
+   "folded": "むう",
+   "input": "むー",
+   "isCJK": true
+  },
+  {
+   "folded": "むうう",
+   "input": "むーー",
+   "isCJK": true
+  },
+  {
+   "folded": "むうa",
+   "input": "むーa",
+   "isCJK": true
+  },
+  {
+   "folded": "めえ",
+   "input": "めー",
+   "isCJK": true
+  },
+  {
+   "folded": "めええ",
+   "input": "めーー",
+   "isCJK": true
+  },
+  {
+   "folded": "めえa",
+   "input": "めーa",
+   "isCJK": true
+  },
+  {
+   "folded": "もお",
+   "input": "もー",
+   "isCJK": true
+  },
+  {
+   "folded": "もおお",
+   "input": "もーー",
+   "isCJK": true
+  },
+  {
+   "folded": "もおa",
+   "input": "もーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゃあ",
+   "input": "ゃー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゃああ",
+   "input": "ゃーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゃあa",
+   "input": "ゃーa",
+   "isCJK": true
+  },
+  {
+   "folded": "やあ",
+   "input": "やー",
+   "isCJK": true
+  },
+  {
+   "folded": "やああ",
+   "input": "やーー",
+   "isCJK": true
+  },
+  {
+   "folded": "やあa",
+   "input": "やーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゅう",
+   "input": "ゅー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゅうう",
+   "input": "ゅーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゅうa",
+   "input": "ゅーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゆう",
+   "input": "ゆー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゆうう",
+   "input": "ゆーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゆうa",
+   "input": "ゆーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ょお",
+   "input": "ょー",
+   "isCJK": true
+  },
+  {
+   "folded": "ょおお",
+   "input": "ょーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ょおa",
+   "input": "ょーa",
+   "isCJK": true
+  },
+  {
+   "folded": "よお",
+   "input": "よー",
+   "isCJK": true
+  },
+  {
+   "folded": "よおお",
+   "input": "よーー",
+   "isCJK": true
+  },
+  {
+   "folded": "よおa",
+   "input": "よーa",
+   "isCJK": true
+  },
+  {
+   "folded": "らあ",
+   "input": "らー",
+   "isCJK": true
+  },
+  {
+   "folded": "らああ",
+   "input": "らーー",
+   "isCJK": true
+  },
+  {
+   "folded": "らあa",
+   "input": "らーa",
+   "isCJK": true
+  },
+  {
+   "folded": "りい",
+   "input": "りー",
+   "isCJK": true
+  },
+  {
+   "folded": "りいい",
+   "input": "りーー",
+   "isCJK": true
+  },
+  {
+   "folded": "りいa",
+   "input": "りーa",
+   "isCJK": true
+  },
+  {
+   "folded": "るう",
+   "input": "るー",
+   "isCJK": true
+  },
+  {
+   "folded": "るうう",
+   "input": "るーー",
+   "isCJK": true
+  },
+  {
+   "folded": "るうa",
+   "input": "るーa",
+   "isCJK": true
+  },
+  {
+   "folded": "れえ",
+   "input": "れー",
+   "isCJK": true
+  },
+  {
+   "folded": "れええ",
+   "input": "れーー",
+   "isCJK": true
+  },
+  {
+   "folded": "れえa",
+   "input": "れーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ろお",
+   "input": "ろー",
+   "isCJK": true
+  },
+  {
+   "folded": "ろおお",
+   "input": "ろーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ろおa",
+   "input": "ろーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゎあ",
+   "input": "ゎー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゎああ",
+   "input": "ゎーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゎあa",
+   "input": "ゎーa",
+   "isCJK": true
+  },
+  {
+   "folded": "わあ",
+   "input": "わー",
+   "isCJK": true
+  },
+  {
+   "folded": "わああ",
+   "input": "わーー",
+   "isCJK": true
+  },
+  {
+   "folded": "わあa",
+   "input": "わーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐい",
+   "input": "ゐー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐいい",
+   "input": "ゐーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐいa",
+   "input": "ゐーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑえ",
+   "input": "ゑー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑええ",
+   "input": "ゑーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑえa",
+   "input": "ゑーa",
+   "isCJK": true
+  },
+  {
+   "folded": "をお",
+   "input": "をー",
+   "isCJK": true
+  },
+  {
+   "folded": "をおお",
+   "input": "をーー",
+   "isCJK": true
+  },
+  {
+   "folded": "をおa",
+   "input": "をーa",
+   "isCJK": true
+  },
+  {
+   "folded": "んー",
+   "input": "んー",
+   "isCJK": true
+  },
+  {
+   "folded": "んーー",
+   "input": "んーー",
+   "isCJK": true
+  },
+  {
+   "folded": "んーa",
+   "input": "んーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゔう",
+   "input": "ゔー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゔうう",
+   "input": "ゔーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゔうa",
+   "input": "ゔーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゕー",
+   "input": "ゕー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゕーー",
+   "input": "ゕーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゕーa",
+   "input": "ゕーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゖー",
+   "input": "ゖー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゖーー",
+   "input": "ゖーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゖーa",
+   "input": "ゖーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぁあ",
+   "input": "ァー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぁああ",
+   "input": "ァーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぁあa",
+   "input": "ァーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ああ",
+   "input": "アー",
+   "isCJK": true
+  },
+  {
+   "folded": "あああ",
+   "input": "アーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ああa",
+   "input": "アーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぃい",
+   "input": "ィー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぃいい",
+   "input": "ィーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぃいa",
+   "input": "ィーa",
+   "isCJK": true
+  },
+  {
+   "folded": "いい",
+   "input": "イー",
+   "isCJK": true
+  },
+  {
+   "folded": "いいい",
+   "input": "イーー",
+   "isCJK": true
+  },
+  {
+   "folded": "いいa",
+   "input": "イーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぅう",
+   "input": "ゥー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぅうう",
+   "input": "ゥーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぅうa",
+   "input": "ゥーa",
+   "isCJK": true
+  },
+  {
+   "folded": "うう",
+   "input": "ウー",
+   "isCJK": true
+  },
+  {
+   "folded": "ううう",
+   "input": "ウーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ううa",
+   "input": "ウーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぇえ",
+   "input": "ェー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぇええ",
+   "input": "ェーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぇえa",
+   "input": "ェーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ええ",
+   "input": "エー",
+   "isCJK": true
+  },
+  {
+   "folded": "えええ",
+   "input": "エーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ええa",
+   "input": "エーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぉお",
+   "input": "ォー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぉおお",
+   "input": "ォーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぉおa",
+   "input": "ォーa",
+   "isCJK": true
+  },
+  {
+   "folded": "おお",
+   "input": "オー",
+   "isCJK": true
+  },
+  {
+   "folded": "おおお",
+   "input": "オーー",
+   "isCJK": true
+  },
+  {
+   "folded": "おおa",
+   "input": "オーa",
+   "isCJK": true
+  },
+  {
+   "folded": "かあ",
+   "input": "カー",
+   "isCJK": true
+  },
+  {
+   "folded": "かああ",
+   "input": "カーー",
+   "isCJK": true
+  },
+  {
+   "folded": "かあa",
+   "input": "カーa",
+   "isCJK": true
+  },
+  {
+   "folded": "があ",
+   "input": "ガー",
+   "isCJK": true
+  },
+  {
+   "folded": "がああ",
+   "input": "ガーー",
+   "isCJK": true
+  },
+  {
+   "folded": "があa",
+   "input": "ガーa",
+   "isCJK": true
+  },
+  {
+   "folded": "きい",
+   "input": "キー",
+   "isCJK": true
+  },
+  {
+   "folded": "きいい",
+   "input": "キーー",
+   "isCJK": true
+  },
+  {
+   "folded": "きいa",
+   "input": "キーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぎい",
+   "input": "ギー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぎいい",
+   "input": "ギーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぎいa",
+   "input": "ギーa",
+   "isCJK": true
+  },
+  {
+   "folded": "くう",
+   "input": "クー",
+   "isCJK": true
+  },
+  {
+   "folded": "くうう",
+   "input": "クーー",
+   "isCJK": true
+  },
+  {
+   "folded": "くうa",
+   "input": "クーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぐう",
+   "input": "グー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぐうう",
+   "input": "グーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぐうa",
+   "input": "グーa",
+   "isCJK": true
+  },
+  {
+   "folded": "けえ",
+   "input": "ケー",
+   "isCJK": true
+  },
+  {
+   "folded": "けええ",
+   "input": "ケーー",
+   "isCJK": true
+  },
+  {
+   "folded": "けえa",
+   "input": "ケーa",
+   "isCJK": true
+  },
+  {
+   "folded": "げえ",
+   "input": "ゲー",
+   "isCJK": true
+  },
+  {
+   "folded": "げええ",
+   "input": "ゲーー",
+   "isCJK": true
+  },
+  {
+   "folded": "げえa",
+   "input": "ゲーa",
+   "isCJK": true
+  },
+  {
+   "folded": "こお",
+   "input": "コー",
+   "isCJK": true
+  },
+  {
+   "folded": "こおお",
+   "input": "コーー",
+   "isCJK": true
+  },
+  {
+   "folded": "こおa",
+   "input": "コーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ごお",
+   "input": "ゴー",
+   "isCJK": true
+  },
+  {
+   "folded": "ごおお",
+   "input": "ゴーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ごおa",
+   "input": "ゴーa",
+   "isCJK": true
+  },
+  {
+   "folded": "さあ",
+   "input": "サー",
+   "isCJK": true
+  },
+  {
+   "folded": "さああ",
+   "input": "サーー",
+   "isCJK": true
+  },
+  {
+   "folded": "さあa",
+   "input": "サーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ざあ",
+   "input": "ザー",
+   "isCJK": true
+  },
+  {
+   "folded": "ざああ",
+   "input": "ザーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ざあa",
+   "input": "ザーa",
+   "isCJK": true
+  },
+  {
+   "folded": "しい",
+   "input": "シー",
+   "isCJK": true
+  },
+  {
+   "folded": "しいい",
+   "input": "シーー",
+   "isCJK": true
+  },
+  {
+   "folded": "しいa",
+   "input": "シーa",
+   "isCJK": true
+  },
+  {
+   "folded": "じい",
+   "input": "ジー",
+   "isCJK": true
+  },
+  {
+   "folded": "じいい",
+   "input": "ジーー",
+   "isCJK": true
+  },
+  {
+   "folded": "じいa",
+   "input": "ジーa",
+   "isCJK": true
+  },
+  {
+   "folded": "すう",
+   "input": "スー",
+   "isCJK": true
+  },
+  {
+   "folded": "すうう",
+   "input": "スーー",
+   "isCJK": true
+  },
+  {
+   "folded": "すうa",
+   "input": "スーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ずう",
+   "input": "ズー",
+   "isCJK": true
+  },
+  {
+   "folded": "ずうう",
+   "input": "ズーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ずうa",
+   "input": "ズーa",
+   "isCJK": true
+  },
+  {
+   "folded": "せえ",
+   "input": "セー",
+   "isCJK": true
+  },
+  {
+   "folded": "せええ",
+   "input": "セーー",
+   "isCJK": true
+  },
+  {
+   "folded": "せえa",
+   "input": "セーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぜえ",
+   "input": "ゼー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぜええ",
+   "input": "ゼーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぜえa",
+   "input": "ゼーa",
+   "isCJK": true
+  },
+  {
+   "folded": "そお",
+   "input": "ソー",
+   "isCJK": true
+  },
+  {
+   "folded": "そおお",
+   "input": "ソーー",
+   "isCJK": true
+  },
+  {
+   "folded": "そおa",
+   "input": "ソーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぞお",
+   "input": "ゾー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぞおお",
+   "input": "ゾーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぞおa",
+   "input": "ゾーa",
+   "isCJK": true
+  },
+  {
+   "folded": "たあ",
+   "input": "ター",
+   "isCJK": true
+  },
+  {
+   "folded": "たああ",
+   "input": "ターー",
+   "isCJK": true
+  },
+  {
+   "folded": "たあa",
+   "input": "ターa",
+   "isCJK": true
+  },
+  {
+   "folded": "だあ",
+   "input": "ダー",
+   "isCJK": true
+  },
+  {
+   "folded": "だああ",
+   "input": "ダーー",
+   "isCJK": true
+  },
+  {
+   "folded": "だあa",
+   "input": "ダーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ちい",
+   "input": "チー",
+   "isCJK": true
+  },
+  {
+   "folded": "ちいい",
+   "input": "チーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ちいa",
+   "input": "チーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぢい",
+   "input": "ヂー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぢいい",
+   "input": "ヂーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぢいa",
+   "input": "ヂーa",
+   "isCJK": true
+  },
+  {
+   "folded": "っう",
+   "input": "ッー",
+   "isCJK": true
+  },
+  {
+   "folded": "っうう",
+   "input": "ッーー",
+   "isCJK": true
+  },
+  {
+   "folded": "っうa",
+   "input": "ッーa",
+   "isCJK": true
+  },
+  {
+   "folded": "つう",
+   "input": "ツー",
+   "isCJK": true
+  },
+  {
+   "folded": "つうう",
+   "input": "ツーー",
+   "isCJK": true
+  },
+  {
+   "folded": "つうa",
+   "input": "ツーa",
+   "isCJK": true
+  },
+  {
+   "folded": "づう",
+   "input": "ヅー",
+   "isCJK": true
+  },
+  {
+   "folded": "づうう",
+   "input": "ヅーー",
+   "isCJK": true
+  },
+  {
+   "folded": "づうa",
+   "input": "ヅーa",
+   "isCJK": true
+  },
+  {
+   "folded": "てえ",
+   "input": "テー",
+   "isCJK": true
+  },
+  {
+   "folded": "てええ",
+   "input": "テーー",
+   "isCJK": true
+  },
+  {
+   "folded": "てえa",
+   "input": "テーa",
+   "isCJK": true
+  },
+  {
+   "folded": "でえ",
+   "input": "デー",
+   "isCJK": true
+  },
+  {
+   "folded": "でええ",
+   "input": "デーー",
+   "isCJK": true
+  },
+  {
+   "folded": "でえa",
+   "input": "デーa",
+   "isCJK": true
+  },
+  {
+   "folded": "とお",
+   "input": "トー",
+   "isCJK": true
+  },
+  {
+   "folded": "とおお",
+   "input": "トーー",
+   "isCJK": true
+  },
+  {
+   "folded": "とおa",
+   "input": "トーa",
+   "isCJK": true
+  },
+  {
+   "folded": "どお",
+   "input": "ドー",
+   "isCJK": true
+  },
+  {
+   "folded": "どおお",
+   "input": "ドーー",
+   "isCJK": true
+  },
+  {
+   "folded": "どおa",
+   "input": "ドーa",
+   "isCJK": true
+  },
+  {
+   "folded": "なあ",
+   "input": "ナー",
+   "isCJK": true
+  },
+  {
+   "folded": "なああ",
+   "input": "ナーー",
+   "isCJK": true
+  },
+  {
+   "folded": "なあa",
+   "input": "ナーa",
+   "isCJK": true
+  },
+  {
+   "folded": "にい",
+   "input": "ニー",
+   "isCJK": true
+  },
+  {
+   "folded": "にいい",
+   "input": "ニーー",
+   "isCJK": true
+  },
+  {
+   "folded": "にいa",
+   "input": "ニーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぬう",
+   "input": "ヌー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぬうう",
+   "input": "ヌーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぬうa",
+   "input": "ヌーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ねえ",
+   "input": "ネー",
+   "isCJK": true
+  },
+  {
+   "folded": "ねええ",
+   "input": "ネーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ねえa",
+   "input": "ネーa",
+   "isCJK": true
+  },
+  {
+   "folded": "のお",
+   "input": "ノー",
+   "isCJK": true
+  },
+  {
+   "folded": "のおお",
+   "input": "ノーー",
+   "isCJK": true
+  },
+  {
+   "folded": "のおa",
+   "input": "ノーa",
+   "isCJK": true
+  },
+  {
+   "folded": "はあ",
+   "input": "ハー",
+   "isCJK": true
+  },
+  {
+   "folded": "はああ",
+   "input": "ハーー",
+   "isCJK": true
+  },
+  {
+   "folded": "はあa",
+   "input": "ハーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ばあ",
+   "input": "バー",
+   "isCJK": true
+  },
+  {
+   "folded": "ばああ",
+   "input": "バーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ばあa",
+   "input": "バーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぱあ",
+   "input": "パー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぱああ",
+   "input": "パーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぱあa",
+   "input": "パーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ひい",
+   "input": "ヒー",
+   "isCJK": true
+  },
+  {
+   "folded": "ひいい",
+   "input": "ヒーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ひいa",
+   "input": "ヒーa",
+   "isCJK": true
+  },
+  {
+   "folded": "びい",
+   "input": "ビー",
+   "isCJK": true
+  },
+  {
+   "folded": "びいい",
+   "input": "ビーー",
+   "isCJK": true
+  },
+  {
+   "folded": "びいa",
+   "input": "ビーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぴい",
+   "input": "ピー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぴいい",
+   "input": "ピーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぴいa",
+   "input": "ピーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ふう",
+   "input": "フー",
+   "isCJK": true
+  },
+  {
+   "folded": "ふうう",
+   "input": "フーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ふうa",
+   "input": "フーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぶう",
+   "input": "ブー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぶうう",
+   "input": "ブーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぶうa",
+   "input": "ブーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぷう",
+   "input": "プー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぷうう",
+   "input": "プーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぷうa",
+   "input": "プーa",
+   "isCJK": true
+  },
+  {
+   "folded": "へえ",
+   "input": "ヘー",
+   "isCJK": true
+  },
+  {
+   "folded": "へええ",
+   "input": "ヘーー",
+   "isCJK": true
+  },
+  {
+   "folded": "へえa",
+   "input": "ヘーa",
+   "isCJK": true
+  },
+  {
+   "folded": "べえ",
+   "input": "ベー",
+   "isCJK": true
+  },
+  {
+   "folded": "べええ",
+   "input": "ベーー",
+   "isCJK": true
+  },
+  {
+   "folded": "べえa",
+   "input": "ベーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぺえ",
+   "input": "ペー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぺええ",
+   "input": "ペーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぺえa",
+   "input": "ペーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ほお",
+   "input": "ホー",
+   "isCJK": true
+  },
+  {
+   "folded": "ほおお",
+   "input": "ホーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ほおa",
+   "input": "ホーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぼお",
+   "input": "ボー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぼおお",
+   "input": "ボーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぼおa",
+   "input": "ボーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ぽお",
+   "input": "ポー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぽおお",
+   "input": "ポーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ぽおa",
+   "input": "ポーa",
+   "isCJK": true
+  },
+  {
+   "folded": "まあ",
+   "input": "マー",
+   "isCJK": true
+  },
+  {
+   "folded": "まああ",
+   "input": "マーー",
+   "isCJK": true
+  },
+  {
+   "folded": "まあa",
+   "input": "マーa",
+   "isCJK": true
+  },
+  {
+   "folded": "みい",
+   "input": "ミー",
+   "isCJK": true
+  },
+  {
+   "folded": "みいい",
+   "input": "ミーー",
+   "isCJK": true
+  },
+  {
+   "folded": "みいa",
+   "input": "ミーa",
+   "isCJK": true
+  },
+  {
+   "folded": "むう",
+   "input": "ムー",
+   "isCJK": true
+  },
+  {
+   "folded": "むうう",
+   "input": "ムーー",
+   "isCJK": true
+  },
+  {
+   "folded": "むうa",
+   "input": "ムーa",
+   "isCJK": true
+  },
+  {
+   "folded": "めえ",
+   "input": "メー",
+   "isCJK": true
+  },
+  {
+   "folded": "めええ",
+   "input": "メーー",
+   "isCJK": true
+  },
+  {
+   "folded": "めえa",
+   "input": "メーa",
+   "isCJK": true
+  },
+  {
+   "folded": "もお",
+   "input": "モー",
+   "isCJK": true
+  },
+  {
+   "folded": "もおお",
+   "input": "モーー",
+   "isCJK": true
+  },
+  {
+   "folded": "もおa",
+   "input": "モーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゃあ",
+   "input": "ャー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゃああ",
+   "input": "ャーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゃあa",
+   "input": "ャーa",
+   "isCJK": true
+  },
+  {
+   "folded": "やあ",
+   "input": "ヤー",
+   "isCJK": true
+  },
+  {
+   "folded": "やああ",
+   "input": "ヤーー",
+   "isCJK": true
+  },
+  {
+   "folded": "やあa",
+   "input": "ヤーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゅう",
+   "input": "ュー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゅうう",
+   "input": "ューー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゅうa",
+   "input": "ューa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゆう",
+   "input": "ユー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゆうう",
+   "input": "ユーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゆうa",
+   "input": "ユーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ょお",
+   "input": "ョー",
+   "isCJK": true
+  },
+  {
+   "folded": "ょおお",
+   "input": "ョーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ょおa",
+   "input": "ョーa",
+   "isCJK": true
+  },
+  {
+   "folded": "よお",
+   "input": "ヨー",
+   "isCJK": true
+  },
+  {
+   "folded": "よおお",
+   "input": "ヨーー",
+   "isCJK": true
+  },
+  {
+   "folded": "よおa",
+   "input": "ヨーa",
+   "isCJK": true
+  },
+  {
+   "folded": "らあ",
+   "input": "ラー",
+   "isCJK": true
+  },
+  {
+   "folded": "らああ",
+   "input": "ラーー",
+   "isCJK": true
+  },
+  {
+   "folded": "らあa",
+   "input": "ラーa",
+   "isCJK": true
+  },
+  {
+   "folded": "りい",
+   "input": "リー",
+   "isCJK": true
+  },
+  {
+   "folded": "りいい",
+   "input": "リーー",
+   "isCJK": true
+  },
+  {
+   "folded": "りいa",
+   "input": "リーa",
+   "isCJK": true
+  },
+  {
+   "folded": "るう",
+   "input": "ルー",
+   "isCJK": true
+  },
+  {
+   "folded": "るうう",
+   "input": "ルーー",
+   "isCJK": true
+  },
+  {
+   "folded": "るうa",
+   "input": "ルーa",
+   "isCJK": true
+  },
+  {
+   "folded": "れえ",
+   "input": "レー",
+   "isCJK": true
+  },
+  {
+   "folded": "れええ",
+   "input": "レーー",
+   "isCJK": true
+  },
+  {
+   "folded": "れえa",
+   "input": "レーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ろお",
+   "input": "ロー",
+   "isCJK": true
+  },
+  {
+   "folded": "ろおお",
+   "input": "ローー",
+   "isCJK": true
+  },
+  {
+   "folded": "ろおa",
+   "input": "ローa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゎあ",
+   "input": "ヮー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゎああ",
+   "input": "ヮーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゎあa",
+   "input": "ヮーa",
+   "isCJK": true
+  },
+  {
+   "folded": "わあ",
+   "input": "ワー",
+   "isCJK": true
+  },
+  {
+   "folded": "わああ",
+   "input": "ワーー",
+   "isCJK": true
+  },
+  {
+   "folded": "わあa",
+   "input": "ワーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐい",
+   "input": "ヰー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐいい",
+   "input": "ヰーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐいa",
+   "input": "ヰーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑえ",
+   "input": "ヱー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑええ",
+   "input": "ヱーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑえa",
+   "input": "ヱーa",
+   "isCJK": true
+  },
+  {
+   "folded": "をお",
+   "input": "ヲー",
+   "isCJK": true
+  },
+  {
+   "folded": "をおお",
+   "input": "ヲーー",
+   "isCJK": true
+  },
+  {
+   "folded": "をおa",
+   "input": "ヲーa",
+   "isCJK": true
+  },
+  {
+   "folded": "んー",
+   "input": "ンー",
+   "isCJK": true
+  },
+  {
+   "folded": "んーー",
+   "input": "ンーー",
+   "isCJK": true
+  },
+  {
+   "folded": "んーa",
+   "input": "ンーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゔう",
+   "input": "ヴー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゔうう",
+   "input": "ヴーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゔうa",
+   "input": "ヴーa",
+   "isCJK": true
+  },
+  {
+   "folded": "かあ",
+   "input": "ヵー",
+   "isCJK": true
+  },
+  {
+   "folded": "かああ",
+   "input": "ヵーー",
+   "isCJK": true
+  },
+  {
+   "folded": "かあa",
+   "input": "ヵーa",
+   "isCJK": true
+  },
+  {
+   "folded": "けえ",
+   "input": "ヶー",
+   "isCJK": true
+  },
+  {
+   "folded": "けええ",
+   "input": "ヶーー",
+   "isCJK": true
+  },
+  {
+   "folded": "けえa",
+   "input": "ヶーa",
+   "isCJK": true
+  },
+  {
+   "folded": "わ゙ー",
+   "input": "ヷー",
+   "isCJK": true
+  },
+  {
+   "folded": "わ゙ーー",
+   "input": "ヷーー",
+   "isCJK": true
+  },
+  {
+   "folded": "わ゙ーa",
+   "input": "ヷーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐ゙ー",
+   "input": "ヸー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐ゙ーー",
+   "input": "ヸーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゐ゙ーa",
+   "input": "ヸーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑ゙ー",
+   "input": "ヹー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑ゙ーー",
+   "input": "ヹーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゑ゙ーa",
+   "input": "ヹーa",
+   "isCJK": true
+  },
+  {
+   "folded": "を゙ー",
+   "input": "ヺー",
+   "isCJK": true
+  },
+  {
+   "folded": "を゙ーー",
+   "input": "ヺーー",
+   "isCJK": true
+  },
+  {
+   "folded": "を゙ーa",
+   "input": "ヺーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ーー",
+   "input": "ーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ーa",
+   "input": "ーa",
+   "isCJK": true
+  },
+  {
+   "folded": "漢ー",
+   "input": "漢ー",
+   "isCJK": true
+  },
+  {
+   "folded": "漢ーー",
+   "input": "漢ーー",
+   "isCJK": true
+  },
+  {
+   "folded": "漢ーa",
+   "input": "漢ーa",
+   "isCJK": true
+  },
+  {
+   "folded": "aー",
+   "input": "aー",
+   "isCJK": true
+  },
+  {
+   "folded": "aーー",
+   "input": "aーー",
+   "isCJK": true
+  },
+  {
+   "folded": "aーa",
+   "input": "aーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ーーー",
+   "input": "ーーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ーーa",
+   "input": "ーーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ーーーー",
+   "input": "ーーーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ーーーa",
+   "input": "ーーーa",
+   "isCJK": true
+  },
+  {
+   "folded": "1ー",
+   "input": "1ー",
+   "isCJK": true
+  },
+  {
+   "folded": "1ーー",
+   "input": "1ーー",
+   "isCJK": true
+  },
+  {
+   "folded": "1ーa",
+   "input": "1ーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ー",
+   "input": " ー",
+   "isCJK": true
+  },
+  {
+   "folded": "ーー",
+   "input": " ーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ーa",
+   "input": " ーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゝー",
+   "input": "ヽー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゝーー",
+   "input": "ヽーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゝーa",
+   "input": "ヽーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ゝー",
+   "input": "ゝー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゝーー",
+   "input": "ゝーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ゝーa",
+   "input": "ゝーa",
+   "isCJK": true
+  },
+  {
+   "folded": "きゃあ",
+   "input": "キャー",
+   "isCJK": true
+  },
+  {
+   "folded": "きゃああ",
+   "input": "キャーー",
+   "isCJK": true
+  },
+  {
+   "folded": "きゃあa",
+   "input": "キャーa",
+   "isCJK": true
+  },
+  {
+   "folded": "きゃあ",
+   "input": "きゃー",
+   "isCJK": true
+  },
+  {
+   "folded": "きゃああ",
+   "input": "きゃーー",
+   "isCJK": true
+  },
+  {
+   "folded": "きゃあa",
+   "input": "きゃーa",
+   "isCJK": true
+  },
+  {
+   "folded": "ー漢ー",
+   "input": "ー漢ー",
+   "isCJK": true
+  },
+  {
+   "folded": "ー漢ーー",
+   "input": "ー漢ーー",
+   "isCJK": true
+  },
+  {
+   "folded": "ー漢ーa",
+   "input": "ー漢ーa",
+   "isCJK": true
+  },
+  {
+   "folded": "こおひい",
+   "input": "コーヒー",
+   "isCJK": true
+  },
+  {
+   "folded": "らあめん",
+   "input": "らーめん",
+   "isCJK": true
+  },
+  {
+   "folded": "けえき",
+   "input": "ケーキ",
+   "isCJK": true
+  },
+  {
+   "folded": "そおす",
+   "input": "ソース",
+   "isCJK": true
+  },
+  {
+   "folded": "ちいず",
+   "input": "チーズ",
+   "isCJK": true
+  },
+  {
+   "folded": "すうぷ",
+   "input": "スープ",
+   "isCJK": true
+  },
+  {
+   "folded": "ぼおろ",
+   "input": "ボーロ",
+   "isCJK": true
+  },
+  {
+   "folded": "げえむ",
+   "input": "ゲーム",
+   "isCJK": true
+  },
+  {
+   "folded": "かれえ",
+   "input": "カレー",
+   "isCJK": true
+  },
+  {
+   "folded": "まよねえず",
+   "input": "マヨネーズ",
+   "isCJK": true
+  },
+  {
+   "folded": "めにゅう",
+   "input": "メニュー",
+   "isCJK": true
+  },
+  {
+   "folded": "どりんく",
+   "input": "ドリンク",
+   "isCJK": true
+  },
+  {
+   "folded": "はんばあぐ",
+   "input": "ハンバーグ",
+   "isCJK": true
+  }
+ ]
+}

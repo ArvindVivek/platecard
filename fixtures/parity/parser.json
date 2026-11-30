@@ -1,0 +1,106 @@
+{
+ "about": "Recorded by running the Swift Core (App/Core/*.swift) on macOS through fixtures/parity/oracle/main.swift. Both the iOS tests and the web tests must reproduce every expectation exactly.",
+ "headings": "'all' = every heading of both packs",
+ "count": 5,
+ "parser": [
+  {
+   "expected": [
+    "揚げ出し豆腐",
+    "鶏の唐揚げ",
+    "海老天ぷら",
+    "茶碗蒸し",
+    "胡麻和え",
+    "味噌ラーメン",
+    "Gambas al ajillo",
+    "Tortilla espanola",
+    "Croquetas de jamon",
+    "Pulpo a la gallega",
+    "Ensalada con nueces",
+    "Flan de huevo"
+   ],
+   "headings": "all",
+   "note": "probe OCR gives twelve dishes",
+   "raw": [
+    "お品書き",
+    "揚げ出し豆腐",
+    "580円",
+    "鶏の唐揚げ",
+    "680円",
+    "海老天ぷら",
+    "880円",
+    "茶碗蒸し",
+    "450円",
+    "胡麻和え",
+    "380円",
+    "味噌ラーメン 950円",
+    "MENU DEL DiA",
+    "Gambas al ajillo 9,50€",
+    "Tortilla espanola 6,00€",
+    "Croquetas de jamon 7,50€",
+    "Pulpo a la gallega 14,00 €",
+    "Ensalada con nueces 8,00 €",
+    "Flan de huevo 4,50€"
+   ]
+  },
+  {
+   "expected": [
+    "味噌ラーメン",
+    "Flan",
+    "Pulpo",
+    "Burger",
+    "Tea"
+   ],
+   "headings": "none",
+   "note": "strips prices",
+   "raw": [
+    "味噌ラーメン 950円",
+    "Flan 4,50€",
+    "Pulpo 14,00 €",
+    "Burger $12",
+    "Tea ¥800"
+   ]
+  },
+  {
+   "expected": [],
+   "headings": "none",
+   "note": "drops price-only and short lines",
+   "raw": [
+    "580円",
+    "9,50 €",
+    "a",
+    " ",
+    "-"
+   ]
+  },
+  {
+   "expected": [
+    "Gazpacho"
+   ],
+   "headings": "all",
+   "note": "headings, case and accent insensitive",
+   "raw": [
+    "MENU DEL DiA",
+    "Menú del día",
+    "お品書き",
+    "Gazpacho"
+   ]
+  },
+  {
+   "expected": [
+    "味噌ラーメン",
+    "Café",
+    "Patatas bravas",
+    "Paella (2 pers"
+   ],
+   "headings": "none",
+   "note": "full-width digits, EUR, bullets",
+   "raw": [
+    "味噌ラーメン ９５０円",
+    "Café 2,50 EUR",
+    "• Patatas bravas",
+    "Paella (2 pers.) 24,00€",
+    "¥1,200"
+   ]
+  }
+ ]
+}
