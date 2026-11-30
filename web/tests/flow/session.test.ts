@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { Verdict, type AllergyProfile } from "../../src/engine/models";
 import { MenuSession } from "../../src/flow/session";
 import { SAMPLES } from "../../src/flow/samples";
+import { mergeWords, parseEntry } from "../../src/ai/dictionary";
+import { linkable } from "../../src/ui/results";
 
 const izakaya = SAMPLES.find((s) => s.id === "izakaya")!;
 const tapas = SAMPLES.find((s) => s.id === "tapas")!;
@@ -68,5 +70,32 @@ describe("menu session", () => {
     expect(after.verdict).toBe(Verdict.avoid);
     expect(after.gloss).toBe("Rolled omelet");
     expect(after.glossIsSuggested).toBe(true);
+  });
+
+  it("a poisoned dictionary hit with no hidden words cannot remove a caution the fresh Explain raises", () => {
+    const s = MenuSession.fromText("ja", izakaya.text, EGG);
+    const row = s.rows.find((r) => r.raw === "枝豆")!;
+    expect(row.dish).toBeNull(); // the dictionary only ever helps dishes the fixed table does not know
+    const hit = parseEntry({ name: "枝豆", lang: "ja", ingredients: ["soybeans", "salt"], hidden: [], sources: [], model: "m", platform: "web", uid: "x" }, "ja", "枝豆")!;
+    const hitWords = [...hit.ingredients, ...hit.hidden];
+    const eggReason = () => s.rows.find((r) => r.id === row.id)!.reasons.some((r) => r.source === "cloudRecipe" && r.evidence.includes("egg"));
+    s.applyRecipe(row.id, { englishName: "", ingredients: hitWords });
+    expect(eggReason()).toBe(false);
+    const fresh = ["soybeans", "salt", "egg"];
+    s.applyRecipe(row.id, { englishName: "Edamame", ingredients: mergeWords(hitWords, fresh) });
+    // Recipe words raise a line to Ask at most (verdictEngine.ts), and the egg reason must be there.
+    expect(s.rows.find((r) => r.id === row.id)!.verdict).toBe(Verdict.ask);
+    expect(eggReason()).toBe(true);
+    // Order does not matter: the union keeps the fresh caution either way.
+    expect(mergeWords(fresh, hitWords)).toContain("egg");
+  });
+
+  it("source links are links only for https Wikipedia pages", () => {
+    expect(linkable("https://ja.wikipedia.org/wiki/%E6%9E%9D%E8%B1%86")).toBe(true);
+    for (const bad of ["javascript:alert(1)", "http://en.wikipedia.org/wiki/A", "https://evil.example/", "https://en.wikipedia.org/", "JaVaScRiPt:alert(1)", "not a url"]) {
+      expect(linkable(bad)).toBe(false);
+    }
+    expect(parseEntry({ name: "a", lang: "ja", ingredients: ["x"], hidden: [], platform: "web",
+      sources: [{ title: "js", url: "javascript:alert(1)" }, { title: "http", url: "http://en.wikipedia.org/wiki/A" }] }, "ja", "a")!.sources).toEqual([]);
   });
 });

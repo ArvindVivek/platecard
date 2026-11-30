@@ -3,6 +3,7 @@ import { BookOpen, ChevronRight, CircleDashed, Cloud, Cpu, IdCard, Lock, ScanTex
 import { verdictTitle, Verdict, VERDICTS, type LineResult, type Reason, type ReasonSource, type Route } from "../engine/models";
 import { severity } from "../engine/verdictEngine";
 import type { Source } from "../ai/hybrid";
+import { isAllowedSource } from "../ai/requests";
 import type { SentEntry } from "../ai/sentLog";
 import { h, icon, type Child } from "./dom";
 import { sign, SPOKEN } from "./signs";
@@ -112,6 +113,16 @@ export interface DetailOptions {
   onStaff: () => void;
 }
 
+/** A source becomes a link only when it is an https Wikipedia page; anything else (javascript:,
+ * http:, another host) is shown as plain text. Sources can come from the shared store. */
+export function linkable(url: string): boolean {
+  try {
+    return new URL(url).protocol === "https:" && isAllowedSource(url);
+  } catch {
+    return false;
+  }
+}
+
 export function detail(o: DetailOptions): HTMLElement {
   const r = o.row;
   const canExplain = r.dish === null;
@@ -142,13 +153,20 @@ export function detail(o: DetailOptions): HTMLElement {
     canExplain ? h("div", { class: "explain" },
       o.explain.status === "done"
         ? [
-            o.explain.fromDictionary ? h("p", { class: "note" }, icon(BookOpen, 18), "Saved by another traveler.") : null,
+            o.explain.fromDictionary
+              ? h("p", { class: "note" }, icon(BookOpen, 18), "A note from another traveler. It can only add caution, never remove it.")
+              : null,
             o.explain.updating ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking for a fresh recipe…") : null,
             o.explain.sources.length
               ? [h("h4", null, "Sources"), h("ul", { class: "sources" }, o.explain.sources.map((s) =>
-                  h("li", null, h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.title))))]
+                  h("li", null, linkable(s.url) ? h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.title) : s.title)))]
               : null,
             search,
+            o.explain.fromDictionary && !o.explain.updating
+              ? h("button", {
+                  class: "btn btn-secondary", type: "button", "data-key": "check-again", disabled: o.explainDisabled !== null, onclick: o.onExplain,
+                }, icon(Sparkles, 20), "Check again")
+              : null,
           ]
         : [
             h("button", {

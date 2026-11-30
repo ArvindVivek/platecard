@@ -84,8 +84,8 @@ export function wikipediaUrls(dishName: string, lang: string): string[] {
 }
 
 /** The only source links accepted on write, on read and for display: Wikipedia pages. Same regex as
- * iOS `DishDictionary.sourcePattern` and `firestore.rules`. */
-export const SOURCE_PATTERN = /^https:\/\/[a-z]{2,3}\.wikipedia\.org\//;
+ * iOS `DishDictionary.sourcePattern` and `firestore.rules` (which needs a path after the host). */
+export const SOURCE_PATTERN = /^https:\/\/[a-z]{2,3}\.wikipedia\.org\/./;
 export const isAllowedSource = (url: string): boolean => url.length <= 500 && SOURCE_PATTERN.test(url);
 
 /** "茶碗蒸し (Wikipedia)" from an article link, or the search term while still on the search page. */
