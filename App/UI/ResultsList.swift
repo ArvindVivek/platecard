@@ -141,10 +141,12 @@ struct ResultsList: View {
             // the glass, then open the demo dish; `DishDetail` runs Explain and the staff card.
             try? await Task.sleep(for: .seconds(2))
             let dish = model.rows.first { $0.raw.contains(Self.demoDish) }
+            // Glide there while the model pass runs, and open the sheet once it is done.
             if let dish {
                 withAnimation(.easeInOut(duration: 1.6)) { proxy.scrollTo(dish.id, anchor: .center) }
             }
-            try? await Task.sleep(for: .seconds(2.2))
+            await modelPassDone()
+            try? await Task.sleep(for: .seconds(1))
             detent = .large
             open(dish?.id)
         case "filter":
