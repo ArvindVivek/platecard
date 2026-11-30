@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { Verdict, type LineResult, type Reason } from "../../src/engine/models";
-import { pageCaption, recipe, sentPanel, sourceLabel, type ExplainView } from "../../src/ui/results";
+import { pageCaption, recipe, sentPanel, shownReasons, sourceLabel, type ExplainView } from "../../src/ui/results";
 import type { SentEntry } from "../../src/ai/sentLog";
 
 const MINE = ["egg"] as const;
@@ -20,6 +20,25 @@ describe("reason source captions", () => {
 
   it("leaves the Wikipedia or AI credit to the reason sentence itself", () => {
     expect(sourceLabel("cloudRecipe", "Japan")).toBe("Source: the usual recipe for this dish");
+  });
+});
+
+describe("AI guesses in the dish sheet", () => {
+  const guess = (a: "crustacean" | "egg" | "fish", name: string): Reason =>
+    ({ allergen: a, source: "modelMatch", evidence: `AI guess, not confirmed: may have ${name}. Ask.` });
+  const generic: Reason = { allergen: null, source: "unknownDish", evidence: "Not in the Japan dish list. Ask what is in it." };
+
+  it("folds several guesses into one row, in place of the first, and keeps the other reasons", () => {
+    const rows = shownReasons(line([guess("crustacean", "shellfish"), guess("egg", "egg"), guess("fish", "fish"), generic]));
+    expect(rows.map((x) => x.evidence)).toEqual([
+      "AI guess, not confirmed: may have shellfish, egg and fish. Ask.",
+      generic.evidence,
+    ]);
+  });
+
+  it("leaves a single guess as it is", () => {
+    expect(shownReasons(line([guess("egg", "egg"), generic])).map((x) => x.evidence))
+      .toEqual(["AI guess, not confirmed: may have egg. Ask.", generic.evidence]);
   });
 });
 

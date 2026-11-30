@@ -172,6 +172,21 @@ export function pageCaption(s: Source): string {
   return /\(Wikipedia\)\s*$/.test(s.title) ? s.title.replace(/\s*\(Wikipedia\)\s*$/, " on Wikipedia") : s.title;
 }
 
+/** The engine's sentence for an AI pick that shares nothing with the menu line (VerdictEngine.merge). */
+const aiGuess = (allergens: string) => `AI guess, not confirmed: may have ${allergens}. Ask.`;
+const isAIGuess = (x: Reason) => x.source === "modelMatch" && !!x.allergen && x.evidence === aiGuess(allergenList([x.allergen]));
+
+/** `distinctReasons` with several AI guesses folded into one row ("may have shellfish, egg and fish"),
+ * display only (Swift `LineResult.shownReasons`): the engine's reasons stay one per allergen. */
+export function shownReasons(r: LineResult): Reason[] {
+  const reasons = distinctReasons(r);
+  const guesses = reasons.filter(isAIGuess);
+  const first = guesses[0];
+  if (guesses.length < 2 || !first) return reasons;
+  const merged: Reason = { ...first, evidence: aiGuess(allergenList(guesses.map((g) => g.allergen!))) };
+  return reasons.flatMap((x) => (x === first ? [merged] : isAIGuess(x) ? [] : [x]));
+}
+
 /** One reason line in the dish sheet. A recipe reason backed by a page gets a globe and links that page. */
 function reasonItem(x: Reason, country: string, sources: readonly Source[]): HTMLLIElement {
   const page = x.source === "cloudRecipe" ? recipeSource(sources) : null;
@@ -224,7 +239,7 @@ export function detail(o: DetailOptions): HTMLElement {
     o.refining ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking the name…") : null,
     h("h4", null, "Why this verdict"),
     h("ul", { class: "reasons" }, r.reasons.length
-      ? distinctReasons(r).map((x) => reasonItem(x, o.country, o.explain.status === "done" ? o.explain.sources : []))
+      ? shownReasons(r).map((x) => reasonItem(x, o.country, o.explain.status === "done" ? o.explain.sources : []))
       : h("li", null, icon(BookOpen, 20), h("div", null,
           h("p", null, "Neither the menu text nor the dish list names any of your allergies for this dish. Recipes vary by kitchen, so still ask."),
           h("p", { class: "reason-src" }, "Menu text and dish list")))),
