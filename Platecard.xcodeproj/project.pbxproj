@@ -22,6 +22,8 @@
 		3F3218CCEBFD0F54473DC1C8 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C26C8B75B1C0226F455C47B6 /* AppModel.swift */; };
 		41C82DD49E7580B67097C9F0 /* PlatecardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC9210E814EADFBBA0E9BBB4 /* PlatecardApp.swift */; };
 		4484D80F122BB3F9B5F1C017 /* FirebaseBoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0898E66BE07972F869E922AB /* FirebaseBoot.swift */; };
+		46382672BA85D0E549840051 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 6326C1DECFFEAB4DAA12AA3D /* FirebaseFirestore */; };
+		4813A6EDE343A56515A4F1A2 /* DishDictionaryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2FDC8EEA89756FC6F5C4FFD /* DishDictionaryStore.swift */; };
 		4838C12AFA9B12414F808D0B /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5334E06CCEF1D8B57BBA9EAA /* FirebaseCore */; };
 		4931C827E5D32A3B0965ACDD /* MatchPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA921237E7E66984E37F39C /* MatchPrompt.swift */; };
 		4E4092667286B631E515AC53 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4810CA4D4044269FA6A4FA2 /* TestSupport.swift */; };
@@ -29,19 +31,24 @@
 		62DDFC1016C18046BED06F27 /* ResultsList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD4A65FEE3447D0AA466FD5 /* ResultsList.swift */; };
 		6304B6F69BA79AAC395F5636 /* StaffCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5AB239479F968E5A1E6871 /* StaffCardView.swift */; };
 		64DFEC6D664E77C30AB76CA6 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 6BD3A5FDC9058A7D241D46FD /* FirebaseAppCheck */; };
+		75F300F4FA2DBBEE47523475 /* ParityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3698C31A574F416C98D1EC17 /* ParityTests.swift */; };
 		78EF1E24CC7961CF7C8358B5 /* VerdictEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3AF0F39212DE10553860669 /* VerdictEngineTests.swift */; };
 		816E1C9DBABC36CD70F044E3 /* fixtures in Resources */ = {isa = PBXBuildFile; fileRef = 063EAED02B037CC9884DEDD7 /* fixtures */; };
+		8988CBC77F6E0766FC5FE3AB /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 44B9644D6BDA10569DDA5246 /* FirebaseAuth */; };
 		8A2F3763AA5E37DA871A72E8 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F133DC57761A06A0027A3548 /* OnboardingView.swift */; };
 		8B5F1340A15680690DA40606 /* VerdictEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6D9E75CB43F23B52BE0F5C /* VerdictEngine.swift */; };
 		904E0DEC8AB0BB2573F0BB78 /* ja.json in Resources */ = {isa = PBXBuildFile; fileRef = F56C8B0F6618876B28553DF0 /* ja.json */; };
 		9B441B0FBACBC99A7A5ABDA1 /* TableAndPackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943866F13B22C20561449427 /* TableAndPackTests.swift */; };
 		A01D059504155A8E8B1966DA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C4539B82CC2C743A831BBCC6 /* Assets.xcassets */; };
+		AB385BDC41EA841666E0C0E4 /* DishDictionaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB249B0C44003A24DA02174 /* DishDictionaryTests.swift */; };
 		ABC3CE5E01127533C7EBDCCB /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = A908A7E2068FCF52500F9A9F /* FirebaseAILogic */; };
+		AEE78DC28413F96FDE71152B /* GroundedExplain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DFBCDBC160B2EAFA7589DA5 /* GroundedExplain.swift */; };
 		B89D15E86EC286169C1E3BF4 /* allergens.json in Resources */ = {isa = PBXBuildFile; fileRef = F9DAB45E67E8F18EA4945B14 /* allergens.json */; };
 		BFD27D17DE043C25BF68DE3C /* es.json in Resources */ = {isa = PBXBuildFile; fileRef = A898EB82CF7926005B2E408C /* es.json */; };
 		C749C7F9B9C1C9FA7B6FCE12 /* MenuReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30D8F5DB564DD85937F2B2D1 /* MenuReader.swift */; };
 		C973A9530C09CEEFFBE8307F /* PipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17924FC537BE07116FB11444 /* PipelineTests.swift */; };
 		D99983D27F62610A23FD0A51 /* PackStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A416A508B25D6304703BFC64 /* PackStore.swift */; };
+		E1420FB7D6D9E583C183BA67 /* DishDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45CABEDE996270E8CC9DE773 /* DishDictionary.swift */; };
 		F269FB1F2670AB80ACFBE01B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 285164CEA699BFD808E35794 /* Models.swift */; };
 /* End PBXBuildFile section */
 
@@ -63,6 +70,10 @@
 		17924FC537BE07116FB11444 /* PipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipelineTests.swift; sourceTree = "<group>"; };
 		285164CEA699BFD808E35794 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		30D8F5DB564DD85937F2B2D1 /* MenuReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuReader.swift; sourceTree = "<group>"; };
+		3698C31A574F416C98D1EC17 /* ParityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParityTests.swift; sourceTree = "<group>"; };
+		3AB249B0C44003A24DA02174 /* DishDictionaryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishDictionaryTests.swift; sourceTree = "<group>"; };
+		45CABEDE996270E8CC9DE773 /* DishDictionary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishDictionary.swift; sourceTree = "<group>"; };
+		4DFBCDBC160B2EAFA7589DA5 /* GroundedExplain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroundedExplain.swift; sourceTree = "<group>"; };
 		61AC1C4EE11941F557441408 /* RoutingPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutingPolicy.swift; sourceTree = "<group>"; };
 		6BD4A65FEE3447D0AA466FD5 /* ResultsList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsList.swift; sourceTree = "<group>"; };
 		6D7DD65053714B465C8F9233 /* PlatecardTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PlatecardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -87,6 +98,7 @@
 		EC9210E814EADFBBA0E9BBB4 /* PlatecardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatecardApp.swift; sourceTree = "<group>"; };
 		EF6D9E75CB43F23B52BE0F5C /* VerdictEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerdictEngine.swift; sourceTree = "<group>"; };
 		F133DC57761A06A0027A3548 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		F2FDC8EEA89756FC6F5C4FFD /* DishDictionaryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishDictionaryStore.swift; sourceTree = "<group>"; };
 		F56C8B0F6618876B28553DF0 /* ja.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ja.json; sourceTree = "<group>"; };
 		F9DAB45E67E8F18EA4945B14 /* allergens.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = allergens.json; sourceTree = "<group>"; };
 		FBA921237E7E66984E37F39C /* MatchPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchPrompt.swift; sourceTree = "<group>"; };
@@ -101,6 +113,8 @@
 				ABC3CE5E01127533C7EBDCCB /* FirebaseAILogic in Frameworks */,
 				64DFEC6D664E77C30AB76CA6 /* FirebaseAppCheck in Frameworks */,
 				5459B4F87AE96086DAFF6F71 /* FirebaseRemoteConfig in Frameworks */,
+				46382672BA85D0E549840051 /* FirebaseFirestore in Frameworks */,
+				8988CBC77F6E0766FC5FE3AB /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -142,6 +156,8 @@
 		7248C2CDE397BF1C6099F151 /* Firebase */ = {
 			isa = PBXGroup;
 			children = (
+				45CABEDE996270E8CC9DE773 /* DishDictionary.swift */,
+				F2FDC8EEA89756FC6F5C4FFD /* DishDictionaryStore.swift */,
 				0898E66BE07972F869E922AB /* FirebaseBoot.swift */,
 				172457209C4328C43C97C6AC /* RemoteSettings.swift */,
 			);
@@ -203,6 +219,8 @@
 		BE83C4777228C141CDCEE637 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				3AB249B0C44003A24DA02174 /* DishDictionaryTests.swift */,
+				3698C31A574F416C98D1EC17 /* ParityTests.swift */,
 				17924FC537BE07116FB11444 /* PipelineTests.swift */,
 				943866F13B22C20561449427 /* TableAndPackTests.swift */,
 				C4810CA4D4044269FA6A4FA2 /* TestSupport.swift */,
@@ -229,6 +247,7 @@
 		D4798798F49DA5BA9B5701CC /* AI */ = {
 			isa = PBXGroup;
 			children = (
+				4DFBCDBC160B2EAFA7589DA5 /* GroundedExplain.swift */,
 				99EE97C90F40FE75F386C455 /* HybridRouter.swift */,
 				9CEE77879097E726729049FB /* InferenceLog.swift */,
 			);
@@ -257,6 +276,8 @@
 				A908A7E2068FCF52500F9A9F /* FirebaseAILogic */,
 				6BD3A5FDC9058A7D241D46FD /* FirebaseAppCheck */,
 				168AB2E455C24F80A357A42D /* FirebaseRemoteConfig */,
+				6326C1DECFFEAB4DAA12AA3D /* FirebaseFirestore */,
+				44B9644D6BDA10569DDA5246 /* FirebaseAuth */,
 			);
 			productName = Platecard;
 			productReference = 7506087EE7D3600C4652DEA5 /* Platecard.app */;
@@ -373,6 +394,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB385BDC41EA841666E0C0E4 /* DishDictionaryTests.swift in Sources */,
+				75F300F4FA2DBBEE47523475 /* ParityTests.swift in Sources */,
 				C973A9530C09CEEFFBE8307F /* PipelineTests.swift in Sources */,
 				9B441B0FBACBC99A7A5ABDA1 /* TableAndPackTests.swift in Sources */,
 				4E4092667286B631E515AC53 /* TestSupport.swift in Sources */,
@@ -386,8 +409,11 @@
 			files = (
 				32CAB01B74EA1AF28EADB0C1 /* AllergenTable.swift in Sources */,
 				3F3218CCEBFD0F54473DC1C8 /* AppModel.swift in Sources */,
+				E1420FB7D6D9E583C183BA67 /* DishDictionary.swift in Sources */,
+				4813A6EDE343A56515A4F1A2 /* DishDictionaryStore.swift in Sources */,
 				4484D80F122BB3F9B5F1C017 /* FirebaseBoot.swift in Sources */,
 				049D9A24C5499B4461E68893 /* FuzzyMatcher.swift in Sources */,
+				AEE78DC28413F96FDE71152B /* GroundedExplain.swift in Sources */,
 				04239C80B85A5E72F30954F8 /* HybridRouter.swift in Sources */,
 				356507E5C80DEAF8E2166A4C /* InferenceLog.swift in Sources */,
 				4931C827E5D32A3B0965ACDD /* MatchPrompt.swift in Sources */,
@@ -682,10 +708,20 @@
 			package = 3E151279E1B5E258F57D1937 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseRemoteConfig;
 		};
+		44B9644D6BDA10569DDA5246 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3E151279E1B5E258F57D1937 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
 		5334E06CCEF1D8B57BBA9EAA /* FirebaseCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 3E151279E1B5E258F57D1937 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCore;
+		};
+		6326C1DECFFEAB4DAA12AA3D /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3E151279E1B5E258F57D1937 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
 		};
 		6BD3A5FDC9058A7D241D46FD /* FirebaseAppCheck */ = {
 			isa = XCSwiftPackageProductDependency;

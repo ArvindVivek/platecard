@@ -50,6 +50,10 @@ targets:
         product: FirebaseAppCheck
       - package: Firebase
         product: FirebaseRemoteConfig
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: Firebase
+        product: FirebaseAuth
     postBuildScripts:
       - name: Copy GoogleService-Info.plist if present
         basedOnDependencyAnalysis: false
