@@ -112,6 +112,13 @@ struct LineResult: Identifiable, Equatable, Sendable {
     var verdict: Verdict
     var reasons: [Reason]
     var route: Route
+
+    /// The reasons with one entry per sentence, in order. Several allergens of one kind share one
+    /// sentence ("Usually made with egg and wheat."), so a list of reasons shows this, not `reasons`.
+    var distinctReasons: [Reason] {
+        var seen = Set<String>()
+        return reasons.filter { seen.insert($0.evidence).inserted }
+    }
 }
 
 struct InferenceEvent: Codable, Identifiable, Equatable, Sendable {

@@ -356,6 +356,47 @@ final class UpgradeOnlyMergeTests: XCTestCase {
         XCTAssertEqual(merged.route, .cloud)
     }
 
+    // MARK: Reason wording (the row title names the dish, so reasons never do)
+
+    func testDishReasonTemplatesJoinAllergensAndNeverNameTheDish() {
+        let all = AllergyProfile(allergens: [.crustacean, .wheat, .egg, .soy, .fish], severe: false)
+        let r = ja.evaluate(line: "海老天ぷら", profile: all)
+        let note = "The dipping sauce (tentsuyu) is made from soy sauce and fish stock, and the frying oil is often shared with fish items."
+        XCTAssertEqual(r.reasons.filter { $0.source == .packContains }.map(\.evidence),
+                       Array(repeating: "Usually made with shellfish, wheat and egg.", count: 3))
+        XCTAssertEqual(r.reasons.filter { $0.source == .packOften }.map(\.evidence),
+                       Array(repeating: "Often made with soy and fish. \(note)", count: 2))
+        XCTAssertEqual(r.distinctReasons.map(\.evidence), ["Menu says 海老 = shrimp", "天ぷら (tempura) usually has wheat", "天ぷら (tempura batter) usually has egg",
+                                                           "Usually made with shellfish, wheat and egg.",
+                                                           "Often made with soy and fish. \(note)"])
+        XCTAssertFalse(r.reasons.contains { [.packContains, .packOften].contains($0.source) && $0.evidence.contains(r.dish?.en ?? "-") }, "dish reasons never name the dish")
+        XCTAssertEqual(Set(r.reasons.compactMap(\.allergen)), Set(all.allergens), "every allergen keeps its own reason")
+    }
+
+    func testListJoin() {
+        XCTAssertEqual(VerdictEngine.list([.egg]), "egg")
+        XCTAssertEqual(VerdictEngine.list([.egg, .wheat]), "egg and wheat")
+        XCTAssertEqual(VerdictEngine.list([.egg, .wheat, .soy]), "egg, wheat and soy")
+    }
+
+    func testModelMatchReasonsSayAISuggested() {
+        let rules = ja.evaluate(line: "茶わんむし風", profile: profile)
+        let merged = ja.merge(rules, model: ModelLineMatch(dishId: "chawanmushi", englishName: "egg custard"),
+                              candidates: ["chawanmushi"], route: .onDevice, profile: profile)
+        XCTAssertTrue(merged.reasons.contains { $0.source == .modelContains && $0.evidence == "AI-suggested match. Usually made with egg and fish." })
+    }
+
+    func testRecipeReasonCreditsItsSource() {
+        let rules = ja.evaluate(line: "胡麻和え", profile: profile)
+        let ai = ja.mergeRecipe(rules, ingredients: ["egg yolk", "shrimp", "egg"], profile: profile)
+        XCTAssertEqual(ai.distinctReasons.filter { $0.source == .cloudRecipe }.map(\.evidence),
+                       ["Usually made with egg and shellfish, per the AI."])
+        XCTAssertEqual(ai.reasons.filter { $0.source == .cloudRecipe }.compactMap(\.allergen), [.egg, .crustacean],
+                       "one reason per allergen, first-seen order, no repeats")
+        let wiki = ja.mergeRecipe(rules, ingredients: ["egg"], profile: profile, fromWikipedia: true)
+        XCTAssertEqual(wiki.reasons.last?.evidence, "Usually made with egg, per Wikipedia.")
+    }
+
     func testRecipeNeverLowersAvoid() {
         let rules = ja.evaluate(line: "海老天ぷら", profile: profile)
         let merged = ja.mergeRecipe(rules, ingredients: ["rice"], profile: profile)

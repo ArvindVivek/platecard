@@ -78,18 +78,21 @@ struct VerdictEngine: Sendable {
     }
 
     /// Applies a cloud recipe (ingredient words). Recipe hits can raise a line to ASK, never to AVOID,
-    /// because a typical recipe is not this kitchen's recipe.
-    func mergeRecipe(_ result: LineResult, ingredients: [String], profile: AllergyProfile) -> LineResult {
+    /// because a typical recipe is not this kitchen's recipe. `fromWikipedia` is true only when the
+    /// recipe came with at least one allowed Wikipedia source; otherwise the reason credits the AI.
+    func mergeRecipe(_ result: LineResult, ingredients: [String], profile: AllergyProfile,
+                     fromWikipedia: Bool = false) -> LineResult {
         var out = result
-        var added: [Reason] = []
+        var found: [AllergenID] = []
         for word in ingredients {
             for hit in table.scan(word) {
-                for a in hit.entry.allergens where profile.cares(about: a) {
-                    added.append(Reason(allergen: a, source: .cloudRecipe,
-                                        evidence: "Typical recipe (suggested) includes \(word)"))
+                for a in hit.entry.allergens where profile.cares(about: a) && !found.contains(a) {
+                    found.append(a)
                 }
             }
         }
+        let evidence = "Usually made with \(Self.list(found)), per \(fromWikipedia ? "Wikipedia" : "the AI")."
+        let added = found.map { Reason(allergen: $0, source: .cloudRecipe, evidence: evidence) }
         out.reasons = dedupe(out.reasons + added)
         out.route = .cloud
         let rulesVerdict = result.verdict
@@ -147,19 +150,26 @@ struct VerdictEngine: Sendable {
         return out
     }
 
+    /// Dish reasons never name the dish: the row title above them already does. Several allergens of
+    /// one kind share one sentence ("Usually made with egg and wheat."), and each allergen still gets
+    /// its own `Reason` so chips and the staff card see all of them. Lists show `distinctReasons`.
     private func dishReasons(_ dish: PackDish, profile: AllergyProfile, source: Reason.Source?) -> [Reason] {
-        let label = source == .modelMatch ? "Suggested match \(dish.en)" : dish.en
-        var out: [Reason] = []
         let fromModel = source == .modelMatch
-        for a in dish.contains where profile.cares(about: a) {
-            out.append(Reason(allergen: a, source: fromModel ? .modelContains : .packContains,
-                              evidence: "\(label) contains \(a.shortName)"))
-        }
-        for a in dish.often where profile.cares(about: a) && !dish.contains.contains(a) {
-            out.append(Reason(allergen: a, source: fromModel ? .modelMatch : .packOften,
-                              evidence: "\(label) often has \(a.shortName). \(dish.noteEn)"))
-        }
-        return out
+        let prefix = fromModel ? "AI-suggested match. " : ""
+        let contains = dish.contains.filter { profile.cares(about: $0) }
+        let often = dish.often.filter { profile.cares(about: $0) && !dish.contains.contains($0) }
+        let usually = "\(prefix)Usually made with \(Self.list(contains))."
+        let oftenText = ["\(prefix)Often made with \(Self.list(often)).", dish.noteEn]
+            .filter { !$0.isEmpty }.joined(separator: " ")
+        return contains.map { Reason(allergen: $0, source: fromModel ? .modelContains : .packContains, evidence: usually) }
+            + often.map { Reason(allergen: $0, source: fromModel ? .modelMatch : .packOften, evidence: oftenText) }
+    }
+
+    /// "egg", "egg and wheat", "egg, wheat and soy".
+    static func list(_ allergens: [AllergenID]) -> String {
+        let names = allergens.map(\.shortName)
+        guard names.count > 1 else { return names.first ?? "" }
+        return names.dropLast().joined(separator: ", ") + " and " + names[names.count - 1]
     }
 
     /// Computes the verdict from the reasons. Most severe wins.

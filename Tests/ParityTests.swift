@@ -22,7 +22,7 @@ final class ParityTests: XCTestCase {
     }
     struct Merge: Decodable {
         let line: String; let pack: String; let profile: Profile
-        let recipe: [String]?; let candidates: [String]?; let dishId: String?; let englishName: String?
+        let recipe: [String]?; let fromWikipedia: Bool?; let candidates: [String]?; let dishId: String?; let englishName: String?
         let expectedVerdict: String; let expectedReasons: [ReasonJSON]
         let expectedDishId: String?; let expectedGloss: String?; let expectedGlossIsSuggested: Bool
     }
@@ -82,7 +82,7 @@ final class ParityTests: XCTestCase {
             let rules = e.evaluate(line: c.line, profile: p)
             let m: LineResult
             if let recipe = c.recipe {
-                m = e.mergeRecipe(rules, ingredients: recipe, profile: p)
+                m = e.mergeRecipe(rules, ingredients: recipe, profile: p, fromWikipedia: c.fromWikipedia ?? false)
             } else {
                 let dishId = try XCTUnwrap(c.dishId, c.line)
                 let candidates = c.candidates ?? e.matcher.candidates(for: c.line).map(\.dish.id)
