@@ -12,10 +12,27 @@ import { sign, SPOKEN } from "./signs";
 export const ROUTE_LABEL: Record<Route, string> = { onDevice: "On this device", cloud: "Google cloud", rules: "Spelling match only" };
 const ROUTE_ICON = { onDevice: Cpu, cloud: Cloud, rules: SpellCheck } as const;
 
-export function routeExplainer(r: Route, country: string): string {
+// Keyed by the task labels hybrid.ts records, so the summary names the work that really ran.
+const DID: Record<string, string> = { "Read the menu photo": "read the menu photo", "Match dish names": "matched the dish names" };
+const SENT: Record<string, string> = { "Read the menu photo": "the menu photo", "Match dish names": "the dish names", "Explain a dish": "the dish name" };
+
+/** "a", "a and b", "a, b and c", in first-seen order without repeats. */
+const joinAnd = (xs: readonly string[]): string => {
+  const u = [...new Set(xs)];
+  return u.length < 2 ? (u[0] ?? "") : `${u.slice(0, -1).join(", ")} and ${u[u.length - 1]}`;
+};
+
+/** One line saying where the AI ran and what it did, built from the tasks actually logged. */
+export function routeExplainer(r: Route, country: string, tasks: readonly string[] = []): string {
   switch (r) {
-    case "onDevice": return "On this device: Gemini Nano, built into Chrome, matched the dish names. Nothing left this device.";
-    case "cloud": return "Google cloud: only the dish names were sent to Gemini. Never your allergies.";
+    case "onDevice": {
+      const did = joinAnd(tasks.map((t) => DID[t]).filter((x): x is string => !!x)) || "matched the dish names";
+      return `On this device: Gemini Nano, built into Chrome, ${did}. Nothing left this device.`;
+    }
+    case "cloud": {
+      const sent = joinAnd(tasks.map((t) => SENT[t]).filter((x): x is string => !!x)) || "the dish names";
+      return `Google cloud: only ${sent} ${sent.includes(" and ") || sent.endsWith("names") ? "were" : "was"} sent to Gemini. Never your allergies.`;
+    }
     case "rules": return `Spelling match only: no AI was used. Dishes were matched by spelling against the allergen list and the ${country} dish list.`;
   }
 }
@@ -230,7 +247,7 @@ export function sentPanel(entries: readonly SentEntry[], route: Route, country: 
   const title = stayed ? "What the AI saw" : "What was sent";
   return h("section", { class: "sent", "aria-label": title },
     h("h3", null, icon(Send, 20), title),
-    h("p", { class: "sent-route" }, routeExplainer(route, country)),
+    h("p", { class: "sent-route" }, routeExplainer(route, country, entries.filter((e) => e.where === (route === "cloud" ? "cloud" : "onDevice")).map((e) => e.task))),
     h("p", { class: "sent-lock" }, icon(Lock, 18), "Your allergies: never sent."),
     entries.length === 0
       ? h("p", { class: "caption" }, "Nothing has been sent.")

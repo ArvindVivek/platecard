@@ -32,6 +32,19 @@ describe("What the AI saw", () => {
     expect(p.textContent).toContain("Stayed on this device");
   });
 
+  it("summarizes the tasks that really ran: a photo read says Nano read the menu photo", () => {
+    const read: SentEntry = { ...entry("onDevice"), task: "Read the menu photo" };
+    const match: SentEntry = { ...entry("onDevice"), id: 2, task: "Match dish names" };
+    expect(sentPanel([read], "onDevice", "Japan").querySelector(".sent-route")?.textContent)
+      .toBe("On this device: Gemini Nano, built into Chrome, read the menu photo. Nothing left this device.");
+    expect(sentPanel([read, match], "onDevice", "Japan").querySelector(".sent-route")?.textContent)
+      .toBe("On this device: Gemini Nano, built into Chrome, read the menu photo and matched the dish names. Nothing left this device.");
+    expect(sentPanel([{ ...read, where: "cloud" }], "cloud", "Japan").querySelector(".sent-route")?.textContent)
+      .toBe("Google cloud: only the menu photo was sent to Gemini. Never your allergies.");
+    expect(sentPanel([], "cloud", "Japan").querySelector(".sent-route")?.textContent)
+      .toBe("Google cloud: only the dish names were sent to Gemini. Never your allergies.");
+  });
+
   it("keeps 'What was sent' when a call went to Google", () => {
     expect(sentPanel([entry("onDevice"), entry("cloud")], "cloud", "Japan").querySelector("h3")?.textContent).toBe("What was sent");
   });
