@@ -16,7 +16,7 @@ service cloud.firestore {
     function validSource(s) {
       return s is map && s.keys().hasOnly(['title', 'url']) && s.keys().hasAll(['title', 'url'])
         && s.title is string && s.title.size() <= 200
-        && s.url is string && s.url.size() <= 500 && s.url.matches('https://[a-z]{2,3}[.]wikipedia[.]org/.*');
+        && s.url is string && s.url.size() <= 500 && s.url.matches('https://[a-z]{2,3}[.]wikipedia[.]org/.+');
     }
 
     function validSources(xs) {
