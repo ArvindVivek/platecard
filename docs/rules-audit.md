@@ -37,7 +37,7 @@ or on whether a recipe is true, is outside what rules can enforce. Those limits 
       "check": "Storage Abuse",
       "severity": "minor",
       "issue": "Each doc is bounded: name 200, 20 ingredients and 10 hidden words of 60 each, 5 sources (title 200, url 500), model 100, so a few KB at most. The number of docs is not bounded: one anonymous account can create a doc for every name it likes, which uses storage and the Spark daily write quota.",
-      "recommendation": "Enforce App Check on Firestore so only the real apps can write, and move writes to a rate-limited Cloud Function in production. Whether App Check enforcement is on for Firestore in this project was not checked by this audit."
+      "recommendation": "Enforce App Check on Firestore so only the real apps can write, and move writes to a rate-limited Cloud Function in production. App Check is NOT enforced for Firestore today: the live check below wrote from a plain Node client with no App Check token."
     },
     {
       "check": "Type Safety",
@@ -77,8 +77,17 @@ in `web/tests/rules/dishes.test.ts` pin them, so a later rules change that reope
 | Read or write any path outside `dishes/` | Denied |
 | The largest valid doc (20 + 10 words of 60, 5 full sources) | Allowed, under the 1000-expression limit |
 
+## Live check (deployed rules, 2026-11-29)
+
+`web/scripts/live-dictionary-check.ts` (run with `npx vite-node`) ran against the real project:
+
+- Anonymous writer created `dishes/ja_ff372a637…` (枝豆: soybeans, salt, one Wikipedia source): allowed.
+- Forged `uid`, an off-list source link, and overwriting the note: each `PERMISSION_DENIED`.
+- A second anonymous traveler (different uid) read it back through the app's own read check
+  (`parseEntry`): a hit with the same ingredients.
+- The client sent no App Check token, so Firestore App Check enforcement is off.
+
 ## Not covered
 
-- Whether App Check is enforced for Firestore in the live project (a console setting, not rules).
 - Abuse that depends on request volume (many docs from one account). Rules cannot count requests.
 - Whether a stored recipe is true. That is why clients treat notes as advisory.
