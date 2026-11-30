@@ -1,12 +1,18 @@
 import SwiftUI
 
 /// One dish: the verdict sign, why it got that verdict, and the way to the staff card.
-/// An opaque sheet; no glass in the content layer.
+/// The sheet is the system's Liquid Glass; each section is a solid `paper` card inside it, so
+/// no text sits on glass.
 struct DishDetail: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let rowID: UUID
+    /// At full height the system sheet turns solid; the washed `rice` backdrop fades in behind
+    /// the cards then, so they keep their edges in both appearances.
+    var expanded = false
+    /// With Reduce Motion the sheet is placed without moving and its cards fade in.
+    @State private var faded = false
     @State private var showCard = false
     @State private var explainFailed = false
     @ScaledMetric(relativeTo: .title) private var signSize: CGFloat = 56
@@ -20,21 +26,24 @@ struct DishDetail: View {
         if let row {
             ScrollViewReader { proxy in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
-                        header(row)
-                        why(row)
+                    VStack(alignment: .leading, spacing: 12) {
+                        header(row).panel()
+                        why(row).panel()
                         if let recipe = model.explanations[rowID] {
                             // A saved note alone (no fresh answer yet) can be checked again.
                             let canRetry = recipe.englishName == nil && model.explainDisabledReason == nil
                             UsualRecipe(recipe: recipe, row: row, allergies: model.profile.allergens.sorted(),
                                         checking: explaining, checkAgain: canRetry ? { runExplain() } : nil)
+                                .panel()
                                 .id(Anchor.recipe)
                         } else if row.dish == nil {
-                            explain.id(Anchor.explain)
+                            explain.panel().id(Anchor.explain)
                         }
                     }
-                    .padding(.horizontal, Theme.margin).padding(.top, 20).padding(.bottom, 24)
+                    .padding(.horizontal, 12).padding(.top, 20).padding(.bottom, 16)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .opacity(faded || !reduceMotion ? 1 : 0)
+                    .onAppear { withAnimation(Theme.fade) { faded = true } }
                 }
                 // What the tap on "Explain this dish" brought back is never left below the fold.
                 .onChange(of: explainFailed) { _, failed in
@@ -44,11 +53,17 @@ struct DishDetail: View {
                     if shown { reveal(Anchor.recipe, at: .top, with: proxy) }
                 }
             }
-            .background(Theme.paper)
-            .safeAreaInset(edge: .bottom, spacing: 0) {
+            .scrollEdgeEffectStyle(.soft, for: .bottom)
+            .background {
+                if expanded { Backdrop(base: Theme.rice).transition(.opacity) }
+            }
+            .animation(Theme.fade, value: expanded)
+            // The sheet is glass already, so the button floats on it with no dock of its own
+            // (glass is never stacked on glass); the cards soften as they scroll under it.
+            .safeAreaBar(edge: .bottom, spacing: 0) {
                 Button { showCard = true } label: { Label("Ask the staff", systemImage: "hand.tap.fill") }
                     .buttonStyle(PrimaryButtonStyle())
-                    .bottomBar()
+                    .padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 8)
             }
             .task { await runDemo() }
             .fullScreenCover(isPresented: $showCard) {

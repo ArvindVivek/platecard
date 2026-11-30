@@ -61,7 +61,8 @@ final class AppModel {
     /// shellfish, egg) and opens that state, so captures need no taps. States that stop before a
     /// scan: onboarding, scan, reading, failed. States on the sample menu: results, filter, end,
     /// model, detail, ask, askhalf, explain, sources (a real Explain call), recipe (a canned
-    /// Explain answer), card, thanks, answers, picker, packs, sent.
+    /// Explain answer), card, thanks, answers, picker, packs, sent. `tour` plays scan, results and
+    /// a dish sheet in order, for the screen recording.
     private(set) var demo: String?
     /// `-PlatecardOffline YES` (DEBUG only): behave as if there is no network, to show the
     /// offline state on a simulator that shares the Mac's connection.
@@ -117,7 +118,7 @@ final class AppModel {
         refreshRoute()
         print("[Platecard] route inputs: \(router.inputs) -> \(router.plannedMatchRoute); model: \(router.onDeviceAvailabilityDescription)")
         switch demo {
-        case nil, "onboarding", "scan": break
+        case nil, "onboarding", "scan", "tour": break
         case "reading": scanState = .reading
         case "failed": scanState = .failed(Self.noTextMessage)
         default: scanSample()

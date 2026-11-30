@@ -14,8 +14,11 @@ struct ResultsList: View {
     @State private var filter: Verdict?
     /// A dish opens at half height, with the list still in view behind it.
     @State private var detent: PresentationDetent = .medium
-    /// Flips once when the rows first appear: the one authored motion on this screen.
+    /// Flips once when the rows first appear: rows rise in one after another, the signs pop, and
+    /// the counts tick up from zero.
     @State private var arrived = false
+    /// A dish sheet grows out of the row that was tapped.
+    @Namespace private var zoom
 
     private var shown: [LineResult] {
         guard let filter else { return model.rows }
@@ -28,20 +31,23 @@ struct ResultsList: View {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 12) {
                         StatusHeader(showPacks: showPacks, showSent: showSent)
-                        TallyFilters(rows: model.rows, filter: $filter)
+                        TallyFilters(rows: model.rows, filter: $filter, counted: arrived)
                         if let offer = listOffer {
                             ListOfferBanner(text: offer.text) { model.packID = offer.id }
                         }
                     }
                     .padding(.horizontal, Theme.margin).padding(.top, 4).padding(.bottom, 12)
+                    .id(Self.topID)
 
                     ForEach(Array(shown.enumerated()), id: \.element.id) { index, row in
                         Hairline().padding(.leading, typeSize.isAccessibilitySize ? Theme.margin : 72)
-                        Button { selected = row.id } label: {
+                        Button { open(row.id) } label: {
                             ResultRow(row: row, refining: model.refining.contains(row.id),
-                                      noneCopy: model.settings.verdictCopyNone)
+                                      noneCopy: model.settings.verdictCopyNone,
+                                      signShown: arrived, signDelay: Theme.stagger(index) + 0.08)
                         }
                         .buttonStyle(RowPressStyle())
+                        .matchedTransitionSource(id: row.id, in: zoom)
                         .id(row.id)
                         .modifier(Arrival(index: index, arrived: arrived, reduceMotion: reduceMotion))
                     }
@@ -52,21 +58,24 @@ struct ResultsList: View {
                         .id(Self.footerID)
                 }
             }
-            .background(Theme.paper)
             .task { await runDemo(proxy) }
         }
         .onAppear { arrived = true }
         .onChange(of: selected) { _, now in if now == nil { detent = .medium } }
+        // The verdicts land: a warning tap when anything is AVOID, a soft one otherwise.
         .sensoryFeedback(trigger: arrived) { _, now in
             guard now else { return nil }
             return model.rows.contains { $0.verdict == .avoid } ? .warning : .impact(flexibility: .soft)
         }
+        .sensoryFeedback(trigger: selected) { _, now in now == nil ? nil : .selection }
+        // No background of its own: at half height the sheet is the system's Liquid Glass, and
+        // the dish sits on solid cards inside it.
         .sheet(item: Binding(get: { selected.flatMap { id in model.rows.first { $0.id == id } } },
                              set: { selected = $0?.id })) { row in
-            DishDetail(rowID: row.id)
+            DishDetail(rowID: row.id, expanded: detent == .large)
                 .presentationDetents([.medium, .large], selection: $detent)
                 .presentationDragIndicator(.visible)
-                .presentationBackground(Theme.paper)
+                .modifier(ZoomFromRow(id: row.id, namespace: zoom, enabled: !reduceMotion))
         }
     }
 
@@ -83,7 +92,17 @@ struct ResultsList: View {
         return (other.id, "This menu looks \(language). Use the \(other.country) list?")
     }
 
+    /// Opens a dish. With Reduce Motion the sheet is placed with no slide or zoom, and its cards
+    /// fade in (`DishDetail`).
+    private func open(_ id: LineResult.ID?) {
+        guard reduceMotion else { selected = id; return }
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { selected = id }
+    }
+
     private static let footerID = "footer"
+    private static let topID = "top"
 
     /// Waits for the model pass to finish (about 5 s warm, 30 s at most).
     private func modelPassDone() async {
@@ -113,6 +132,17 @@ struct ResultsList: View {
             detent = .large
             selected = (model.rows.first { $0.dish == nil && Normalizer.isCJK($0.raw) && $0.verdict == .ask }
                         ?? model.rows.first { $0.dish == nil && Normalizer.isCJK($0.raw) })?.id
+        case "tour":
+            // The screen recording: let the rows arrive, glide down the list and back so rows
+            // pass under the glass, then open the hidden-allergen dish.
+            try? await Task.sleep(for: .seconds(2))
+            if model.rows.count > 5 {
+                withAnimation(.easeInOut(duration: 1.4)) { proxy.scrollTo(model.rows[5].id, anchor: .top) }
+            }
+            try? await Task.sleep(for: .seconds(2.2))
+            withAnimation(.easeInOut(duration: 1.2)) { proxy.scrollTo(Self.topID, anchor: .top) }
+            try? await Task.sleep(for: .seconds(1.8))
+            open(model.rows.first { $0.verdict == .ask && $0.reasons.contains { $0.source == .packOften } }?.id)
         case "filter":
             filter = .avoid
         case "end":
@@ -131,8 +161,8 @@ struct ResultsList: View {
     }
 }
 
-/// Rows fade and rise 8 pt in menu order, 30 ms apart, done within 300 ms.
-/// With Reduce Motion they crossfade together in 150 ms.
+/// Rows fade and rise 8 pt on a spring, in menu order, 35 ms apart.
+/// With Reduce Motion they fade in together in 120 ms and nothing moves.
 private struct Arrival: ViewModifier {
     let index: Int
     let arrived: Bool
@@ -142,17 +172,33 @@ private struct Arrival: ViewModifier {
         content
             .opacity(arrived ? 1 : 0)
             .offset(y: arrived || reduceMotion ? 0 : 8)
-            .animation(reduceMotion ? .easeOut(duration: 0.15)
-                       : .easeOut(duration: 0.18).delay(min(Double(index) * 0.03, 0.12)), value: arrived)
+            .animation(reduceMotion ? Theme.fade : Theme.spring.delay(Theme.stagger(index)), value: arrived)
     }
 }
 
-/// The whole row is one button; a pressed row tints to `rice`.
+/// The dish sheet grows out of its row. With Reduce Motion the sheet keeps the system's own
+/// calmer presentation.
+private struct ZoomFromRow: ViewModifier {
+    let id: UUID
+    let namespace: Namespace.ID
+    let enabled: Bool
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content.navigationTransition(.zoom(sourceID: id, in: namespace))
+        } else {
+            content
+        }
+    }
+}
+
+/// The whole row is one button; a pressed row tints to `rice`. Clear at rest, so the backdrop
+/// shows through the list.
 private struct RowPressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .background(configuration.isPressed ? Theme.rice : Theme.paper)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .background(configuration.isPressed ? Theme.rice : .clear)
+            .animation(Theme.fade, value: configuration.isPressed)
     }
 }
 
@@ -160,6 +206,9 @@ private struct RowPressStyle: ButtonStyle {
 struct TallyFilters: View {
     let rows: [LineResult]
     @Binding var filter: Verdict?
+    /// False until the rows arrive: the counts then tick up from zero.
+    var counted = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -171,12 +220,16 @@ struct TallyFilters: View {
     @ViewBuilder private var chips: some View {
         ForEach(Verdict.signOrder, id: \.self) { verdict in
             let count = rows.count { $0.verdict == verdict }
+            // What the chip shows: the real count, or zero for the instant before it ticks up.
+            let shown = counted || reduceMotion ? count : 0
             let on = filter == verdict
             Button { filter = on ? nil : verdict } label: {
                 HStack(spacing: 6) {
                     VerdictSign(verdict: verdict, size: 24)
-                    Text("\(count) \(verdict.tallyName)")
+                    Text("\(shown) \(verdict.tallyName)")
                         .font(.footnote.weight(.semibold)).monospacedDigit()
+                        .contentTransition(reduceMotion ? .identity : .numericText(value: Double(shown)))
+                        .animation(reduceMotion ? nil : .snappy(duration: 0.45), value: shown)
                         .foregroundStyle(Theme.ink)
                         .fixedSize()
                 }
@@ -229,6 +282,9 @@ struct ResultRow: View {
     let row: LineResult
     let refining: Bool
     let noneCopy: String
+    /// The sign pops in on a spring just after its row arrives.
+    var signShown = true
+    var signDelay = 0.0
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .title3) private var signSize: CGFloat = 40
@@ -242,6 +298,9 @@ struct ResultRow: View {
             : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
         layout {
             VerdictSign(verdict: row.verdict, size: min(signSize, 64))
+                .scaleEffect(signShown || reduceMotion ? 1 : 0.5)
+                .animation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.6).delay(signDelay),
+                           value: signShown)
             HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(row.raw).font(.title3.weight(.semibold)).foregroundStyle(Theme.ink)
@@ -268,24 +327,31 @@ struct ResultRow: View {
 
     /// The English name, or the checking state in the same line so the row does not jump when a
     /// name arrives. With no English name there is nothing here: an empty line is not an error.
+    /// When the model names a line, the name fades in where "Checking the name…" was and its
+    /// tag pops in beside it.
     @ViewBuilder private var nameLine: some View {
-        if let gloss = row.gloss {
+        if row.gloss != nil || refining {
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) { glossText(gloss); if row.glossIsSuggested { SuggestedTag() } }
-                VStack(alignment: .leading, spacing: 4) { glossText(gloss); if row.glossIsSuggested { SuggestedTag() } }
+                HStack(alignment: .firstTextBaseline, spacing: 6) { nameParts }
+                VStack(alignment: .leading, spacing: 4) { nameParts }
             }
-        } else if refining {
+            .animation(Theme.motion(reduceMotion), value: row.gloss)
+        }
+    }
+
+    @ViewBuilder private var nameParts: some View {
+        if let gloss = row.gloss {
+            Text(gloss).font(.body).foregroundStyle(Theme.ink2).transition(.opacity)
+            if row.glossIsSuggested { SuggestedTag().transition(.pop(reduceMotion)) }
+        } else {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Image(systemName: "circle.dotted")
                     .symbolEffect(.variableColor.iterative, isActive: !reduceMotion)
                 Text("Checking the name…")
             }
             .font(.body).foregroundStyle(Theme.ink2)
+            .transition(.opacity)
         }
-    }
-
-    private func glossText(_ gloss: String) -> some View {
-        Text(gloss).font(.body).foregroundStyle(Theme.ink2)
     }
 
     private var verdictLine: some View {
