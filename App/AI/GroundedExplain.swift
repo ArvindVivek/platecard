@@ -108,6 +108,7 @@ final class GroundedExplain {
                 // gemini-4-hydrogen answered in 6 s on one run and timed out at 90 s on the next
                 // (REST probe: 175 s), so 180 s bounds a stuck request without cutting a slow one.
                 requestOptions: RequestOptions(timeout: 180))
+            print("[Platecard] explain request: model=\(modelName) tool=\(tool?.rawValue ?? "none") thinking=\(step.name)")
             do {
                 let response = try await model.generateContent(
                     Self.prompt(dishName: dishName, country: country, urls: urls))
