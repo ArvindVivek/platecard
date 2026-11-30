@@ -139,7 +139,7 @@ describe("cloud model fallback (Remote Config cloud_model_fallback)", () => {
   });
   it("a blank remote value keeps the default fallback", () => {
     const get = (v: string) => (k: string) => ({ asString: () => (k === "cloud_model_fallback" ? v : ""), asBoolean: () => true, asNumber: () => 8 });
-    expect(fromRaw(get("  ")).cloudModelFallback).toBe("gemini-3.5-flash-lite");
+    expect(fromRaw(get("  ")).cloudModelFallback).toBe("gemini-3.5-flash");
     expect(fromRaw(get(" gemini-x ")).cloudModelFallback).toBe("gemini-x");
   });
 });

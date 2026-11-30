@@ -9,7 +9,8 @@ export type WebInferenceMode = "prefer_on_device" | "only_in_cloud" | "only_on_d
 export type ExplainTool = "url_context" | "google_search";
 
 export interface RemoteSettings {
-  /** Billing-free Spark text model (docs/research.md, "Spark text models"). */
+  /** Billing-free Spark text model (docs/research.md, "Spark text models"). flash-lite: a urlContext
+   * Explain took 3.3 s on it against 70 s on flash, with a better answer (2026-11-29). */
   cloudModelName: string;
   /** Tried once when the main model answers 429 (daily free quota spent) or 5xx. Each model has
    * its own free daily quota: gemini-4-hydrogen ran out on 2026-11-29 while both flash models
@@ -26,8 +27,8 @@ export interface RemoteSettings {
 }
 
 export const DEFAULT_SETTINGS: RemoteSettings = {
-  cloudModelName: "gemini-3.5-flash",
-  cloudModelFallback: "gemini-3.5-flash-lite",
+  cloudModelName: "gemini-3.5-flash-lite",
+  cloudModelFallback: "gemini-3.5-flash",
   onDeviceEnabled: true,
   cloudExplainEnabled: true,
   chunkLines: DEFAULT_CHUNK,

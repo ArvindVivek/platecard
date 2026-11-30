@@ -193,6 +193,7 @@ async function explainCall(dishName: string, country: string, lang: string, mode
   const started = performance.now();
   const res = await withTimeout(m.generateContent(text), EXPLAIN_TIMEOUT_MS);
   const ms = Math.round(performance.now() - started);
+  console.info(`[platecard] explain ${modelName} ${tool ?? "no tool"} ${ms} ms`);
   record({ task: "Explain a dish", where: "cloud", ms, text: `Instructions: ${EXPLAIN_INSTRUCTIONS}\n\nPrompt: ${text}\n\nTool: ${tool ? TOOL_LABEL[tool] : "none"}` });
   const cand = res.response.candidates?.[0];
   const meta = cand?.groundingMetadata;
