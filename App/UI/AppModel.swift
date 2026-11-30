@@ -61,7 +61,7 @@ final class AppModel {
     /// shellfish, egg) and opens that state, so captures need no taps. States that stop before a
     /// scan: onboarding, scan, reading, failed. States on the sample menu: results, filter, end,
     /// model, detail, ask, askhalf, explain, sources (a real Explain call), recipe (a canned
-    /// Explain answer), card, thanks, answers, picker, packs, sent. `tour` plays scan, results and
+    /// Explain answer), nohit (a canned answer with none of the allergies), card, thanks, answers, picker, packs, sent. `tour` plays scan, results and
     /// a dish sheet in order, for the screen recording.
     private(set) var demo: String?
     /// `-PlatecardOffline YES` (DEBUG only): behave as if there is no network, to show the
@@ -79,9 +79,14 @@ final class AppModel {
 
     /// The `recipe` demo state: what an Explain answer for assorted tempura looks like, merged
     /// through the same path as a real one, so the layout can be captured with no network call.
-    func showSampleRecipe(rowID: UUID) {
+    /// `noHit` (the `nohit` state): a recipe that names none of the probe allergies, for the no-hit note.
+    func showSampleRecipe(rowID: UUID, noHit: Bool = false) {
         guard let engine else { return }
-        let sample = HybridRouter.Explanation(
+        let sample = noHit ? HybridRouter.Explanation(
+            englishName: "Matcha ice cream", ingredients: ["matcha", "milk", "cream", "sugar"], hidden: [],
+            sources: [GroundingSource(title: "抹茶アイス (Wikipedia)",
+                                      url: "https://ja.wikipedia.org/wiki/%E6%8A%B9%E8%8C%B6%E3%82%A2%E3%82%A4%E3%82%B9")],
+            isCommunityNote: false) : HybridRouter.Explanation(
             englishName: "Assorted seasonal tempura",
             ingredients: ["shrimp", "seasonal vegetables", "wheat flour", "frying oil",
                           "egg in the batter", "bonito (fish) stock in the dipping sauce"],

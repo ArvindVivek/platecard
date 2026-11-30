@@ -8,6 +8,8 @@
 // かき玉汁 (egg-drop soup) is not in the pack, but the allergen table knows かき玉 = egg.
 // 季節の炊き合わせ (seasonal simmered vegetables) is not in the pack and has no table term, so
 // the rules can only say ASK and any model pick stays an unconfirmed guess.
+// 抹茶アイス (matcha ice cream) is in no list and names no allergen, so it is the dish the
+// demo explains: the cloud Explain reads Wikipedia and finds the egg in it.
 import AppKit
 
 let out = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "sample-menu.png"
@@ -24,6 +26,7 @@ let lines: [(String, CGFloat)] = [
     ("だし巻き玉子　520円", 30),
     ("かき玉汁　300円", 30),
     ("季節の炊き合わせ　650円", 30),
+    ("抹茶アイス　400円", 30),
     ("", 20),
     ("MENÚ DEL DÍA", 40),
     ("Gambas al ajillo  9,50 €", 28),
@@ -33,7 +36,7 @@ let lines: [(String, CGFloat)] = [
     ("Ensalada con nueces  8,00 €", 28),
     ("Flan de huevo  4,50 €", 28),
 ]
-let W: CGFloat = 900, H: CGFloat = 1300
+let W: CGFloat = 900, H: CGFloat = 1360
 let img = NSImage(size: NSSize(width: W, height: H))
 img.lockFocus()
 NSColor(calibratedRed: 0.98, green: 0.96, blue: 0.90, alpha: 1).setFill()

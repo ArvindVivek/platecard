@@ -92,8 +92,8 @@ struct ResultsList: View {
         return (other.id, "This menu looks \(language). Use the \(other.country) list?")
     }
 
-    /// Opens a dish. With Reduce Motion the sheet is placed with no slide or zoom, and its cards
-    /// fade in (`DishDetail`).
+    /// Opens a dish. With Reduce Motion the sheet is placed with no slide or zoom, its cards
+    /// already drawn (a fade-in there showed empty glass for 0.3 s).
     private func open(_ id: LineResult.ID?) {
         guard reduceMotion else { selected = id; return }
         var still = Transaction()
@@ -101,6 +101,9 @@ struct ResultsList: View {
         withTransaction(still) { selected = id }
     }
 
+    /// The dish the Explain demo states open: in no list and naming no allergen, and Wikipedia
+    /// says the usual recipe has egg (`scripts/make-demo-menu.swift`).
+    private static let demoDish = "抹茶アイス"
     private static let footerID = "footer"
     private static let topID = "top"
 
@@ -126,23 +129,24 @@ struct ResultsList: View {
             // The hidden-allergen dish: no allergen word in its name, ASK from the dish list.
             detent = demo == "ask" ? .large : .medium
             selected = model.rows.first { $0.verdict == .ask && $0.reasons.contains { $0.source == .packOften } }?.id
-        case "explain", "sources", "recipe":
+        case "explain", "sources", "recipe", "nohit":
             // A dish no list knows, once the model pass has had its say on every line.
             await modelPassDone()
             detent = .large
-            selected = (model.rows.first { $0.dish == nil && Normalizer.isCJK($0.raw) && $0.verdict == .ask }
+            selected = (model.rows.first { $0.raw.contains(Self.demoDish) }
+                        ?? model.rows.first { $0.dish == nil && Normalizer.isCJK($0.raw) && $0.verdict == .ask }
                         ?? model.rows.first { $0.dish == nil && Normalizer.isCJK($0.raw) })?.id
         case "tour":
-            // The screen recording: let the rows arrive, glide down the list and back so rows
-            // pass under the glass, then open the hidden-allergen dish.
+            // The screen recording: let the rows arrive, glide down the list so rows pass under
+            // the glass, then open the demo dish; `DishDetail` runs Explain and the staff card.
             try? await Task.sleep(for: .seconds(2))
-            if model.rows.count > 5 {
-                withAnimation(.easeInOut(duration: 1.4)) { proxy.scrollTo(model.rows[5].id, anchor: .top) }
+            let dish = model.rows.first { $0.raw.contains(Self.demoDish) }
+            if let dish {
+                withAnimation(.easeInOut(duration: 1.6)) { proxy.scrollTo(dish.id, anchor: .center) }
             }
             try? await Task.sleep(for: .seconds(2.2))
-            withAnimation(.easeInOut(duration: 1.2)) { proxy.scrollTo(Self.topID, anchor: .top) }
-            try? await Task.sleep(for: .seconds(1.8))
-            open(model.rows.first { $0.verdict == .ask && $0.reasons.contains { $0.source == .packOften } }?.id)
+            detent = .large
+            open(dish?.id)
         case "filter":
             filter = .avoid
         case "end":
