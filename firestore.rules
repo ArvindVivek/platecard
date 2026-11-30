@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// Contract B: the shared dish dictionary. Signed-in (anonymous) travelers can read recipes and add
+// a new one. Nothing can be changed or deleted, and nothing about a person (allergy profile,
+// verdict) has a field to live in.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Rules cannot loop, so list items are not type-checked one by one; the count caps and the
+    // 1 MiB document limit bound what a client can store.
+    function stringList(xs, maxCount) {
+      return xs is list && xs.size() <= maxCount;
+    }
+
+    function validSource(s) {
+      return s is map && s.keys().hasOnly(['title', 'url']) && s.keys().hasAll(['title', 'url'])
+        && s.title is string && s.title.size() <= 200
+        && s.url is string && s.url.size() <= 500 && s.url.matches('https?://.+');
+    }
+
+    function validSources(xs) {
+      return xs is list && xs.size() <= 5
+        && (xs.size() < 1 || validSource(xs[0]))
+        && (xs.size() < 2 || validSource(xs[1]))
+        && (xs.size() < 3 || validSource(xs[2]))
+        && (xs.size() < 4 || validSource(xs[3]))
+        && (xs.size() < 5 || validSource(xs[4]));
+    }
+
+    function validDish(id, d) {
+      return d.keys().hasOnly(['name', 'lang', 'ingredients', 'hidden', 'sources', 'model', 'platform', 'createdAt'])
+        && d.keys().hasAll(['name', 'lang', 'ingredients', 'hidden', 'sources', 'model', 'platform', 'createdAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 200
+        && d.lang in ['ja', 'es']
+        && id.matches(d.lang + '_[0-9a-f]{64}')
+        && stringList(d.ingredients, 20)
+        && stringList(d.hidden, 10)
+        && validSources(d.sources)
+        && d.model is string && d.model.size() <= 100
+        && d.platform in ['web', 'ios']
+        && d.createdAt == request.time;
+    }
+
+    match /dishes/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && validDish(id, request.resource.data);
+      allow update, delete: if false;
+    }
+  }
+}

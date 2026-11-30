@@ -1,0 +1,81 @@
+// Contract B rules against the Firestore emulator.
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
+import { doc, getDoc, serverTimestamp, setDoc, deleteDoc, updateDoc, Timestamp } from "firebase/firestore";
+import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
+import { fold } from "../../src/engine/normalizer";
+
+let env: RulesTestEnvironment;
+const key = (lang: string, name: string) => `${lang}_${createHash("sha256").update(fold(name), "utf8").digest("hex")}`;
+
+const dish = (over: Record<string, unknown> = {}) => ({
+  name: "唐揚げ",
+  lang: "ja",
+  ingredients: ["chicken", "soy sauce", "ginger"],
+  hidden: ["wheat flour batter", "frying oil"],
+  sources: [{ title: "Karaage recipe", url: "https://example.com/karaage" }],
+  model: "gemini-4-hydrogen",
+  platform: "web",
+  createdAt: serverTimestamp(),
+  ...over,
+});
+
+beforeAll(async () => {
+  env = await initializeTestEnvironment({
+    projectId: "demo-platecard",
+    firestore: { rules: readFileSync(new URL("../../../firestore.rules", import.meta.url), "utf8") },
+  });
+});
+afterAll(async () => env?.cleanup());
+beforeEach(async () => env.clearFirestore());
+
+describe("dishes", () => {
+  const id = key("ja", "唐揚げ");
+
+  it("lets a signed-in traveler add a valid recipe and read it back", async () => {
+    const db = env.authenticatedContext("traveler").firestore();
+    await assertSucceeds(setDoc(doc(db, "dishes", id), dish()));
+    await assertSucceeds(getDoc(doc(db, "dishes", id)));
+  });
+
+  it("refuses readers and writers who are not signed in", async () => {
+    await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), "dishes", id), dish()); });
+    const db = env.unauthenticatedContext().firestore();
+    await assertFails(getDoc(doc(db, "dishes", id)));
+    await assertFails(setDoc(doc(db, "dishes", key("ja", "天ぷら")), dish({ name: "天ぷら" })));
+  });
+
+  it("never allows a change or a delete", async () => {
+    const db = env.authenticatedContext("traveler").firestore();
+    await assertSucceeds(setDoc(doc(db, "dishes", id), dish()));
+    await assertFails(updateDoc(doc(db, "dishes", id), { ingredients: ["water"] }));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ ingredients: ["water"] })));
+    await assertFails(deleteDoc(doc(db, "dishes", id)));
+  });
+
+  it("rejects ids that do not match the language and a sha256 hex", async () => {
+    const db = env.authenticatedContext("traveler").firestore();
+    await assertFails(setDoc(doc(db, "dishes", "ja_karaage"), dish()));
+    await assertFails(setDoc(doc(db, "dishes", key("es", "唐揚げ")), dish()));
+  });
+
+  it("rejects a profile, a verdict, or any field outside the contract", async () => {
+    const db = env.authenticatedContext("traveler").firestore();
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ allergens: ["peanut"] })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ verdict: "avoid" })));
+  });
+
+  it("enforces the caps and field types", async () => {
+    const db = env.authenticatedContext("traveler").firestore();
+    const many = (n: number) => Array.from({ length: n }, (_, i) => `item ${i}`);
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ ingredients: many(21) })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ hidden: many(11) })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: Array(6).fill({ title: "a", url: "https://a.b" }) })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: [{ title: "a", url: "javascript:alert(1)" }] })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ lang: "fr" })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ platform: "android" })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ createdAt: Timestamp.fromMillis(0) })));
+    await assertSucceeds(setDoc(doc(db, "dishes", id), dish({ ingredients: many(20), hidden: many(10), platform: "ios" })));
+  });
+});
