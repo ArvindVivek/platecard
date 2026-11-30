@@ -5,7 +5,7 @@ import type { AllergenTable } from "./allergenTable";
 import { FuzzyMatcher } from "./fuzzyMatcher";
 import {
   cares, maxVerdict, shortName, Verdict,
-  type AllergyProfile, type DestinationPack, type LineResult, type ModelLineMatch, type PackDish,
+  type AllergenID, type AllergyProfile, type DestinationPack, type LineResult, type ModelLineMatch, type PackDish,
   type Reason, type ReasonSource, type Route,
 } from "./models";
 import { characters, fold, isCJK, isWhitespaceChar } from "./normalizer";
@@ -85,16 +85,19 @@ export class VerdictEngine {
   }
 
   /** Applies a cloud recipe (ingredient words). Recipe hits can raise a line to ASK, never to AVOID,
-   * because a typical recipe is not this kitchen's recipe. */
-  mergeRecipe(result: LineResult, ingredients: string[], profile: AllergyProfile): LineResult {
-    const added: Reason[] = [];
+   * because a typical recipe is not this kitchen's recipe. `fromWikipedia` is true only when the
+   * recipe came with at least one allowed Wikipedia source; otherwise the reason credits the AI. */
+  mergeRecipe(result: LineResult, ingredients: string[], profile: AllergyProfile, fromWikipedia = false): LineResult {
+    const found: AllergenID[] = [];
     for (const word of ingredients) {
       for (const hit of this.table.scan(word)) {
         for (const a of hit.entry.allergens) {
-          if (cares(profile, a)) added.push({ allergen: a, source: "cloudRecipe", evidence: `Typical recipe (suggested) includes ${word}` });
+          if (cares(profile, a) && !found.includes(a)) found.push(a);
         }
       }
     }
+    const evidence = `Usually made with ${allergenList(found)}, per ${fromWikipedia ? "Wikipedia" : "the AI"}.`;
+    const added: Reason[] = found.map((a) => ({ allergen: a, source: "cloudRecipe", evidence }));
     return {
       ...result,
       reasons: dedupe([...result.reasons, ...added]),
@@ -141,19 +144,20 @@ export class VerdictEngine {
     return out;
   }
 
+  /** Dish reasons never name the dish: the row title above them already does. Several allergens of
+   * one kind share one sentence ("Usually made with egg and wheat."), and each allergen still gets
+   * its own Reason so chips and the staff card see all of them. Lists show `distinctReasons`. */
   private dishReasons(dish: PackDish, profile: AllergyProfile, source: ReasonSource | null): Reason[] {
     const fromModel = source === "modelMatch";
-    const label = fromModel ? `Suggested match ${dish.en}` : dish.en;
-    const out: Reason[] = [];
-    for (const a of dish.contains) {
-      if (cares(profile, a)) out.push({ allergen: a, source: fromModel ? "modelContains" : "packContains", evidence: `${label} contains ${shortName(a)}` });
-    }
-    for (const a of dish.often) {
-      if (cares(profile, a) && !dish.contains.includes(a)) {
-        out.push({ allergen: a, source: fromModel ? "modelMatch" : "packOften", evidence: `${label} often has ${shortName(a)}. ${dish.noteEn}` });
-      }
-    }
-    return out;
+    const prefix = fromModel ? "AI-suggested match. " : "";
+    const contains = dish.contains.filter((a) => cares(profile, a));
+    const often = dish.often.filter((a) => cares(profile, a) && !dish.contains.includes(a));
+    const usually = `${prefix}Usually made with ${allergenList(contains)}.`;
+    const oftenText = [`${prefix}Often made with ${allergenList(often)}.`, dish.noteEn].filter((x) => x.length > 0).join(" ");
+    return [
+      ...contains.map((a): Reason => ({ allergen: a, source: fromModel ? "modelContains" : "packContains", evidence: usually })),
+      ...often.map((a): Reason => ({ allergen: a, source: fromModel ? "modelMatch" : "packOften", evidence: oftenText })),
+    ];
   }
 
   /** Computes the verdict from the reasons. Most severe wins. */
@@ -168,6 +172,13 @@ export class VerdictEngine {
     out.verdict = v;
     return out;
   }
+}
+
+/** "egg", "egg and wheat", "egg, wheat and soy" (Swift `VerdictEngine.list`). */
+export function allergenList(allergens: readonly AllergenID[]): string {
+  const names = allergens.map(shortName);
+  if (names.length <= 1) return names[0] ?? "";
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
 /** A dish the model picked that always contains the allergen raises to AVOID; "often" raises to ASK. */

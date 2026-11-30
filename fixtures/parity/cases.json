@@ -24,7 +24,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Fried tofu in broth often has fish. The broth is usually made with bonito (fish) flakes and soy sauce, and the tofu is dusted in flour or starch before frying.",
+     "evidence": "Often made with fish. The broth is usually made with bonito (fish) flakes and soy sauce, and the tofu is dusted in flour or starch before frying.",
      "source": "packOften"
     }
    ],
@@ -47,7 +47,7 @@
    "expectedReasons": [
     {
      "allergen": "egg",
-     "evidence": "Japanese fried chicken often has egg. The marinade is soy sauce based, the coating is flour, and some kitchens add egg to the marinade or batter.",
+     "evidence": "Often made with egg. The marinade is soy sauce based, the coating is flour, and some kitchens add egg to the marinade or batter.",
      "source": "packOften"
     }
    ],
@@ -80,17 +80,17 @@
     },
     {
      "allergen": "crustacean",
-     "evidence": "Battered fried shrimp contains shellfish",
+     "evidence": "Usually made with shellfish and egg.",
      "source": "packContains"
     },
     {
      "allergen": "egg",
-     "evidence": "Battered fried shrimp contains egg",
+     "evidence": "Usually made with shellfish and egg.",
      "source": "packContains"
     },
     {
      "allergen": "fish",
-     "evidence": "Battered fried shrimp often has fish. The dipping sauce (tentsuyu) is made from soy sauce and fish stock, and the frying oil is often shared with fish items.",
+     "evidence": "Often made with fish. The dipping sauce (tentsuyu) is made from soy sauce and fish stock, and the frying oil is often shared with fish items.",
      "source": "packOften"
     }
    ],
@@ -123,17 +123,17 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Steamed savory egg custard contains egg",
+     "evidence": "Usually made with egg and fish.",
      "source": "packContains"
     },
     {
      "allergen": "fish",
-     "evidence": "Steamed savory egg custard contains fish",
+     "evidence": "Usually made with egg and fish.",
      "source": "packContains"
     },
     {
      "allergen": "crustacean",
-     "evidence": "Steamed savory egg custard often has shellfish. Made with fish stock, and often holds shrimp or fish cake plus soy sauce or mirin seasoning.",
+     "evidence": "Often made with shellfish. Made with fish stock, and often holds shrimp or fish cake plus soy sauce or mirin seasoning.",
      "source": "packOften"
     }
    ],
@@ -178,12 +178,12 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Ramen noodles in miso broth often has egg. Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk.",
+     "evidence": "Often made with egg and fish. Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk.",
      "source": "packOften"
     },
     {
      "allergen": "fish",
-     "evidence": "Ramen noodles in miso broth often has fish. Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk.",
+     "evidence": "Often made with egg and fish. Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk.",
      "source": "packOften"
     }
    ],
@@ -211,7 +211,7 @@
     },
     {
      "allergen": "crustacean",
-     "evidence": "Garlic shrimp in olive oil contains shellfish",
+     "evidence": "Usually made with shellfish.",
      "source": "packContains"
     }
    ],
@@ -239,7 +239,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Spanish potato omelet contains egg",
+     "evidence": "Usually made with egg.",
      "source": "packContains"
     }
    ],
@@ -267,7 +267,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Ham croquettes contains egg",
+     "evidence": "Usually made with egg.",
      "source": "packContains"
     }
    ],
@@ -334,7 +334,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Egg custard with caramel contains egg",
+     "evidence": "Usually made with egg.",
      "source": "packContains"
     }
    ],
@@ -393,7 +393,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Thick wheat noodles in broth often has egg. The broth is usually dashi (fish stock) with soy sauce, and tempura or egg toppings are common.",
+     "evidence": "Often made with egg. The broth is usually dashi (fish stock) with soy sauce, and tempura or egg toppings are common.",
      "source": "packOften"
     }
    ],
@@ -512,7 +512,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Ramen noodles in miso broth often has egg. Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk.",
+     "evidence": "Often made with egg. Often topped with a soft egg, the broth may use fish or bonito stock, sesame is common, and some shops add butter or milk.",
      "source": "packOften"
     }
    ],
@@ -731,7 +731,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Steamed savory egg custard contains fish",
+     "evidence": "Usually made with fish.",
      "source": "packContains"
     }
    ],
@@ -788,7 +788,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Fried tofu in broth often has fish. The broth is usually made with bonito (fish) flakes and soy sauce, and the tofu is dusted in flour or starch before frying.",
+     "evidence": "Often made with fish. The broth is usually made with bonito (fish) flakes and soy sauce, and the tofu is dusted in flour or starch before frying.",
      "source": "packOften"
     }
    ],
@@ -814,7 +814,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Miso soup often has fish. The base is dashi (fish stock), some miso contains wheat or barley, and clam versions are common.",
+     "evidence": "Often made with fish. The base is dashi (fish stock), some miso contains wheat or barley, and clam versions are common.",
      "source": "packOften"
     }
    ],
@@ -840,7 +840,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Miso soup often has fish. The base is dashi (fish stock), some miso contains wheat or barley, and clam versions are common.",
+     "evidence": "Often made with fish. The base is dashi (fish stock), some miso contains wheat or barley, and clam versions are common.",
      "source": "packOften"
     }
    ],
@@ -892,7 +892,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Udon with sweet fried tofu often has fish. The broth is usually dashi made with bonito (fish).",
+     "evidence": "Often made with fish. The broth is usually dashi made with bonito (fish).",
      "source": "packOften"
     }
    ],
@@ -918,7 +918,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Cold buckwheat noodles with dipping sauce often has fish. Most soba contains wheat flour, the dipping sauce is soy and fish stock, and buckwheat itself is not tracked here, so ask about it separately.",
+     "evidence": "Often made with fish. Most soba contains wheat flour, the dipping sauce is soy and fish stock, and buckwheat itself is not tracked here, so ask about it separately.",
      "source": "packOften"
     }
    ],
@@ -1068,7 +1068,7 @@
     },
     {
      "allergen": "crustacean",
-     "evidence": "Battered fried shrimp contains shellfish",
+     "evidence": "Usually made with shellfish.",
      "source": "packContains"
     }
    ],
@@ -1176,7 +1176,7 @@
     },
     {
      "allergen": "crustacean",
-     "evidence": "Battered fried shrimp contains shellfish",
+     "evidence": "Usually made with shellfish.",
      "source": "packContains"
     }
    ],
@@ -1248,7 +1248,7 @@
     },
     {
      "allergen": "wheat",
-     "evidence": "Japanese fried chicken contains wheat",
+     "evidence": "Usually made with wheat.",
      "source": "packContains"
     }
    ],
@@ -1279,7 +1279,7 @@
     },
     {
      "allergen": "wheat",
-     "evidence": "Thick wheat noodles in broth contains wheat",
+     "evidence": "Usually made with wheat.",
      "source": "packContains"
     }
    ],
@@ -1310,7 +1310,7 @@
     },
     {
      "allergen": "wheat",
-     "evidence": "Bread with tomato contains wheat",
+     "evidence": "Usually made with wheat.",
      "source": "packContains"
     }
    ],
@@ -1362,7 +1362,7 @@
     },
     {
      "allergen": "mollusc",
-     "evidence": "Battered fried squid rings contains mollusks",
+     "evidence": "Usually made with mollusks.",
      "source": "packContains"
     }
    ],
@@ -1393,7 +1393,7 @@
     },
     {
      "allergen": "mollusc",
-     "evidence": "Octopus balls contains mollusks",
+     "evidence": "Usually made with mollusks.",
      "source": "packContains"
     }
    ],
@@ -1471,7 +1471,7 @@
    "expectedReasons": [
     {
      "allergen": "soy",
-     "evidence": "Chilled tofu contains soy",
+     "evidence": "Usually made with soy.",
      "source": "packContains"
     }
    ],
@@ -1513,12 +1513,12 @@
     },
     {
      "allergen": "wheat",
-     "evidence": "Ramen in soy sauce broth contains wheat",
+     "evidence": "Usually made with wheat and soy.",
      "source": "packContains"
     },
     {
      "allergen": "soy",
-     "evidence": "Ramen in soy sauce broth contains soy",
+     "evidence": "Usually made with wheat and soy.",
      "source": "packContains"
     }
    ],
@@ -1549,7 +1549,7 @@
     },
     {
      "allergen": "milk",
-     "evidence": "Manchego cheese contains milk",
+     "evidence": "Usually made with milk.",
      "source": "packContains"
     }
    ],
@@ -1580,7 +1580,7 @@
     },
     {
      "allergen": "milk",
-     "evidence": "Rice pudding contains milk",
+     "evidence": "Usually made with milk.",
      "source": "packContains"
     }
    ],
@@ -1606,7 +1606,7 @@
     },
     {
      "allergen": "treeNut",
-     "evidence": "Salad with walnuts contains tree nuts",
+     "evidence": "Usually made with tree nuts.",
      "source": "packContains"
     }
    ],
@@ -1705,7 +1705,7 @@
    "expectedReasons": [
     {
      "allergen": "mustard",
-     "evidence": "Simmered fish cakes and vegetables often has mustard. The broth uses soy sauce, fish cakes often contain wheat flour, boiled egg is common, and mustard is served on the side.",
+     "evidence": "Often made with mustard. The broth uses soy sauce, fish cakes often contain wheat flour, boiled egg is common, and mustard is served on the side.",
      "source": "packOften"
     }
    ],
@@ -1762,7 +1762,7 @@
     },
     {
      "allergen": "sesame",
-     "evidence": "Vegetables in sesame dressing contains sesame",
+     "evidence": "Usually made with sesame.",
      "source": "packContains"
     }
    ],
@@ -1845,7 +1845,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Marinated white anchovies contains fish",
+     "evidence": "Usually made with fish.",
      "source": "packContains"
     }
    ],
@@ -1877,12 +1877,12 @@
     },
     {
      "allergen": "crustacean",
-     "evidence": "Seafood paella contains shellfish",
+     "evidence": "Usually made with shellfish and mollusks.",
      "source": "packContains"
     },
     {
      "allergen": "mollusc",
-     "evidence": "Seafood paella contains mollusks",
+     "evidence": "Usually made with shellfish and mollusks.",
      "source": "packContains"
     }
    ],
@@ -1908,7 +1908,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Spanish potato omelet contains egg",
+     "evidence": "Usually made with egg.",
      "source": "packContains"
     }
    ],
@@ -1934,7 +1934,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Spanish potato omelet contains egg",
+     "evidence": "Usually made with egg.",
      "source": "packContains"
     }
    ],
@@ -1960,7 +1960,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Spanish potato omelet contains egg",
+     "evidence": "Usually made with egg.",
      "source": "packContains"
     }
    ],
@@ -1986,7 +1986,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Spanish potato omelet contains egg",
+     "evidence": "Usually made with egg.",
      "source": "packContains"
     }
    ],
@@ -2024,17 +2024,17 @@
     },
     {
      "allergen": "milk",
-     "evidence": "Ham croquettes contains milk",
+     "evidence": "Usually made with milk, wheat and egg.",
      "source": "packContains"
     },
     {
      "allergen": "wheat",
-     "evidence": "Ham croquettes contains wheat",
+     "evidence": "Usually made with milk, wheat and egg.",
      "source": "packContains"
     },
     {
      "allergen": "egg",
-     "evidence": "Ham croquettes contains egg",
+     "evidence": "Usually made with milk, wheat and egg.",
      "source": "packContains"
     }
    ],
@@ -2071,12 +2071,12 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Mixed fried fish contains fish",
+     "evidence": "Usually made with fish and wheat.",
      "source": "packContains"
     },
     {
      "allergen": "wheat",
-     "evidence": "Mixed fried fish contains wheat",
+     "evidence": "Usually made with fish and wheat.",
      "source": "packContains"
     }
    ],
@@ -2102,7 +2102,7 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Fried eggs over potatoes contains egg",
+     "evidence": "Usually made with egg.",
      "source": "packContains"
     }
    ],
@@ -2160,12 +2160,12 @@
     },
     {
      "allergen": "crustacean",
-     "evidence": "Garlic shrimp in olive oil contains shellfish",
+     "evidence": "Usually made with shellfish.",
      "source": "packContains"
     },
     {
      "allergen": "wheat",
-     "evidence": "Garlic shrimp in olive oil often has wheat. Often finished with white wine or sherry, and some kitchens add flour or bread to thicken the oil.",
+     "evidence": "Often made with wheat. Often finished with white wine or sherry, and some kitchens add flour or bread to thicken the oil.",
      "source": "packOften"
     }
    ],

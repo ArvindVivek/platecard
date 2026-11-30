@@ -13,7 +13,7 @@ import { questions } from "../engine/staffCard";
 import { MenuSession } from "../flow/session";
 import { SAMPLES } from "../flow/samples";
 import { h, icon, mount, type Child } from "./dom";
-import { badge, detail, offlineRow, row, sentPanel, skeletonRows, tally, type ExplainView } from "./results";
+import { badge, detail, linkable, offlineRow, row, sentPanel, skeletonRows, tally, type ExplainView } from "./results";
 import { closingLine, staffCard, summary, type CardResult } from "./staffCard";
 import { initialState, saveProfile, type State } from "./state";
 import samplePhotoUrl from "../../../App/Resources/sample-menu.png?url";
@@ -300,15 +300,19 @@ async function runExplain(r: LineResult): Promise<void> {
   const hit = await lookup(lang, r.raw);
   const hitWords = hit ? [...hit.ingredients, ...hit.hidden] : [];
   if (hit) {
-    session.applyRecipe(r.id, { ingredients: hitWords, englishName: "" });
+    session.applyRecipe(r.id, { ingredients: hitWords, englishName: "", fromWikipedia: hit.sources.some((x) => linkable(x.url)) });
     explains.set(r.id, { status: "done", sources: hit.sources, searchHtml: null, fromDictionary: true, updating: true, ingredients: hit.ingredients, hidden: hit.hidden });
     render();
   }
   try {
     const out = await explain(r.raw, session.pack.country, lang, s.settings);
-    session.applyRecipe(r.id, { ingredients: mergeWords(hitWords, [...out.recipe.ingredients, ...out.recipe.hidden]), englishName: out.recipe.englishName });
+    const sources = mergeSources(out.sources, hit?.sources ?? []);
+    session.applyRecipe(r.id, {
+      ingredients: mergeWords(hitWords, [...out.recipe.ingredients, ...out.recipe.hidden]), englishName: out.recipe.englishName,
+      fromWikipedia: sources.some((x) => linkable(x.url)),
+    });
     explains.set(r.id, {
-      status: "done", sources: mergeSources(out.sources, hit?.sources ?? []), searchHtml: out.searchHtml, fromDictionary: false,
+      status: "done", sources, searchHtml: out.searchHtml, fromDictionary: false,
       ingredients: mergeWords(hit?.ingredients ?? [], out.recipe.ingredients), hidden: mergeWords(hit?.hidden ?? [], out.recipe.hidden),
     });
     // Notes are create-only, so writing over an existing one is always refused: save only on a miss.

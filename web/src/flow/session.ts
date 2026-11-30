@@ -17,7 +17,8 @@ export interface MatchDeps {
 }
 
 interface StoredMatch { match: ModelLineMatch; candidates: string[]; route: Route }
-export interface StoredRecipe { ingredients: string[]; englishName: string }
+/** `fromWikipedia`: the recipe came with at least one allowed Wikipedia source. */
+export interface StoredRecipe { ingredients: string[]; englishName: string; fromWikipedia?: boolean }
 
 export class MenuSession {
   readonly engine: VerdictEngine;
@@ -48,7 +49,7 @@ export class MenuSession {
       if (m) row = this.engine.merge(row, m.match, m.candidates, m.route, this.profile);
       const r = this.recipes.get(i);
       if (r) {
-        row = this.engine.mergeRecipe(row, r.ingredients, this.profile);
+        row = this.engine.mergeRecipe(row, r.ingredients, this.profile, r.fromWikipedia ?? false);
         if (row.gloss === null && r.englishName) row = { ...row, gloss: r.englishName, glossIsSuggested: true };
       }
       return row;

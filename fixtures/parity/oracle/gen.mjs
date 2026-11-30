@@ -120,6 +120,7 @@ const merges = [
   ...[["季節の天ぷら盛り", "tempura-moriawase"], ["かき玉汁", "unknown"], ["季節の炊き合わせ", "unknown"]]
     .map(([l, id]) => ({ ...pd(l, id, "recorded"), note: "recorded cloud pick, demo menu" })),
   { line: "胡麻和え", pack: "ja", profile: P, recipe: ["sesame", "egg yolk", "shrimp"], note: "recipe raises to ASK at most" },
+  { line: "胡麻和え", pack: "ja", profile: P, recipe: ["sesame", "egg yolk", "shrimp"], fromWikipedia: true, note: "recipe credits Wikipedia when it has an allowed source" },
   { line: "海老天ぷら", pack: "ja", profile: P, recipe: ["rice"], note: "recipe never lowers AVOID" },
   { line: "揚げ出し豆腐", pack: "ja", profile: P, recipe: [], note: "empty recipe keeps the verdict" },
   { line: "店長の気まぐれ", pack: "ja", profile: P, recipe: ["dashi", "bonito flakes", "soy sauce"], note: "recipe hidden ingredients" },

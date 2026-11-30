@@ -2,7 +2,7 @@
  "about": "Recorded by running the Swift Core (App/Core/*.swift) on macOS through fixtures/parity/oracle/main.swift. Both the iOS tests and the web tests must reproduce every expectation exactly.",
  "verdicts": "avoid | ask | noneListed (Verdict enum case names)",
  "route": "model merges use route onDevice; recipe merges call mergeRecipe",
- "count": 20,
+ "count": 21,
  "merges": [
   {
    "candidates": [
@@ -26,17 +26,17 @@
     },
     {
      "allergen": "crustacean",
-     "evidence": "Battered fried shrimp contains shellfish",
+     "evidence": "Usually made with shellfish and egg.",
      "source": "packContains"
     },
     {
      "allergen": "egg",
-     "evidence": "Battered fried shrimp contains egg",
+     "evidence": "Usually made with shellfish and egg.",
      "source": "packContains"
     },
     {
      "allergen": "fish",
-     "evidence": "Battered fried shrimp often has fish. The dipping sauce (tentsuyu) is made from soy sauce and fish stock, and the frying oil is often shared with fish items.",
+     "evidence": "Often made with fish. The dipping sauce (tentsuyu) is made from soy sauce and fish stock, and the frying oil is often shared with fish items.",
      "source": "packOften"
     }
    ],
@@ -206,17 +206,17 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Suggested match Steamed savory egg custard contains egg",
+     "evidence": "AI-suggested match. Usually made with egg and fish.",
      "source": "modelContains"
     },
     {
      "allergen": "fish",
-     "evidence": "Suggested match Steamed savory egg custard contains fish",
+     "evidence": "AI-suggested match. Usually made with egg and fish.",
      "source": "modelContains"
     },
     {
      "allergen": "crustacean",
-     "evidence": "Suggested match Steamed savory egg custard often has shellfish. Made with fish stock, and often holds shrimp or fish cake plus soy sauce or mirin seasoning.",
+     "evidence": "AI-suggested match. Often made with shellfish. Made with fish stock, and often holds shrimp or fish cake plus soy sauce or mirin seasoning.",
      "source": "modelMatch"
     }
    ],
@@ -288,17 +288,17 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Suggested match Steamed savory egg custard contains egg",
+     "evidence": "AI-suggested match. Usually made with egg and fish.",
      "source": "modelContains"
     },
     {
      "allergen": "fish",
-     "evidence": "Suggested match Steamed savory egg custard contains fish",
+     "evidence": "AI-suggested match. Usually made with egg and fish.",
      "source": "modelContains"
     },
     {
      "allergen": "crustacean",
-     "evidence": "Suggested match Steamed savory egg custard often has shellfish. Made with fish stock, and often holds shrimp or fish cake plus soy sauce or mirin seasoning.",
+     "evidence": "AI-suggested match. Often made with shellfish. Made with fish stock, and often holds shrimp or fish cake plus soy sauce or mirin seasoning.",
      "source": "modelMatch"
     }
    ],
@@ -331,12 +331,12 @@
    "expectedReasons": [
     {
      "allergen": "egg",
-     "evidence": "Suggested match Ramen in pork bone broth often has egg. The seasoning sauce uses soy, it is often topped with egg and sesame, and some broths add fish powder or milk.",
+     "evidence": "AI-suggested match. Often made with egg and fish. The seasoning sauce uses soy, it is often topped with egg and sesame, and some broths add fish powder or milk.",
      "source": "modelMatch"
     },
     {
      "allergen": "fish",
-     "evidence": "Suggested match Ramen in pork bone broth often has fish. The seasoning sauce uses soy, it is often topped with egg and sesame, and some broths add fish powder or milk.",
+     "evidence": "AI-suggested match. Often made with egg and fish. The seasoning sauce uses soy, it is often topped with egg and sesame, and some broths add fish powder or milk.",
      "source": "modelMatch"
     }
    ],
@@ -437,12 +437,12 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Suggested match Rolled Japanese omelet contains egg",
+     "evidence": "AI-suggested match. Usually made with egg.",
      "source": "modelContains"
     },
     {
      "allergen": "fish",
-     "evidence": "Suggested match Rolled Japanese omelet often has fish. Dashi (fish stock) and soy sauce are mixed into the egg.",
+     "evidence": "AI-suggested match. Often made with fish. Dashi (fish stock) and soy sauce are mixed into the egg.",
      "source": "modelMatch"
     }
    ],
@@ -576,17 +576,17 @@
     },
     {
      "allergen": "egg",
-     "evidence": "Suggested match Assorted tempura contains egg",
+     "evidence": "AI-suggested match. Usually made with egg.",
      "source": "modelContains"
     },
     {
      "allergen": "crustacean",
-     "evidence": "Suggested match Assorted tempura often has shellfish. The platter often includes shrimp or fish, may be fried in sesame oil, and the dipping sauce is made with soy sauce and fish stock.",
+     "evidence": "AI-suggested match. Often made with shellfish and fish. The platter often includes shrimp or fish, may be fried in sesame oil, and the dipping sauce is made with soy sauce and fish stock.",
      "source": "modelMatch"
     },
     {
      "allergen": "fish",
-     "evidence": "Suggested match Assorted tempura often has fish. The platter often includes shrimp or fish, may be fried in sesame oil, and the dipping sauce is made with soy sauce and fish stock.",
+     "evidence": "AI-suggested match. Often made with shellfish and fish. The platter often includes shrimp or fish, may be fried in sesame oil, and the dipping sauce is made with soy sauce and fish stock.",
      "source": "modelMatch"
     }
    ],
@@ -686,18 +686,53 @@
    "expectedReasons": [
     {
      "allergen": "egg",
-     "evidence": "Typical recipe (suggested) includes egg yolk",
+     "evidence": "Usually made with egg and shellfish, per the AI.",
      "source": "cloudRecipe"
     },
     {
      "allergen": "crustacean",
-     "evidence": "Typical recipe (suggested) includes shrimp",
+     "evidence": "Usually made with egg and shellfish, per the AI.",
      "source": "cloudRecipe"
     }
    ],
    "expectedVerdict": "ask",
    "line": "胡麻和え",
    "note": "recipe raises to ASK at most",
+   "pack": "ja",
+   "profile": {
+    "allergens": [
+     "fish",
+     "crustacean",
+     "egg"
+    ],
+    "severe": false
+   },
+   "recipe": [
+    "sesame",
+    "egg yolk",
+    "shrimp"
+   ]
+  },
+  {
+   "expectedDishId": "goma-ae",
+   "expectedGloss": "Vegetables in sesame dressing",
+   "expectedGlossIsSuggested": false,
+   "expectedReasons": [
+    {
+     "allergen": "egg",
+     "evidence": "Usually made with egg and shellfish, per Wikipedia.",
+     "source": "cloudRecipe"
+    },
+    {
+     "allergen": "crustacean",
+     "evidence": "Usually made with egg and shellfish, per Wikipedia.",
+     "source": "cloudRecipe"
+    }
+   ],
+   "expectedVerdict": "ask",
+   "fromWikipedia": true,
+   "line": "胡麻和え",
+   "note": "recipe credits Wikipedia when it has an allowed source",
    "pack": "ja",
    "profile": {
     "allergens": [
@@ -730,17 +765,17 @@
     },
     {
      "allergen": "crustacean",
-     "evidence": "Battered fried shrimp contains shellfish",
+     "evidence": "Usually made with shellfish and egg.",
      "source": "packContains"
     },
     {
      "allergen": "egg",
-     "evidence": "Battered fried shrimp contains egg",
+     "evidence": "Usually made with shellfish and egg.",
      "source": "packContains"
     },
     {
      "allergen": "fish",
-     "evidence": "Battered fried shrimp often has fish. The dipping sauce (tentsuyu) is made from soy sauce and fish stock, and the frying oil is often shared with fish items.",
+     "evidence": "Often made with fish. The dipping sauce (tentsuyu) is made from soy sauce and fish stock, and the frying oil is often shared with fish items.",
      "source": "packOften"
     }
    ],
@@ -772,7 +807,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Fried tofu in broth often has fish. The broth is usually made with bonito (fish) flakes and soy sauce, and the tofu is dusted in flour or starch before frying.",
+     "evidence": "Often made with fish. The broth is usually made with bonito (fish) flakes and soy sauce, and the tofu is dusted in flour or starch before frying.",
      "source": "packOften"
     }
    ],
@@ -802,12 +837,7 @@
     },
     {
      "allergen": "fish",
-     "evidence": "Typical recipe (suggested) includes dashi",
-     "source": "cloudRecipe"
-    },
-    {
-     "allergen": "fish",
-     "evidence": "Typical recipe (suggested) includes bonito flakes",
+     "evidence": "Usually made with fish, per the AI.",
      "source": "cloudRecipe"
     }
    ],

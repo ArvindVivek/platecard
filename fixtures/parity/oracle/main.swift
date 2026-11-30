@@ -48,7 +48,7 @@ out["merges"] = (input["merges"] as? [[String: Any]] ?? []).map { c -> [String: 
     var o = c
     let m: LineResult
     if let ingredients = c["recipe"] as? [String] {
-        m = e.mergeRecipe(rules, ingredients: ingredients, profile: p)
+        m = e.mergeRecipe(rules, ingredients: ingredients, profile: p, fromWikipedia: c["fromWikipedia"] as? Bool ?? false)
     } else {
         let candidates = (c["candidates"] as? [String]) ?? e.matcher.candidates(for: line).map(\.dish.id)
         o["candidates"] = candidates

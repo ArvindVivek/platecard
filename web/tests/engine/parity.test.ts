@@ -18,7 +18,7 @@ interface Case {
   expectedVerdict: string; expectedReasons: Reason[]; expectedDishId: string | null; expectedGloss: string | null;
 }
 interface Merge extends Case {
-  dishId?: string; englishName?: string; candidates?: string[]; recipe?: string[]; expectedGlossIsSuggested: boolean;
+  dishId?: string; englishName?: string; candidates?: string[]; recipe?: string[]; fromWikipedia?: boolean; expectedGlossIsSuggested: boolean;
 }
 
 const engines = { ja: new VerdictEngine(allergenTable(), PACKS.ja), es: new VerdictEngine(allergenTable(), PACKS.es) };
@@ -42,7 +42,7 @@ describe("parity: model and recipe merges", () => {
     const e = engines[m.pack];
     const base = e.evaluate(m.line, m.profile);
     const r = m.recipe
-      ? e.mergeRecipe(base, m.recipe, m.profile)
+      ? e.mergeRecipe(base, m.recipe, m.profile, m.fromWikipedia ?? false)
       : e.merge(base, { dishId: m.dishId!, englishName: m.englishName ?? "" }, m.candidates ?? [], "onDevice", m.profile);
     expect(verdictName(r.verdict)).toBe(m.expectedVerdict);
     expect(reasons(r.reasons)).toEqual(reasons(m.expectedReasons));

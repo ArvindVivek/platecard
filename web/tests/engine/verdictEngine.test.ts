@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { distance, THRESHOLD } from "../../src/engine/fuzzyMatcher";
 import { dishLines } from "../../src/engine/menuLineParser";
-import { cares, EMPTY_PROFILE, matters, Verdict, VERDICTS, type AllergyProfile } from "../../src/engine/models";
+import { cares, distinctReasons, EMPTY_PROFILE, matters, Verdict, VERDICTS, type AllergyProfile } from "../../src/engine/models";
+import { allergenList } from "../../src/engine/verdictEngine";
 import {
   allHeadings, engineFor, esEngine, fixtureLines, isSubset, ja, jaEngine, probeProfile as profile,
   recorded, recordedMatches,
@@ -355,6 +356,33 @@ describe("UpgradeOnlyMerge", () => {
     expect(merged.verdict, "a typical recipe is not this kitchen's recipe").toBe(Verdict.ask);
     expect(merged.reasons.some((r) => r.source === "cloudRecipe")).toBe(true);
     expect(merged.route).toBe("cloud");
+  });
+
+  it("testRecipeReasonIsOneSentenceCreditingItsSource", () => {
+    const rules = ja_.evaluate("胡麻和え", profile);
+    const ai = ja_.mergeRecipe(rules, ["sesame", "egg yolk", "shrimp", "egg"], profile);
+    const added = ai.reasons.filter((r) => r.source === "cloudRecipe");
+    expect(added.map((r) => r.allergen), "one reason per allergen, first-seen order").toEqual(["egg", "crustacean"]);
+    expect(new Set(added.map((r) => r.evidence))).toEqual(new Set(["Usually made with egg and shellfish, per the AI."]));
+    expect(distinctReasons(ai).filter((r) => r.source === "cloudRecipe")).toHaveLength(1);
+    const wiki = ja_.mergeRecipe(rules, ["egg"], profile, true);
+    expect(wiki.reasons.find((r) => r.source === "cloudRecipe")?.evidence).toBe("Usually made with egg, per Wikipedia.");
+  });
+
+  it("testDishReasonsNeverNameTheDish", () => {
+    const r = verdict("鶏の唐揚げ");
+    const dish = r.dish!;
+    for (const x of r.reasons) expect(x.evidence.includes(dish.en), x.evidence).toBe(false);
+    expect(r.reasons.find((x) => x.source === "packOften")?.evidence.startsWith("Often made with egg.")).toBe(true);
+    const m = ja_.merge(ja_.evaluate("茶わんむし", profile), { dishId: "chawanmushi", englishName: "" }, ["chawanmushi"], "onDevice", profile);
+    expect(m.reasons.find((x) => x.source === "modelContains")?.evidence).toMatch(/^AI-suggested match\. Usually made with /);
+  });
+
+  it("testAllergenListJoinsWithoutOxfordComma", () => {
+    expect(allergenList([])).toBe("");
+    expect(allergenList(["egg"])).toBe("egg");
+    expect(allergenList(["egg", "wheat"])).toBe("egg and wheat");
+    expect(allergenList(["egg", "wheat", "soy"])).toBe("egg, wheat and soy");
   });
 
   it("testRecipeNeverLowersAvoid", () => {

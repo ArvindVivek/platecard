@@ -113,6 +113,14 @@ export interface LineResult {
   route: Route;
 }
 
+/** The reasons with one entry per sentence, in order (Swift `LineResult.distinctReasons`). Several
+ * allergens of one kind share one sentence ("Usually made with egg and wheat."), so a list of reasons
+ * shows this, not `reasons`. */
+export function distinctReasons(r: LineResult): Reason[] {
+  const seen = new Set<string>();
+  return r.reasons.filter((x) => (seen.has(x.evidence) ? false : (seen.add(x.evidence), true)));
+}
+
 /** What the model returns for one menu line. */
 export interface ModelLineMatch {
   /** a candidate id, or "unknown" */

@@ -1,6 +1,6 @@
 // Results pieces: rows, tally, route badge, dish detail, and "What was sent".
 import { BookOpen, ChevronRight, CircleDashed, Cloud, Cpu, IdCard, Lock, ScanText, Send, SpellCheck, WifiOff, Sparkles } from "lucide";
-import { verdictTitle, Verdict, VERDICTS, type LineResult, type Reason, type ReasonSource, type Route } from "../engine/models";
+import { distinctReasons, verdictTitle, Verdict, VERDICTS, type LineResult, type Reason, type ReasonSource, type Route } from "../engine/models";
 import { severity } from "../engine/verdictEngine";
 import type { Source } from "../ai/hybrid";
 import { isAllowedSource } from "../ai/requests";
@@ -57,7 +57,7 @@ const SOURCE_ICON: Record<ReasonSource, typeof BookOpen> = {
 };
 
 /** The caption under a reason, naming where it came from in words a newcomer understands. */
-export function sourceLabel(source: ReasonSource, country: string, recipeSources: readonly Source[]): string {
+export function sourceLabel(source: ReasonSource, country: string): string {
   switch (source) {
     case "menuText":
     case "impliedTerm": return "Source: the menu text";
@@ -67,9 +67,8 @@ export function sourceLabel(source: ReasonSource, country: string, recipeSources
     case "crossContact": return "Source: your severe-allergy setting";
     case "modelContains":
     case "modelMatch": return "AI guess, not confirmed";
-    case "cloudRecipe":
-      return recipeSources.length > 0 && recipeSources.every((s) => linkable(s.url))
-        ? "From the dish's Wikipedia page" : "From the usual recipe, an AI summary";
+    // The sentence already says "per Wikipedia" or "per the AI".
+    case "cloudRecipe": return "Source: the usual recipe for this dish";
   }
 }
 
@@ -175,8 +174,8 @@ export function detail(o: DetailOptions): HTMLElement {
     o.refining ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking the name…") : null,
     h("h4", null, "Why this verdict"),
     h("ul", { class: "reasons" }, r.reasons.length
-      ? r.reasons.map((x) => h("li", null, icon(SOURCE_ICON[x.source], 20),
-          h("div", null, h("p", null, x.evidence), h("p", { class: "reason-src" }, sourceLabel(x.source, o.country, o.explain.sources)))))
+      ? distinctReasons(r).map((x) => h("li", null, icon(SOURCE_ICON[x.source], 20),
+          h("div", null, h("p", null, x.evidence), h("p", { class: "reason-src" }, sourceLabel(x.source, o.country)))))
       : h("li", null, icon(BookOpen, 20), h("div", null,
           h("p", null, "Neither the menu text nor the dish list names any of your allergies for this dish. Recipes vary by kitchen, so still ask."),
           h("p", { class: "reason-src" }, "Menu text and dish list")))),
@@ -215,8 +214,11 @@ const time = (d: Date) => d.toLocaleTimeString("en-US", { hour: "numeric", minut
 const secs = (ms: number) => (ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`);
 
 export function sentPanel(entries: readonly SentEntry[], route: Route, country: string): HTMLElement {
-  return h("section", { class: "sent", "aria-label": "What was sent" },
-    h("h3", null, icon(Send, 20), "What was sent"),
+  // "What was sent" above "Nothing left this device" contradicts itself, so on-device work gets its own title.
+  const stayed = route === "onDevice" || (entries.length > 0 && entries.every((e) => e.where === "onDevice"));
+  const title = stayed ? "What the AI saw" : "What was sent";
+  return h("section", { class: "sent", "aria-label": title },
+    h("h3", null, icon(Send, 20), title),
     h("p", { class: "sent-route" }, routeExplainer(route, country)),
     h("p", { class: "sent-lock" }, icon(Lock, 18), "Your allergies: never sent."),
     entries.length === 0
@@ -226,7 +228,7 @@ export function sentPanel(entries: readonly SentEntry[], route: Route, country: 
             h("strong", null, e.where === "onDevice" ? "Stayed on this device" : "Sent to Google"),
             h("span", { class: "caption" }, `${e.task}, ${time(e.at)}, took ${secs(e.ms)}`)),
           e.thumb ? h("figure", { class: "sent-photo" }, h("img", { src: e.thumb, alt: "", width: 96 }), h("figcaption", null, "Menu photo, no allergy data")) : null,
-          h("pre", null, e.text),
+          h("details", { class: "sent-text" }, h("summary", null, "Show the exact text"), h("pre", null, e.text)),
         ))),
   );
 }
