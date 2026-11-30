@@ -4,54 +4,95 @@ import UIKit
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+
     var body: some View {
-        if model.hasOnboarded {
-            HomeView()
-        } else {
-            OnboardingView()
+        Group {
+            if model.hasOnboarded {
+                HomeView()
+            } else {
+                OnboardingView()
+            }
         }
+        .tint(Theme.indigo)
     }
 }
 
+/// Scan, reading, results, and the no-text state share one navigation stack, so the loading
+/// state is drawn in the layout the results will use and nothing swaps after it paints.
 struct HomeView: View {
     @Environment(AppModel.self) private var model
     @State private var photoItem: PhotosPickerItem?
     @State private var showCamera = false
-    @State private var showSent = false
-    @State private var showProfile = false
-    @State private var showPacks = false
+    @State private var sheet: HomeSheet?
+    @State private var profileAtOpen: AllergyProfile?
+
+    private enum HomeSheet: String, Identifiable {
+        case sent, profile, packs
+        var id: String { rawValue }
+    }
+
+    private var title: String {
+        guard model.scanState == .done else { return "Scan a menu" }
+        return model.rows.count == 1 ? "1 dish" : "\(model.rows.count) dishes"
+    }
 
     var body: some View {
-        @Bindable var model = model
         NavigationStack {
             Group {
                 switch model.scanState {
-                case .idle: start
-                case .reading: reading
-                case .done: ResultsList()
-                case .failed(let message): failure(message)
+                case .idle:
+                    ScanScreen(photoItem: $photoItem, header: header, takePhoto: { showCamera = true },
+                               editAllergies: { sheet = .profile })
+                case .reading:
+                    ReadingScreen(header: header)
+                case .done:
+                    ResultsList(showPacks: { sheet = .packs }, showSent: { sheet = .sent })
+                case .failed(let message):
+                    FailureScreen(message: message, header: header)
                 }
             }
-            .navigationTitle(model.scanState == .done ? "Menu" : "Platecard")
-            .navigationBarTitleDisplayMode(.inline)
+            .background(Theme.paper)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { showProfile = true } label: { Label("My allergies", systemImage: "person.crop.circle") }
+                    Button { sheet = .profile } label: { Label("My allergies", systemImage: "allergens") }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { showSent = true } label: { Label("What was sent", systemImage: "paperplane") }
+                    Button { sheet = .sent } label: { Label("What was sent", systemImage: "paperplane") }
                 }
             }
-            .safeAreaInset(edge: .top) { header }
-            .safeAreaInset(edge: .bottom) { if model.scanState != .idle { scanBar } }
+            // Opaque bars: system glass would smear the red and amber signs into the chrome.
+            .toolbarBackground(Theme.paper, for: .navigationBar)
+            .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if model.scanState == .done { scanAgainBar }
+            }
         }
-        .sheet(isPresented: $showSent) { SentSheet() }
-        .sheet(isPresented: $showProfile) { NavigationStack { OnboardingView(isEditing: true) { showProfile = false }.navigationTitle("My allergies") } }
-        .sheet(isPresented: $showPacks) { PacksView() }
+        .onChange(of: sheet) { old, new in
+            // Allergies edited over the results: check the same menu again for the new profile.
+            if new == .profile { profileAtOpen = model.profile }
+            if old == .profile, new == nil, profileAtOpen != model.profile { model.recheck() }
+        }
+        .sheet(item: $sheet) { which in
+            switch which {
+            case .sent: SentSheet()
+            case .packs: PacksView()
+            case .profile:
+                NavigationStack {
+                    OnboardingView(isEditing: true) { sheet = nil }
+                        .navigationTitle("My allergies")
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbarBackground(Theme.paper, for: .navigationBar)
+                        .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+                }
+                .presentationBackground(Theme.paper)
+            }
+        }
         .fullScreenCover(isPresented: $showCamera) {
             CameraPicker { image in
                 showCamera = false
-                if let cg = image?.cgImage { model.scan(image: cg) }
+                if let cg = image?.normalizedCGImage { model.scan(image: cg) }
             }
             .ignoresSafeArea()
         }
@@ -62,124 +103,279 @@ struct HomeView: View {
                    let ui = UIImage(data: data), let cg = ui.normalizedCGImage {
                     model.scan(image: cg)
                 } else {
-                    model.scanState = .failed("Could not open that photo. Try another one.")
+                    model.scanState = .failed("That photo could not be opened. Try another one.")
                 }
                 photoItem = nil
             }
         }
-    }
-
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                RouteBadge(route: model.log.lastRoute ?? model.badgeRoute, online: model.online)
-                Spacer()
-                Button { showPacks = true } label: {
-                    Label(model.pack?.country ?? "Pack", systemImage: "globe")
-                        .font(.caption.weight(.semibold))
-                }
-                .buttonStyle(.bordered).controlSize(.small)
-            }
-            if !model.settings.warningBanner.isEmpty {
-                Label(model.settings.warningBanner, systemImage: "exclamationmark.triangle.fill")
-                    .font(.footnote).foregroundStyle(.primary)
-                    .padding(8).frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.ask.opacity(0.25), in: RoundedRectangle(cornerRadius: 10))
+        .task {
+            // Screenshot states (DEBUG `-PlatecardDemo`).
+            switch model.demo {
+            case "picker": sheet = .profile
+            case "packs": sheet = .packs
+            case "sent": sheet = .sent
+            default: break
             }
         }
-        .padding(.horizontal).padding(.vertical, 8)
-        .background(.bar)
     }
 
-    private var start: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Scan a menu").font(.largeTitle.bold())
-                    Text("Platecard checks every dish against your allergies and gives you the questions to ask, in \(model.pack?.country == "Spain" ? "Spanish" : "Japanese").")
-                        .font(.body).foregroundStyle(.secondary)
-                }
-                VStack(spacing: 12) {
-                    if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                        bigButton("Take a photo", "camera.fill", prominent: true) { showCamera = true }
-                    }
-                    PhotosPicker(selection: $photoItem, matching: .images) {
-                        BigLabel(title: "Choose a photo", symbol: "photo.on.rectangle",
-                                 prominent: !UIImagePickerController.isSourceTypeAvailable(.camera))
-                    }
-                    .buttonStyle(.plain)
-                    bigButton("Try the sample menu", "menucard", prominent: false) { model.scanSample() }
-                }
-                allergySummary
-                Text("Platecard never says a dish is safe. The best it says is \u{201C}\(model.settings.verdictCopyNone)\u{201D}.")
-                    .font(.footnote).foregroundStyle(.secondary)
-            }
-            .padding(20)
+    private var header: StatusHeader {
+        StatusHeader(showPacks: { sheet = .packs }, showSent: { sheet = .sent })
+    }
+
+    /// One primary action. Opaque `paper`, with a hairline instead of a shadow.
+    private var scanAgainBar: some View {
+        Button("Scan another menu") {
+            model.scanState = .idle
+            model.rows = []
         }
-    }
-
-    private var allergySummary: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Checking for").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
-            Text(model.profile.allergens.sorted().map(\.englishName).joined(separator: ", ")
-                 + (model.profile.severe ? " (severe)" : ""))
-                .font(.body.weight(.medium))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 14))
-    }
-
-    private var reading: some View {
-        VStack(spacing: 14) {
-            ProgressView().controlSize(.large)
-            Text("Reading the menu on this phone…").font(.headline)
-            Text("The photo never leaves your phone.").font(.footnote).foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-    }
-
-    private func failure(_ message: String) -> some View {
-        ContentUnavailableView {
-            Label("Could not read the menu", systemImage: "doc.text.magnifyingglass")
-        } description: {
-            Text(message)
-        } actions: {
-            Button("Try the sample menu") { model.scanSample() }.buttonStyle(.borderedProminent)
-            Button("Start over") { model.scanState = .idle }
-        }
-    }
-
-    private var scanBar: some View {
-        HStack(spacing: 12) {
-            PhotosPicker(selection: $photoItem, matching: .images) {
-                Label("New photo", systemImage: "photo").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            Button { model.scanState = .idle; model.rows = [] } label: {
-                Label("Done", systemImage: "checkmark").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-        }
-        .padding(.horizontal).padding(.vertical, 8)
-        .background(.bar)
-    }
-
-    private func bigButton(_ title: String, _ symbol: String, prominent: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) { BigLabel(title: title, symbol: symbol, prominent: prominent) }.buttonStyle(.plain)
+        .buttonStyle(PrimaryButtonStyle())
+        .bottomBar()
     }
 }
 
-private struct BigLabel: View {
-    let title: String
-    let symbol: String
-    let prominent: Bool
+/// Top row on every home state: which dish list is in use and where dish names are matched,
+/// then the calm offline note and any notice sent through Remote Config.
+struct StatusHeader: View {
+    @Environment(AppModel.self) private var model
+    let showPacks: () -> Void
+    let showSent: () -> Void
+
     var body: some View {
-        Label(title, systemImage: symbol)
-            .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 56)
-            .background(prominent ? Theme.brand : Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
-            .foregroundStyle(prominent ? Color.white : Color.primary)
+        VStack(alignment: .leading, spacing: 8) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { listChip; Spacer(minLength: 0); badge }
+                VStack(alignment: .leading, spacing: 8) { listChip; badge }
+            }
+            if !model.online {
+                // Not red: offline is a supported state.
+                NoteRow(symbol: "wifi.slash", text: "Offline. Still working: your dish lists are on this phone.")
+            }
+            if !model.settings.warningBanner.isEmpty {
+                NoteRow(symbol: "exclamationmark.triangle", text: model.settings.warningBanner,
+                        fill: Theme.askTint, textColor: Theme.askInk)
+            }
+        }
+    }
+
+    private var listChip: some View {
+        Button(action: showPacks) {
+            HStack(spacing: 6) {
+                Image(systemName: "globe")
+                Text("\(model.pack?.country ?? "Dish") list")
+                Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Theme.ink2)
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(Theme.rice, in: Theme.tile())
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel("Dish list: \(model.pack?.country ?? "none")")
+        .accessibilityHint("Shows the dish lists on this phone")
+    }
+
+    private var badge: some View {
+        RouteBadge(route: model.log.lastRoute ?? model.badgeRoute, action: showSent)
+    }
+}
+
+// MARK: Scan
+
+/// Home. With a camera the first button opens it; on the simulator (no camera) the same frame
+/// holds the photo and sample buttons, so there is never a black box.
+private struct ScanScreen: View {
+    @Environment(AppModel.self) private var model
+    @Binding var photoItem: PhotosPickerItem?
+    let header: StatusHeader
+    let takePhoto: () -> Void
+    let editAllergies: () -> Void
+
+    private var hasCamera: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
+
+    var body: some View {
+        GeometryReader { geo in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    header
+                    VStack(spacing: 12) {
+                        Image(systemName: "camera.viewfinder").font(.largeTitle).foregroundStyle(Theme.ink2)
+                            .padding(.bottom, 4)
+                            .accessibilityHidden(true)
+                        if hasCamera {
+                            Button(action: takePhoto) { Label("Take a photo", systemImage: "camera.viewfinder") }
+                                .buttonStyle(PrimaryButtonStyle())
+                        }
+                        PhotosPicker(selection: $photoItem, matching: .images) {
+                            Label("Choose a photo", systemImage: "photo.on.rectangle")
+                        }
+                        .buttonStyle(hasCamera ? AnyButtonStyle(SecondaryButtonStyle()) : AnyButtonStyle(PrimaryButtonStyle()))
+                        Button { model.scanSample() } label: { Label("Try a sample menu", systemImage: "menucard") }
+                            .buttonStyle(SecondaryButtonStyle())
+                    }
+                    .padding(.horizontal, 28).padding(.vertical, 36)
+                    .frame(maxWidth: .infinity, minHeight: max(300, geo.size.height * 0.5))
+                    .background(Theme.rice, in: Theme.tile())
+                    .overlay { CornerBrackets().stroke(Theme.edge, style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round)).padding(14) }
+
+                    Label("The photo is read on this phone. It is never uploaded.", systemImage: "lock.fill")
+                        .font(.footnote).foregroundStyle(Theme.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Hairline()
+                    checkingFor
+                }
+                .padding(.horizontal, Theme.margin).padding(.top, 4).padding(.bottom, 24)
+            }
+        }
+    }
+
+    /// The allergies this scan will check, with a way to change them.
+    private var checkingFor: some View {
+        Button(action: editAllergies) {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Checking for").font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink2)
+                    Text(model.profile.allergens.sorted().map(\.tileName).joined(separator: ", ")
+                         + (model.profile.severe ? ", and traces" : ""))
+                        .font(.body).foregroundStyle(Theme.ink)
+                }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Text("Change").font(.body.weight(.semibold)).foregroundStyle(Theme.indigo)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityHint("Opens My allergies")
+    }
+}
+
+/// Four viewfinder corners.
+private struct CornerBrackets: Shape {
+    var arm: CGFloat = 22
+    var corner: CGFloat = 8
+
+    func path(in r: CGRect) -> Path {
+        var p = Path()
+        // Each corner: an arm in, a rounded turn, an arm out.
+        p.move(to: CGPoint(x: r.minX, y: r.minY + arm))
+        p.addArc(tangent1End: CGPoint(x: r.minX, y: r.minY), tangent2End: CGPoint(x: r.minX + arm, y: r.minY), radius: corner)
+        p.addLine(to: CGPoint(x: r.minX + arm, y: r.minY))
+        p.move(to: CGPoint(x: r.maxX - arm, y: r.minY))
+        p.addArc(tangent1End: CGPoint(x: r.maxX, y: r.minY), tangent2End: CGPoint(x: r.maxX, y: r.minY + arm), radius: corner)
+        p.addLine(to: CGPoint(x: r.maxX, y: r.minY + arm))
+        p.move(to: CGPoint(x: r.maxX, y: r.maxY - arm))
+        p.addArc(tangent1End: CGPoint(x: r.maxX, y: r.maxY), tangent2End: CGPoint(x: r.maxX - arm, y: r.maxY), radius: corner)
+        p.addLine(to: CGPoint(x: r.maxX - arm, y: r.maxY))
+        p.move(to: CGPoint(x: r.minX + arm, y: r.maxY))
+        p.addArc(tangent1End: CGPoint(x: r.minX, y: r.maxY), tangent2End: CGPoint(x: r.minX, y: r.maxY - arm), radius: corner)
+        p.addLine(to: CGPoint(x: r.minX, y: r.maxY - arm))
+        return p
+    }
+}
+
+/// Lets one call site pick between two button styles.
+private struct AnyButtonStyle: ButtonStyle {
+    private let make: (Configuration) -> AnyView
+    init<S: ButtonStyle>(_ style: S) { make = { AnyView(style.makeBody(configuration: $0)) } }
+    func makeBody(configuration: Configuration) -> some View { make(configuration) }
+}
+
+// MARK: Reading
+
+/// Six skeleton rows in the results layout, under the line that says what is happening.
+private struct ReadingScreen: View {
+    let header: StatusHeader
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 12) {
+                    header
+                    HStack(spacing: 10) {
+                        ProgressView().tint(Theme.ink2)
+                        Text("Reading the menu on this phone…").font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink)
+                    }
+                    .frame(minHeight: 44)
+                    .accessibilityElement(children: .combine)
+                }
+                .padding(.horizontal, Theme.margin).padding(.top, 4).padding(.bottom, 12)
+                ForEach(0..<6, id: \.self) { index in
+                    Hairline().padding(.leading, 72)
+                    SkeletonRow(nameWidth: [0.46, 0.38, 0.42, 0.34, 0.30, 0.50][index])
+                }
+                Hairline()
+            }
+        }
+        .scrollDisabled(true)
+        .background(Theme.paper)
+    }
+}
+
+private struct SkeletonRow: View {
+    let nameWidth: CGFloat
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Circle().fill(Theme.rice).frame(width: 40, height: 40)
+            VStack(alignment: .leading, spacing: 8) {
+                bar(nameWidth, height: 20)
+                bar(nameWidth * 0.8, height: 14)
+                bar(0.9, height: 14)
+            }
+        }
+        .padding(.horizontal, Theme.margin).padding(.vertical, 14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityHidden(true)
+    }
+
+    private func bar(_ fraction: CGFloat, height: CGFloat) -> some View {
+        RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Theme.rice)
+            .frame(height: height)
+            .containerRelativeFrame(.horizontal, alignment: .leading) { width, _ in (width - 92) * fraction }
+    }
+}
+
+// MARK: No text found
+
+/// A calm, themed state: what happened, what to try, and one button.
+private struct FailureScreen: View {
+    @Environment(AppModel.self) private var model
+    let message: String
+    let header: StatusHeader
+
+    /// The first sentence is the headline; the rest says what to try.
+    private var parts: (title: String, detail: String) {
+        guard let dot = message.range(of: ". ") else { return (message, "") }
+        return (String(message[..<dot.lowerBound]) + ".", String(message[dot.upperBound...]))
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                header
+                VStack(alignment: .leading, spacing: 8) {
+                    Image(systemName: "text.magnifyingglass").font(.largeTitle).foregroundStyle(Theme.ink2)
+                        .padding(.bottom, 4)
+                        .accessibilityHidden(true)
+                    Text(parts.title).font(.title2.bold()).foregroundStyle(Theme.ink)
+                    if !parts.detail.isEmpty { Text(parts.detail).font(.body).foregroundStyle(Theme.ink2) }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 16)
+                Button("Take another photo") { model.scanState = .idle }
+                    .buttonStyle(PrimaryButtonStyle())
+                Button { model.scanSample() } label: { Label("Try a sample menu", systemImage: "menucard") }
+                    .buttonStyle(SecondaryButtonStyle())
+            }
+            .padding(.horizontal, Theme.margin).padding(.top, 4).padding(.bottom, 24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(Theme.paper)
     }
 }
 
@@ -192,6 +388,7 @@ extension UIImage {
     }
 }
 
+/// The system camera. It opens full screen from "Take a photo".
 struct CameraPicker: UIViewControllerRepresentable {
     let onFinish: (UIImage?) -> Void
     func makeUIViewController(context: Context) -> UIImagePickerController {
