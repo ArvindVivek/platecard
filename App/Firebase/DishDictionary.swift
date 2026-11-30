@@ -31,7 +31,7 @@ enum DishDictionary {
 
     /// The only source links accepted on write, on read and for display: Wikipedia pages, the
     /// pages the `url_context` Explain reads. Same regex as the web client and `firestore.rules`.
-    static let sourcePattern = #"^https://[a-z]{2,3}\.wikipedia\.org/"#
+    static let sourcePattern = #"^https://[a-z]{2,3}\.wikipedia\.org/."#
 
     static func isAllowedSource(_ url: String) -> Bool {
         url.count <= Limit.url && url.range(of: sourcePattern, options: .regularExpression) != nil

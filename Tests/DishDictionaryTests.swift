@@ -105,7 +105,7 @@ final class DishDictionaryTests: XCTestCase {
         }
         for bad in ["http://en.wikipedia.org/wiki/Flan", "https://en.wikipedia.org.evil.com/x",
                     "https://evil.com/?u=https://en.wikipedia.org/", "https://simple.wikipedia.org/wiki/X",
-                    "javascript:alert(1)", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc",
+                    "https://en.wikipedia.org/", "javascript:alert(1)", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc",
                     "https://en.wikipedia.org/" + String(repeating: "x", count: 500)] {
             XCTAssertFalse(DishDictionary.isAllowedSource(bad), bad)
         }
