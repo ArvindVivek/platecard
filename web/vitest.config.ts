@@ -6,4 +6,5 @@ export default defineConfig({
     exclude: ["tests/rules/**"],
     environment: "node",
   },
+  define: { __APPCHECK_DEBUG_TOKEN__: JSON.stringify("") },
 });

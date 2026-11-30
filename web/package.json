@@ -13,7 +13,9 @@
     "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-platecard --config ../firebase.json \"vitest run --config vitest.rules.config.ts\"",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "gate": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "gate": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "build:local": "vite build --mode local",
+    "preview:local": "vite preview --port 4173 --strictPort --outDir dist-local"
   },
   "dependencies": {
     "firebase": "^13.4.0",
