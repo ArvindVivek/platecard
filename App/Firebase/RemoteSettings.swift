@@ -4,7 +4,10 @@ import Foundation
 /// these defaults when Firebase is not configured.
 struct RemoteSettings: Equatable, Sendable {
     /// Billing-free Spark text model (docs/research.md, "Spark text models").
-    var cloudModelName = "gemini-4-hydrogen"
+    var cloudModelName = "gemini-3.5-flash"
+    /// Tried once when the main model answers 429 (daily free quota spent) or 5xx. gemini-4-hydrogen
+    /// ran out of its free daily quota on 2026-11-29 while both flash models still answered 200.
+    var cloudModelFallback = "gemini-3.5-flash-lite"
     var onDeviceEnabled = true
     var cloudExplainEnabled = true
     var chunkLines = MatchPrompt.defaultChunk
@@ -16,6 +19,7 @@ struct RemoteSettings: Equatable, Sendable {
 
     enum Key: String, CaseIterable {
         case cloudModelName = "cloud_model_name"
+        case cloudModelFallback = "cloud_model_fallback"
         case onDeviceEnabled = "on_device_enabled"
         case cloudExplainEnabled = "cloud_explain_enabled"
         case chunkLines = "chunk_lines"
@@ -28,6 +32,7 @@ struct RemoteSettings: Equatable, Sendable {
     var asDefaults: [String: NSObject] {
         [
             Key.cloudModelName.rawValue: cloudModelName as NSString,
+            Key.cloudModelFallback.rawValue: cloudModelFallback as NSString,
             Key.onDeviceEnabled.rawValue: NSNumber(value: onDeviceEnabled),
             Key.cloudExplainEnabled.rawValue: NSNumber(value: cloudExplainEnabled),
             Key.chunkLines.rawValue: NSNumber(value: chunkLines),

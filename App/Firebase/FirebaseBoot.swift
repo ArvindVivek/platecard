@@ -52,6 +52,7 @@ enum FirebaseBoot {
         }
         var s = RemoteSettings()
         s.cloudModelName = rc[RemoteSettings.Key.cloudModelName.rawValue].stringValue
+        s.cloudModelFallback = rc[RemoteSettings.Key.cloudModelFallback.rawValue].stringValue
         s.onDeviceEnabled = rc[RemoteSettings.Key.onDeviceEnabled.rawValue].boolValue
         s.cloudExplainEnabled = rc[RemoteSettings.Key.cloudExplainEnabled.rawValue].boolValue
         s.chunkLines = max(1, min(8, rc[RemoteSettings.Key.chunkLines.rawValue].numberValue.intValue))

@@ -25,6 +25,8 @@ final class GroundedExplain {
         let searchQueries: [String]
         /// The tool the answer used, or nil after a quota refusal forced a plain call.
         let tool: ExplainTool?
+        /// The model that answered: the main one, or the fallback after a 429 or 5xx.
+        let model: String
         let thinking: String
     }
 
@@ -64,15 +66,24 @@ final class GroundedExplain {
     ]
     private var acceptedRung: [String: Int] = [:]
 
-    /// Runs the call. If the tool itself is refused (for example its free-tier quota is spent),
-    /// retries once without it so the traveler still gets a typical recipe, with no sources.
-    func run(dishName: String, country: String, lang: String?, modelName: String,
+    /// Runs the call on `modelName`; on a 429 or 5xx, retries once on `fallbackModel`. If
+    /// `google_search` is still refused (it has no free-tier quota), retries once without a tool so
+    /// the traveler still gets a typical recipe, with no sources. `Result.model` names who answered.
+    func run(dishName: String, country: String, lang: String?, modelName: String, fallbackModel: String?,
              tool: ExplainTool) async throws -> Result {
         do {
             return try await call(dishName: dishName, country: country, lang: lang, modelName: modelName, tool: tool)
-        } catch where Self.isQuotaError(error) {
-            print("[Platecard] explain with \(tool.rawValue) refused (\(error)); retrying without a tool")
-            return try await call(dishName: dishName, country: country, lang: lang, modelName: modelName, tool: nil)
+        } catch where Self.isRetryableModelError(error) {
+            guard let fallbackModel, fallbackModel != modelName else { throw error }
+            print("[Platecard] explain on \(modelName) refused (\(error)); retrying on \(fallbackModel)")
+            do {
+                return try await call(dishName: dishName, country: country, lang: lang, modelName: fallbackModel,
+                                      tool: tool)
+            } catch where tool == .googleSearch && Self.isQuotaError(error) {
+                print("[Platecard] google_search refused on \(fallbackModel); retrying without a tool")
+                return try await call(dishName: dishName, country: country, lang: lang, modelName: fallbackModel,
+                                      tool: nil)
+            }
         }
     }
 
@@ -107,7 +118,8 @@ final class GroundedExplain {
                 let sources = tool == .urlContext ? Self.sources(from: candidate?.urlContextMetadata)
                     : Self.sources(from: meta)
                 return Result(recipe: recipe, sources: sources,
-                              searchQueries: meta?.webSearchQueries ?? [], tool: tool, thinking: step.name)
+                              searchQueries: meta?.webSearchQueries ?? [], tool: tool, model: modelName,
+                              thinking: step.name)
             } catch where Self.isThinkingLevelError(error) && rung + 1 < Self.ladder.count {
                 print("[Platecard] \(modelName) refused thinking level \(step.name); trying the next one")
                 rung += 1
@@ -163,5 +175,12 @@ final class GroundedExplain {
     nonisolated static func isQuotaError(_ error: Error) -> Bool {
         let s = String(describing: error)
         return s.contains("RESOURCE_EXHAUSTED") || s.contains("429")
+    }
+
+    /// Worth one retry on another model: quota spent (429) or a server-side failure (5xx).
+    nonisolated static func isRetryableModelError(_ error: Error) -> Bool {
+        let s = String(describing: error)
+        return isQuotaError(error) || ["UNAVAILABLE", "INTERNAL", "DEADLINE_EXCEEDED", "500", "502", "503", "504"]
+            .contains { s.contains($0) }
     }
 }

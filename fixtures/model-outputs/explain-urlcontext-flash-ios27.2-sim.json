@@ -1,0 +1,25 @@
+{
+  "recorded": "2026-11-29",
+  "how": "Tests/LiveCloudTests.swift on KL-iPhone (iOS 27.2 simulator), App Check debug provider, limited-use tokens, explain_tool=url_context, PLATECARD_LIVE_MODEL=gemini-3.5-flash (fallback gemini-3.5-flash-lite, not needed)",
+  "note": "gemini-3.5-flash accepts url_context and the minimal thinking level. Both Wikipedia pages were retrieved. The answer took 113 s (gemini-4-hydrogen took 47 s, before its daily free quota ran out). The dictionary save was accepted under the deployed uid rules and read back from the server.",
+  "result": {
+    "dish": "茶碗蒸し",
+    "englishName": "chawanmushi",
+    "hidden": ["dashi", "soy sauce", "mirin", "mitsuba leaf", "yuzu peel"],
+    "ingredients": ["egg", "chicken", "shrimp", "kamaboko", "shiitake mushroom", "ginkgo nut", "lily bulb"],
+    "model": "gemini-3.5-flash",
+    "ms": 112855,
+    "searchQueries": [],
+    "sources": [
+      { "title": "茶碗蒸し (Wikipedia)", "url": "https://en.wikipedia.org/wiki/%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97" },
+      { "title": "茶碗蒸し (Wikipedia)", "url": "https://ja.wikipedia.org/wiki/%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97" }
+    ],
+    "thinking": "minimal",
+    "tool": "url_context"
+  },
+  "dictionary": {
+    "id": "ja_1db618702f460fda2e4fd4be45cfd5c4a45a06e2d14cb275d35228f2194a45a4",
+    "write": "saved (7 ingredients, 5 hidden, 2 sources)",
+    "read": "hit from server, platform=ios, model=gemini-3.5-flash"
+  }
+}

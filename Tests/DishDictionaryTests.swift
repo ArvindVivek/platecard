@@ -219,5 +219,12 @@ final class DishDictionaryTests: XCTestCase {
         XCTAssertFalse(GroundedExplain.isThinkingLevelError(E(description: "RESOURCE_EXHAUSTED")))
         XCTAssertTrue(GroundedExplain.isQuotaError(E(description: "code 429 RESOURCE_EXHAUSTED")))
         XCTAssertFalse(GroundedExplain.isQuotaError(E(description: "INVALID_ARGUMENT")))
+        // A 429 or 5xx gets one retry on the fallback model; a bad request never does.
+        for retry in ["code 429 RESOURCE_EXHAUSTED", "503 UNAVAILABLE", "500 INTERNAL", "504 DEADLINE_EXCEEDED"] {
+            XCTAssertTrue(GroundedExplain.isRetryableModelError(E(description: retry)), retry)
+        }
+        for noRetry in ["400 INVALID_ARGUMENT", "403 PERMISSION_DENIED", "404 NOT_FOUND"] {
+            XCTAssertFalse(GroundedExplain.isRetryableModelError(E(description: noRetry)), noRetry)
+        }
     }
 }

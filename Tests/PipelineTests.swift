@@ -135,7 +135,8 @@ final class CopyTests: XCTestCase {
         let d = RemoteSettings.defaults
         XCTAssertFalse(d.verdictCopyNone.lowercased().contains("safe"))
         XCTAssertTrue(d.verdictCopyNone.lowercased().contains("ask"))
-        XCTAssertEqual(d.cloudModelName, "gemini-4-hydrogen")
+        XCTAssertEqual(d.cloudModelName, "gemini-3.5-flash")
+        XCTAssertEqual(d.cloudModelFallback, "gemini-3.5-flash-lite")
         XCTAssertEqual(d.chunkLines, MatchPrompt.defaultChunk)
     }
 

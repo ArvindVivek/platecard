@@ -1,8 +1,13 @@
 {
   "parameters": {
     "cloud_model_name": {
-      "defaultValue": { "value": "gemini-4-hydrogen" },
+      "defaultValue": { "value": "gemini-3.5-flash" },
       "description": "Gemini model for the cloud route (Spark plan text model).",
+      "valueType": "STRING"
+    },
+    "cloud_model_fallback": {
+      "defaultValue": { "value": "gemini-3.5-flash-lite" },
+      "description": "Gemini model tried once when the main model answers 429 or 5xx.",
       "valueType": "STRING"
     },
     "on_device_enabled": {

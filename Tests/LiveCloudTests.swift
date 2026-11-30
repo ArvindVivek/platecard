@@ -19,6 +19,9 @@ final class LiveCloudTests: XCTestCase {
 
         let router = HybridRouter(log: InferenceLog())
         router.settings = await FirebaseBoot.fetchSettings()
+        // Overrides the published Remote Config, to try a model before the template is published.
+        if let model = ProcessInfo.processInfo.environment["PLATECARD_LIVE_MODEL"] { router.settings.cloudModelName = model }
+        print("[Platecard] live models main=\(router.settings.cloudModelName) fallback=\(router.settings.cloudModelFallback)")
         router.dictionary = .shared
 
         let first = try await router.explain(dishName: dish, country: country, lang: lang)

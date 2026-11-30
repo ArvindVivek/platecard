@@ -66,9 +66,8 @@ final class HybridRouter {
     /// Cloud session: Apple's LanguageModelSession driven by Firebase AI Logic's Gemini model.
     /// `GeminiLanguageModel` takes only a model name (no tools or thinking settings), which is fine
     /// for line matching; the grounded Explain below uses `GenerativeModel` instead.
-    private func cloudSession(instructions: String) -> LanguageModelSession {
-        LanguageModelSession(model: Self.firebaseAI.geminiLanguageModel(name: settings.cloudModelName),
-                                    instructions: instructions)
+    private func cloudSession(instructions: String, model: String) -> LanguageModelSession {
+        LanguageModelSession(model: Self.firebaseAI.geminiLanguageModel(name: model), instructions: instructions)
     }
 
     /// Greedy sampling so the same menu gives the same matches on every run.
@@ -82,15 +81,31 @@ final class HybridRouter {
         let route = plannedMatchRoute
         guard route != .rules, !items.isEmpty else { return nil }
         let prompt = MatchPrompt.prompt(items)
-        let session = route == .onDevice ? onDeviceSession(instructions: MatchPrompt.instructions)
-                                         : cloudSession(instructions: MatchPrompt.instructions)
         let start = Date()
         do {
-            let response = try await session.respond(to: prompt, generating: LineMatches.self, options: options)
+            var model = settings.cloudModelName
+            let response: LanguageModelSession.Response<LineMatches>
+            if route == .onDevice {
+                response = try await onDeviceSession(instructions: MatchPrompt.instructions)
+                    .respond(to: prompt, generating: LineMatches.self, options: options)
+            } else {
+                do {
+                    response = try await cloudSession(instructions: MatchPrompt.instructions, model: model)
+                        .respond(to: prompt, generating: LineMatches.self, options: options)
+                } catch where GroundedExplain.isRetryableModelError(error)
+                    && settings.cloudModelFallback != model && !settings.cloudModelFallback.isEmpty {
+                    // 429 (daily free quota spent) or 5xx: one retry on the fallback model.
+                    print("[Platecard] match on \(model) refused (\(error)); retrying on \(settings.cloudModelFallback)")
+                    model = settings.cloudModelFallback
+                    response = try await cloudSession(instructions: MatchPrompt.instructions, model: model)
+                        .respond(to: prompt, generating: LineMatches.self, options: options)
+                }
+            }
             let raw = response.content.items.map { ModelLineMatch(dishId: $0.dishId, englishName: $0.englishName) }
             record(task: "Match menu lines", route: route, start: start,
-                   payload: route == .cloud ? prompt : nil)
-            print("[Platecard] \(route) matched \(raw.count) of \(items.count) lines in \(Int(Date().timeIntervalSince(start) * 1000)) ms")
+                   payload: route == .cloud ? prompt : nil, model: model)
+            print("[Platecard] \(route) matched \(raw.count) of \(items.count) lines in \(Int(Date().timeIntervalSince(start) * 1000)) ms"
+                  + (route == .cloud ? " on \(model)" : ""))
             for (item, m) in zip(items, MatchPrompt.align(raw, to: items)) {
                 print("[Platecard]   \(item.line) -> \(m.dishId) / \(m.englishName)")
             }
@@ -173,12 +188,11 @@ final class HybridRouter {
             if let hit { return hit }
             throw online ? PlatecardError.cloudNotConfigured : PlatecardError.offline
         }
-        let model = settings.cloudModelName
         let start = Date()
         let r: GroundedExplain.Result
         do {
-            r = try await grounded.run(dishName: dishName, country: country, lang: lang, modelName: model,
-                                       tool: settings.explainTool)
+            r = try await grounded.run(dishName: dishName, country: country, lang: lang, modelName: settings.cloudModelName,
+                                       fallbackModel: settings.cloudModelFallback, tool: settings.explainTool)
         } catch {
             guard let hit else { throw error }
             print("[Platecard] explain failed, showing the saved note alone: \(error)")
@@ -191,11 +205,11 @@ final class HybridRouter {
         case nil: "Explain this dish"
         }
         record(task: task, route: .cloud, start: start,
-               payload: GroundedExplain.prompt(dishName: dishName, country: country, urls: urls))
-        logExplain(dishName: dishName, model: model, ms: Int(Date().timeIntervalSince(start) * 1000), r)
+               payload: GroundedExplain.prompt(dishName: dishName, country: country, urls: urls), model: r.model)
+        logExplain(dishName: dishName, model: r.model, ms: Int(Date().timeIntervalSince(start) * 1000), r)
         if let lang, let dictionary {
             let entry = DishDictionary.Entry(name: dishName, lang: lang, ingredients: r.recipe.ingredients,
-                                             hidden: r.recipe.hidden, sources: r.sources, model: model)
+                                             hidden: r.recipe.hidden, sources: r.sources, model: r.model)
             Task { await dictionary.save(entry) }
         }
         let fresh = Explanation(englishName: r.recipe.englishName, ingredients: r.recipe.ingredients + r.recipe.hidden,
@@ -216,8 +230,8 @@ final class HybridRouter {
         }
     }
 
-    private func record(task: String, route: Route, start: Date, payload: String?) {
-        let model = route == .cloud ? settings.cloudModelName : "Apple on-device model"
+    private func record(task: String, route: Route, start: Date, payload: String?, model cloudModel: String? = nil) {
+        let model = route == .cloud ? cloudModel ?? settings.cloudModelName : "Apple on-device model"
         log.append(InferenceEvent(task: task, route: route, model: model,
                                   ms: Int(Date().timeIntervalSince(start) * 1000), payload: payload, at: Date()))
     }
