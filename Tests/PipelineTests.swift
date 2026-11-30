@@ -146,13 +146,15 @@ final class CopyTests: XCTestCase {
             .appendingPathComponent("remoteconfig.template.json")
         let json = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any]
         let params = try XCTUnwrap(json?["parameters"] as? [String: [String: Any]])
-        let published = params.compactMapValues { ($0["defaultValue"] as? [String: String])?["value"] }
+        var published = params.compactMapValues { ($0["defaultValue"] as? [String: String])?["value"] }
+        // The one web-only key (contract C): the web's live kill switch, ignored by the app.
+        XCTAssertEqual(published.removeValue(forKey: "web_inference_mode"), "prefer_on_device")
         let expected = RemoteSettings.defaults.asDefaults.mapValues { v -> String in
             if let n = v as? NSNumber, CFGetTypeID(n) == CFBooleanGetTypeID() { return n.boolValue ? "true" : "false" }
             return "\(v)"
         }
         XCTAssertEqual(published, expected)
-        XCTAssertEqual(Set(params.keys), Set(RemoteSettings.Key.allCases.map(\.rawValue)))
+        XCTAssertEqual(Set(params.keys).subtracting(["web_inference_mode"]), Set(RemoteSettings.Key.allCases.map(\.rawValue)))
     }
 
     func testVerdictTitlesNeverSaySafe() {
