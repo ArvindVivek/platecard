@@ -1,0 +1,35 @@
+{
+  "name": "platecard-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Platecard for the web: read a menu abroad and see which dishes to avoid or ask about, on your device first.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:rules": "npx -y firebase-tools@latest emulators:exec --only firestore --project demo-platecard --config ../firebase.json \"vitest run --config vitest.rules.config.ts\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "gate": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "lucide": "^1.84.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/node": "^26.6.11",
+    "eslint": "^9.39.5",
+    "globals": "^17.14.0",
+    "jsdom": "^27.0.1",
+    "playwright": "^1.65.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  }
+}
