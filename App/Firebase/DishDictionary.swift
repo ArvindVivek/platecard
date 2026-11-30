@@ -29,6 +29,14 @@ enum DishDictionary {
         static let model = 100
     }
 
+    /// The only source links accepted on write, on read and for display: Wikipedia pages, the
+    /// pages the `url_context` Explain reads. Same regex as the web client and `firestore.rules`.
+    static let sourcePattern = #"^https://[a-z]{2,3}\.wikipedia\.org/"#
+
+    static func isAllowedSource(_ url: String) -> Bool {
+        url.count <= Limit.url && url.range(of: sourcePattern, options: .regularExpression) != nil
+    }
+
     /// `${lang}_${sha256hex(utf8(fold(name)))}`: two spellings that fold the same share one doc.
     static func docID(name: String, lang: String) -> String {
         let digest = SHA256.hash(data: Data(Normalizer.fold(name).utf8))
@@ -53,7 +61,7 @@ enum DishDictionary {
             self.lang = lang
             self.ingredients = Entry.words(ingredients, max: Limit.ingredients)
             self.hidden = Entry.words(hidden, max: Limit.hidden)
-            let usable = sources.filter { s in Entry.isWebURL(s.url) && s.url.count <= Limit.url }
+            let usable = sources.filter { s in DishDictionary.isAllowedSource(s.url) }
             self.sources = usable.prefix(Limit.sources).map { s in
                 GroundingSource(title: String(s.title.prefix(Limit.title)), url: s.url)
             }
@@ -61,20 +69,36 @@ enum DishDictionary {
             self.platform = platform
         }
 
-        /// Reads a stored document. Returns nil for anything malformed so a bad doc is ignored.
+        /// Reads a stored document, which anyone signed in anonymously could have written, so it is
+        /// validated element by element: a wrong type anywhere, a different `lang`, an unknown
+        /// platform or no ingredients make the whole doc a miss. The caps and the source allowlist
+        /// are reapplied by the sanitizing init (off-list links are dropped, not shown).
         init?(fields d: [String: Any], name fallbackName: String, lang: String) {
-            guard let ingredients = d["ingredients"] as? [String] else { return nil }
-            let hidden = d["hidden"] as? [String] ?? []
-            let sources = (d["sources"] as? [[String: Any]] ?? []).compactMap { s -> GroundingSource? in
-                guard let t = s["title"] as? String, let u = s["url"] as? String else { return nil }
-                return GroundingSource(title: t, url: u)
+            func strings(_ v: Any?) -> [String]? {
+                guard let xs = v as? [Any] else { return v == nil ? [] : nil }
+                let out = xs.compactMap { $0 as? String }
+                return out.count == xs.count ? out : nil
             }
-            self.init(name: d["name"] as? String ?? fallbackName, lang: lang, ingredients: ingredients,
-                      hidden: hidden, sources: sources, model: d["model"] as? String ?? "",
-                      platform: d["platform"] as? String == "web" ? "web" : "ios")
+            guard let ingredients = strings(d["ingredients"]), !ingredients.isEmpty,
+                  let hidden = strings(d["hidden"]),
+                  let rawSources = d["sources"] == nil ? [] : d["sources"] as? [Any],
+                  d["lang"] as? String == lang,
+                  let platform = d["platform"] as? String, ["web", "ios"].contains(platform),
+                  let name = d["name"] as? String ?? (d["name"] == nil ? fallbackName : nil),
+                  let model = d["model"] as? String ?? (d["model"] == nil ? "" : nil) else { return nil }
+            var sources: [GroundingSource] = []
+            for s in rawSources {
+                guard let s = s as? [String: Any], let t = s["title"] as? String, let u = s["url"] as? String
+                else { return nil }
+                sources.append(GroundingSource(title: t, url: u))
+            }
+            self.init(name: name, lang: lang, ingredients: ingredients, hidden: hidden, sources: sources,
+                      model: model, platform: platform)
+            if self.ingredients.isEmpty { return nil }
         }
 
-        /// Every field except `createdAt`, which the store sets to the server timestamp.
+        /// Every field except `createdAt` (the server timestamp) and `uid` (the anonymous user id),
+        /// which the store adds on create.
         var fields: [String: Any] {
             [
                 "name": name, "lang": lang, "ingredients": ingredients, "hidden": hidden,
@@ -93,10 +117,6 @@ enum DishDictionary {
             return Array(xs.map { String($0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased().prefix(Limit.word)) }
                 .filter { !$0.isEmpty && seen.insert($0).inserted }
                 .prefix(max))
-        }
-
-        private static func isWebURL(_ s: String) -> Bool {
-            s.range(of: #"^https?://.+"#, options: .regularExpression) != nil
         }
     }
 }

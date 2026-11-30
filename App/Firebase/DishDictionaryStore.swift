@@ -13,8 +13,8 @@ final class DishDictionaryStore {
     private(set) var enabled = true
     private var signIn: Task<Bool, Never>?
 
-    /// Signs in anonymously once per launch. The uid is only for the rules check; no document
-    /// stores it.
+    /// Signs in anonymously once per launch. The rules require a signed-in caller and a `uid`
+    /// field equal to it on create, so a bad doc can be traced to one anonymous account.
     private func ensureSignedIn() async -> Bool {
         guard enabled, FirebaseBoot.isConfigured else { return false }
         if Auth.auth().currentUser != nil { return true }
@@ -56,8 +56,9 @@ final class DishDictionaryStore {
 
     /// Saves a cloud recipe for the next traveler. Create-only: an existing doc is never changed.
     func save(_ entry: DishDictionary.Entry) async {
-        guard entry.isWritable, await ensureSignedIn() else { return }
+        guard entry.isWritable, await ensureSignedIn(), let uid = Auth.auth().currentUser?.uid else { return }
         var data = entry.fields
+        data["uid"] = uid
         data["createdAt"] = FieldValue.serverTimestamp()
         do {
             try await Firestore.firestore().collection(DishDictionary.collection).document(entry.id).setData(data)
