@@ -51,12 +51,17 @@ enum DishDictionary {
         let sources: [GroundingSource]
         let model: String
         let platform: String
+        /// The anonymous account that created a stored doc; nil on an entry built here to save.
+        let uid: String?
+        /// Set by `DishDictionaryStore.lookup` when `uid` is the signed-in account: this device
+        /// (or an earlier run of it) wrote the doc, so it is not another traveler's note.
+        var isOwn = false
 
         var id: String { DishDictionary.docID(name: name, lang: lang) }
 
         /// Builds a clean entry from a cloud recipe, cut to the rule limits. Platform is always iOS here.
         init(name: String, lang: String, ingredients: [String], hidden: [String],
-             sources: [GroundingSource], model: String, platform: String = "ios") {
+             sources: [GroundingSource], model: String, platform: String = "ios", uid: String? = nil) {
             self.name = String(name.prefix(Limit.name))
             self.lang = lang
             self.ingredients = Entry.words(ingredients, max: Limit.ingredients)
@@ -67,6 +72,7 @@ enum DishDictionary {
             }
             self.model = String(model.prefix(Limit.model))
             self.platform = platform
+            self.uid = uid
         }
 
         /// Reads a stored document, which anyone signed in anonymously could have written, so it is
@@ -93,7 +99,7 @@ enum DishDictionary {
                 sources.append(GroundingSource(title: t, url: u))
             }
             self.init(name: name, lang: lang, ingredients: ingredients, hidden: hidden, sources: sources,
-                      model: model, platform: platform)
+                      model: model, platform: platform, uid: d["uid"] as? String)
             if self.ingredients.isEmpty { return nil }
         }
 
@@ -119,4 +125,12 @@ enum DishDictionary {
                 .prefix(max))
         }
     }
+}
+
+/// What `HybridRouter` needs from the shared dictionary, so it stays free of Firebase and tests
+/// can swap in a fake. `DishDictionaryStore` is the Firestore implementation.
+@MainActor
+protocol DishDictionaryService: AnyObject {
+    func lookup(name: String, lang: String) async -> DishDictionary.Entry?
+    func save(_ entry: DishDictionary.Entry) async
 }

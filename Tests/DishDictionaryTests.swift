@@ -163,7 +163,67 @@ final class DishDictionaryTests: XCTestCase {
         let both = HybridRouter.Explanation.merge(fresh: fresh, hit: adding)
         XCTAssertEqual(both.ingredients, ["tomato", "egg", "egg wash", "milk"], "the union of cautions wins")
         XCTAssertTrue(both.isCommunityNote)
-        XCTAssertTrue(poisoned.isCommunityNote, "a hit shown alone is always labeled")
+        XCTAssertTrue(poisoned.isCommunityNote, "another account's hit shown alone is always labeled")
+    }
+
+    // MARK: Own doc vs another traveler's
+
+    private let freshCream = HybridRouter.Explanation(englishName: "Matcha ice cream", ingredients: ["matcha", "milk", "cream"],
+                                                      hidden: [], sources: [], isCommunityNote: false)
+
+    /// The stored doc as `DishDictionaryStore.lookup` returns it, with `isOwn` set from its `uid`.
+    private func storedHit(uid: String, isOwn: Bool) throws -> HybridRouter.Explanation {
+        var e = try XCTUnwrap(DishDictionary.Entry(
+            fields: doc { $0["ingredients"] = ["matcha", "milk", "heavy cream"]; $0["uid"] = uid }, name: "Flan", lang: "es"))
+        XCTAssertEqual(e.uid, uid, "the creator's uid is read from the doc")
+        e.isOwn = isOwn
+        return HybridRouter.Explanation(hit: e)
+    }
+
+    /// A doc this device saved on an earlier run words things differently ("heavy cream"): its
+    /// extra word still adds caution, but it is not "another traveler's" note.
+    func testOwnHitMergesItsWordsWithoutTheLabel() throws {
+        let own = try storedHit(uid: "me", isOwn: true)
+        XCTAssertFalse(own.isCommunityNote, "this device's own doc shown alone is not another traveler's")
+        let merged = HybridRouter.Explanation.merge(fresh: freshCream, hit: own)
+        XCTAssertEqual(merged.ingredients, ["matcha", "milk", "cream", "heavy cream"], "upgrade-only: the extra word stays")
+        XCTAssertFalse(merged.isCommunityNote)
+    }
+
+    func testOtherTravelersHitThatAddsWordsIsLabeled() throws {
+        let other = try storedHit(uid: "someone-else", isOwn: false)
+        XCTAssertTrue(other.isCommunityNote)
+        let merged = HybridRouter.Explanation.merge(fresh: freshCream, hit: other)
+        XCTAssertEqual(merged.ingredients, ["matcha", "milk", "cream", "heavy cream"])
+        XCTAssertTrue(merged.isCommunityNote)
+    }
+
+    // MARK: Create-only saves
+
+    @MainActor
+    private final class FakeDictionary: DishDictionaryService {
+        var saved: [DishDictionary.Entry] = []
+        func lookup(name: String, lang: String) async -> DishDictionary.Entry? { nil }
+        func save(_ entry: DishDictionary.Entry) async { saved.append(entry) }
+    }
+
+    private let cloudResult = GroundedExplain.Result(
+        recipe: GroundedExplain.Recipe(englishName: "Matcha ice cream", ingredients: ["matcha", "cream"], hidden: []),
+        sources: [], searchQueries: [], tool: .urlContext, model: "m", thinking: "")
+
+    /// The doc is create-only in `firestore.rules`: after a hit, a write could only be refused.
+    @MainActor
+    func testExplainSavesOnlyOnAMiss() async throws {
+        let router = HybridRouter(log: InferenceLog())
+        let fake = FakeDictionary()
+        router.dictionary = fake
+        await router.saveIfNew(cloudResult, dishName: "抹茶アイス", lang: "ja", hit: try storedHit(uid: "x", isOwn: false))
+        await router.saveIfNew(cloudResult, dishName: "抹茶アイス", lang: "ja", hit: try storedHit(uid: "me", isOwn: true))
+        XCTAssertTrue(fake.saved.isEmpty, "an existing doc is never written again")
+        await router.saveIfNew(cloudResult, dishName: "抹茶アイス", lang: "ja", hit: nil)
+        XCTAssertEqual(fake.saved.map(\.ingredients), [["matcha", "cream"]], "a miss saves the fresh answer")
+        await router.saveIfNew(cloudResult, dishName: "Pho", lang: nil, hit: nil)
+        XCTAssertEqual(fake.saved.count, 1, "no pack language, no save")
     }
 
     // MARK: URL context Explain

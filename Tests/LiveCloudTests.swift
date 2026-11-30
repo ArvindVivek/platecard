@@ -22,7 +22,7 @@ final class LiveCloudTests: XCTestCase {
         // Overrides the published Remote Config, to try a model before the template is published.
         if let model = ProcessInfo.processInfo.environment["PLATECARD_LIVE_MODEL"] { router.settings.cloudModelName = model }
         print("[Platecard] live models main=\(router.settings.cloudModelName) fallback=\(router.settings.cloudModelFallback)")
-        router.dictionary = .shared
+        router.dictionary = DishDictionaryStore.shared
 
         let first = try await router.explain(dishName: dish, country: country, lang: lang)
         print("[Platecard] live first explain isCommunityNote=\(first.isCommunityNote) "
@@ -37,10 +37,12 @@ final class LiveCloudTests: XCTestCase {
             hit = await DishDictionaryStore.shared.lookup(name: dish, lang: lang)
         }
         let entry = try XCTUnwrap(hit, "no dictionary read hit after the cloud explain")
-        print("[Platecard] live dictionary read hit id=\(entry.id) platform=\(entry.platform) model=\(entry.model)")
+        print("[Platecard] live dictionary read hit id=\(entry.id) platform=\(entry.platform) model=\(entry.model) "
+              + "own=\(entry.isOwn)")
 
         let note = await router.communityNote(dishName: dish, lang: lang)
-        XCTAssertEqual(note?.isCommunityNote, true, "the saved note is shown at once, labeled")
+        XCTAssertNotNil(note, "the saved note is shown at once")
+        XCTAssertEqual(note?.isCommunityNote, !entry.isOwn, "labeled only when another account saved it")
     }
 
     /// The six demo-menu lines the app sends to the cloud, checked against the recorded run.

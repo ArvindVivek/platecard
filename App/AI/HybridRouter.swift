@@ -126,17 +126,19 @@ final class HybridRouter {
         let hidden: [String]
         /// Wikipedia pages the model read (title + link), already allowlisted.
         let sources: [GroundingSource]
-        /// True when some of these words came from the shared dictionary, that is from another
-        /// traveler's lookup, and not from a fresh cloud answer. Label it "Saved by another traveler".
+        /// True when some of these words came from the shared dictionary doc of another account
+        /// (not this device's own earlier save), and not from a fresh cloud answer. Label it
+        /// "Saved by another traveler".
         let isCommunityNote: Bool
 
         /// Old name, kept so the UI keeps compiling while it moves to `isCommunityNote`.
         var savedByTraveler: Bool { isCommunityNote }
 
-        /// A dictionary hit shown on its own (before the fresh answer, or offline).
+        /// A dictionary hit shown on its own (before the fresh answer, or offline). Labeled unless
+        /// this device wrote the doc itself.
         init(hit e: DishDictionary.Entry) {
             self.init(englishName: nil, ingredients: e.ingredients + e.hidden, hidden: e.hidden,
-                      sources: e.sources, isCommunityNote: true)
+                      sources: e.sources, isCommunityNote: !e.isOwn)
         }
 
         init(englishName: String?, ingredients: [String], hidden: [String], sources: [GroundingSource], isCommunityNote: Bool) {
@@ -149,6 +151,8 @@ final class HybridRouter {
 
         /// A hit is advisory: it can only add words to a fresh answer, never remove one, so the
         /// union of cautions wins and a poisoned doc (say, an empty `hidden`) changes nothing.
+        /// The label needs both: the hit added a word, and the hit is another account's doc.
+        /// This device's own doc still adds its words (wording varies run to run), unlabeled.
         static func merge(fresh: Explanation, hit: Explanation?) -> Explanation {
             guard let hit else { return fresh }
             func union(_ a: [String], _ b: [String]) -> [String] {
@@ -160,14 +164,14 @@ final class HybridRouter {
             return Explanation(englishName: fresh.englishName, ingredients: ingredients,
                                hidden: union(fresh.hidden, hit.hidden),
                                sources: (fresh.sources + hit.sources).filter { seen.insert($0.url).inserted },
-                               isCommunityNote: ingredients.count > fresh.ingredients.count)
+                               isCommunityNote: hit.isCommunityNote && ingredients.count > fresh.ingredients.count)
         }
     }
 
     private let grounded = GroundedExplain()
     /// The shared dish dictionary; nil turns it off (unit tests never touch Firestore).
-    var dictionary: DishDictionaryStore? = ProcessInfo.processInfo.environment["PLATECARD_UNDER_TEST"] == "1"
-        ? nil : .shared
+    var dictionary: (any DishDictionaryService)? = ProcessInfo.processInfo.environment["PLATECARD_UNDER_TEST"] == "1"
+        ? nil : DishDictionaryStore.shared
 
     /// The shared dictionary's note for this dish, labeled as a community note, or nil. Fast:
     /// show it at once while `explain` runs the fresh cloud call.
@@ -180,7 +184,8 @@ final class HybridRouter {
     /// A dictionary hit is advisory and never suppresses the cloud: when the cloud route is open,
     /// a fresh Explain always runs and the hit is merged in upgrade-only (`Explanation.merge`).
     /// Offline, or when the cloud call fails, the hit is returned alone and labeled. A fresh
-    /// answer is saved for the next traveler. Calling this again is the "Check again" action.
+    /// answer is saved for the next traveler only when there was no hit (`saveIfNew`).
+    /// Calling this again is the "Check again" action.
     /// Throws when neither the cloud nor the dictionary can answer.
     func explain(dishName: String, country: String, lang: String? = nil) async throws -> Explanation {
         let hit = await communityNote(dishName: dishName, lang: lang)
@@ -207,14 +212,19 @@ final class HybridRouter {
         record(task: task, route: .cloud, start: start,
                payload: GroundedExplain.prompt(dishName: dishName, country: country, urls: urls), model: r.model)
         logExplain(dishName: dishName, model: r.model, ms: Int(Date().timeIntervalSince(start) * 1000), r)
-        if let lang, let dictionary {
-            let entry = DishDictionary.Entry(name: dishName, lang: lang, ingredients: r.recipe.ingredients,
-                                             hidden: r.recipe.hidden, sources: r.sources, model: r.model)
-            Task { await dictionary.save(entry) }
-        }
+        Task { await saveIfNew(r, dishName: dishName, lang: lang, hit: hit) }
         let fresh = Explanation(englishName: r.recipe.englishName, ingredients: r.recipe.ingredients + r.recipe.hidden,
                                 hidden: r.recipe.hidden, sources: r.sources, isCommunityNote: false)
         return Explanation.merge(fresh: fresh, hit: hit)
+    }
+
+    /// Saves a fresh answer for the next traveler, only on a miss. A hit means the doc exists,
+    /// and the rules make it create-only (`allow update: if false`), so a write would only be
+    /// refused: the first doc stands, and the fresh answer is merged with it on screen instead.
+    func saveIfNew(_ r: GroundedExplain.Result, dishName: String, lang: String?, hit: Explanation?) async {
+        guard hit == nil, let lang, let dictionary else { return }
+        await dictionary.save(DishDictionary.Entry(name: dishName, lang: lang, ingredients: r.recipe.ingredients,
+                                                   hidden: r.recipe.hidden, sources: r.sources, model: r.model))
     }
 
     /// One JSON console line per cloud Explain, so a run can be saved as a fixture.

@@ -6,7 +6,7 @@ import Foundation
 /// Any failure (Firebase not configured, anonymous sign-in off, rules, network) turns the
 /// dictionary off quietly with a console line; Explain then just calls the cloud as before.
 @MainActor
-final class DishDictionaryStore {
+final class DishDictionaryStore: DishDictionaryService {
     static let shared = DishDictionaryStore()
 
     /// False once sign-in has failed: the feature stays off for this launch.
@@ -41,11 +41,14 @@ final class DishDictionaryStore {
         do {
             let snap = try await Firestore.firestore().collection(DishDictionary.collection).document(id).getDocument()
             guard snap.exists, let data = snap.data(),
-                  let entry = DishDictionary.Entry(fields: data, name: name, lang: lang) else {
+                  var entry = DishDictionary.Entry(fields: data, name: name, lang: lang) else {
                 print("[Platecard] dictionary miss \(id)")
                 return nil
             }
-            print("[Platecard] dictionary hit \(id) (saved from \(entry.platform), \(entry.sources.count) sources, "
+            // Only a doc another account wrote is "another traveler's"; the rules make `uid` the creator.
+            entry.isOwn = entry.uid != nil && entry.uid == Auth.auth().currentUser?.uid
+            print("[Platecard] dictionary hit \(id) (saved from \(entry.platform)\(entry.isOwn ? " by this device" : ""), "
+                  + "\(entry.sources.count) sources, "
                   + "\(snap.metadata.isFromCache ? "cache" : "server"))")
             return entry
         } catch {
