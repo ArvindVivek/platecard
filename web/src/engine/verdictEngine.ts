@@ -84,17 +84,22 @@ export class VerdictEngine {
     return merged;
   }
 
+  /** The profile's allergens one ingredient word names ("egg yolk" gives egg), in table order. */
+  allergensIn(word: string, profile: AllergyProfile): AllergenID[] {
+    const found: AllergenID[] = [];
+    for (const hit of this.table.scan(word)) {
+      for (const a of hit.entry.allergens) if (cares(profile, a) && !found.includes(a)) found.push(a);
+    }
+    return found;
+  }
+
   /** Applies a cloud recipe (ingredient words). Recipe hits can raise a line to ASK, never to AVOID,
    * because a typical recipe is not this kitchen's recipe. `fromWikipedia` is true only when the
    * recipe came with at least one allowed Wikipedia source; otherwise the reason credits the AI. */
   mergeRecipe(result: LineResult, ingredients: string[], profile: AllergyProfile, fromWikipedia = false): LineResult {
     const found: AllergenID[] = [];
     for (const word of ingredients) {
-      for (const hit of this.table.scan(word)) {
-        for (const a of hit.entry.allergens) {
-          if (cares(profile, a) && !found.includes(a)) found.push(a);
-        }
-      }
+      for (const a of this.allergensIn(word, profile)) if (!found.includes(a)) found.push(a);
     }
     const evidence = `Usually made with ${allergenList(found)}, per ${fromWikipedia ? "Wikipedia" : "the AI"}.`;
     const added: Reason[] = found.map((a) => ({ allergen: a, source: "cloudRecipe", evidence }));

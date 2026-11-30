@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { Verdict, type LineResult, type Reason } from "../../src/engine/models";
-import { recipe, sentPanel, sourceLabel, type ExplainView } from "../../src/ui/results";
+import { pageCaption, recipe, sentPanel, sourceLabel, type ExplainView } from "../../src/ui/results";
 import type { SentEntry } from "../../src/ai/sentLog";
 
 const MINE = ["egg"] as const;
@@ -53,6 +53,7 @@ describe("What the AI saw", () => {
     const d = sentPanel([entry("cloud")], "cloud", "Japan").querySelector("details");
     expect(d?.open).toBe(false);
     expect(d?.querySelector("summary")?.textContent).toBe("Show the exact text");
+    expect(d?.querySelector("summary svg")).not.toBeNull();
     expect(d?.querySelector("pre")?.textContent).toBe("PROMPT TEXT");
   });
 });
@@ -81,6 +82,17 @@ describe("Usually made with", () => {
   it("drops that line when a recipe word hit an allergen (the hit is its own reason above)", () => {
     const hit: Reason = { allergen: "egg", source: "cloudRecipe", evidence: "Usually made with egg, per Wikipedia." };
     expect(text(recipe(line([hit]), view({ ingredients: ["egg", "flour"] }), MINE))).not.toContain("None of your allergies");
+  });
+
+  it("puts ingredients that name your allergies in a pill, and only those", () => {
+    const el = recipe(line([]), view({ ingredients: ["milk", "egg yolk", "matcha"] }), MINE, (w) => w === "egg yolk") as HTMLElement;
+    expect([...el.querySelectorAll("mark.hit")].map((m) => m.textContent)).toEqual(["egg yolk"]);
+    expect(text(el)).toContain("milk, egg yolk, matcha");
+  });
+
+  it("captions a recipe reason with the linked page title, not a repeat of 'per Wikipedia'", () => {
+    expect(pageCaption({ title: "抹茶アイス (Wikipedia)", url: "https://ja.wikipedia.org/wiki/x" })).toBe("抹茶アイス on Wikipedia");
+    expect(pageCaption({ title: "Matcha", url: "https://example.org" })).toBe("Matcha");
   });
 
   it("shows nothing before Explain found any words", () => {

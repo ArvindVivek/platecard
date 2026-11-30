@@ -1,5 +1,5 @@
 // Results pieces: rows, tally, route badge, dish detail, and "What was sent".
-import { BookOpen, ChevronRight, CircleDashed, Cloud, Cpu, IdCard, Lock, ScanText, Send, SpellCheck, WifiOff, Sparkles } from "lucide";
+import { BookOpen, ChevronDown, ChevronRight, CircleDashed, Globe, Cloud, Cpu, IdCard, Lock, ScanText, Send, SpellCheck, WifiOff, Sparkles } from "lucide";
 import { distinctReasons, verdictTitle, type AllergenID, Verdict, VERDICTS, type LineResult, type Reason, type ReasonSource, type Route } from "../engine/models";
 import { allergenList, severity } from "../engine/verdictEngine";
 import { fold } from "../engine/normalizer";
@@ -71,7 +71,7 @@ export function topReason(r: LineResult): Reason | null {
 const SOURCE_ICON: Record<ReasonSource, typeof BookOpen> = {
   menuText: ScanText, impliedTerm: ScanText,
   packContains: BookOpen, packOften: BookOpen, crossContact: BookOpen, unknownDish: BookOpen,
-  modelContains: CircleDashed, modelMatch: CircleDashed, cloudRecipe: CircleDashed,
+  modelContains: CircleDashed, modelMatch: CircleDashed, cloudRecipe: BookOpen,
 };
 
 /** The caption under a reason, naming where it came from in words a newcomer understands. */
@@ -85,7 +85,7 @@ export function sourceLabel(source: ReasonSource, country: string): string {
     case "crossContact": return "Source: your severe-allergy setting";
     case "modelContains":
     case "modelMatch": return "AI guess, not confirmed";
-    // The sentence already says "per Wikipedia" or "per the AI".
+    // The sentence already says "per Wikipedia" or "per the AI"; the detail links the page instead when it can.
     case "cloudRecipe": return "Source: the usual recipe for this dish";
   }
 }
@@ -142,6 +142,8 @@ export interface DetailOptions {
   noneCopy: string;
   /** The profile's allergens, named in the recipe note; shown locally only. */
   allergies: readonly AllergenID[];
+  /** Local-only check that an ingredient word names one of your allergies (highlighted, never sent). */
+  hitsAllergy?: (word: string) => boolean;
   refining: boolean;
   explain: ExplainView;
   explainDisabled: string | null;
@@ -162,23 +164,43 @@ export function linkable(url: string): boolean {
 /** What Explain found: the usual ingredients, hidden ones marked, and whether any hit your allergies
  * (those hits are already reason lines above, from `mergeRecipe`). `allergies` names the profile;
  * it is rendered here only and never goes into a prompt. */
-export function recipe(r: LineResult, x: ExplainView, allergies: readonly AllergenID[]): Child {
+/** Where a recipe reason came from: the first linkable source page, captioned "<page> on Wikipedia". */
+function recipeSource(sources: readonly Source[]): Source | null {
+  return sources.find((s) => linkable(s.url)) ?? null;
+}
+export function pageCaption(s: Source): string {
+  return /\(Wikipedia\)\s*$/.test(s.title) ? s.title.replace(/\s*\(Wikipedia\)\s*$/, " on Wikipedia") : s.title;
+}
+
+/** One reason line in the dish sheet. A recipe reason backed by a page gets a globe and links that page. */
+function reasonItem(x: Reason, country: string, sources: readonly Source[]): HTMLLIElement {
+  const page = x.source === "cloudRecipe" ? recipeSource(sources) : null;
+  const ic = page ? Globe : SOURCE_ICON[x.source];
+  const caption: Child = page
+    ? h("a", { href: page.url, target: "_blank", rel: "noopener noreferrer" }, pageCaption(page))
+    : sourceLabel(x.source, country);
+  return h("li", null, icon(ic, 20), h("div", null, h("p", null, x.evidence), h("p", { class: "reason-src" }, caption)));
+}
+
+export function recipe(r: LineResult, x: ExplainView, allergies: readonly AllergenID[], hits: (word: string) => boolean = () => false): Child {
   // The dish's own name ("edamame" in the edamame recipe) and water tell the reader nothing.
   const names = new Set([r.raw, r.gloss, r.dish?.en, ...(r.dish?.names ?? [])].filter((n): n is string => !!n).map(fold));
   const keep = (w: string) => { const f = fold(w); return !/\bwater\b/.test(f) && !names.has(f); };
   const ingredients = (x.ingredients ?? []).filter(keep);
   const hidden = (x.hidden ?? []).filter((w) => keep(w) && !ingredients.includes(w));
   if (ingredients.length === 0 && hidden.length === 0) return null;
-  const hits = r.reasons.some((y) => y.source === "cloudRecipe");
+  const anyHit = r.reasons.some((y) => y.source === "cloudRecipe");
+  // Words that name one of your allergies get a soft accent pill; the rest stay plain text.
+  const words = (ws: string[]): Child[] => ws.flatMap((w, i) => [i ? ", " : null, hits(w) ? h("mark", { class: "hit" }, w) : w]);
   // "No listed allergens" next to "soybeans" read as soy-free; the check only covers your allergies.
   const none = allergies.length
     ? `None of your allergies (${allergenList(allergies)}) are in the usual recipe. Still ask.`
     : "Still ask what is in it.";
   return h("section", { class: "recipe" },
     h("h4", null, "Usually made with"),
-    ingredients.length ? h("p", null, ingredients.join(", ")) : null,
-    hidden.length ? h("p", null, h("span", { class: "recipe-hidden" }, "Often in the broth or sauce: "), hidden.join(", ")) : null,
-    hits ? null : h("p", { class: "note" }, icon(BookOpen, 18), none),
+    ingredients.length ? h("p", null, words(ingredients)) : null,
+    hidden.length ? h("p", null, h("span", { class: "recipe-hidden" }, "Often in the broth or sauce: "), words(hidden)) : null,
+    anyHit ? null : h("p", { class: "note" }, icon(BookOpen, 18), none),
   );
 }
 
@@ -202,8 +224,7 @@ export function detail(o: DetailOptions): HTMLElement {
     o.refining ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking the name…") : null,
     h("h4", null, "Why this verdict"),
     h("ul", { class: "reasons" }, r.reasons.length
-      ? distinctReasons(r).map((x) => h("li", null, icon(SOURCE_ICON[x.source], 20),
-          h("div", null, h("p", null, x.evidence), h("p", { class: "reason-src" }, sourceLabel(x.source, o.country)))))
+      ? distinctReasons(r).map((x) => reasonItem(x, o.country, o.explain.status === "done" ? o.explain.sources : []))
       : h("li", null, icon(BookOpen, 20), h("div", null,
           h("p", null, "Neither the menu text nor the dish list names any of your allergies for this dish. Recipes vary by kitchen, so still ask."),
           h("p", { class: "reason-src" }, "Menu text and dish list")))),
@@ -214,7 +235,7 @@ export function detail(o: DetailOptions): HTMLElement {
               ? h("p", { class: "note" }, icon(BookOpen, 18), "A note from another traveler. It can only add caution, never remove it.")
               : null,
             o.explain.updating ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking for a fresh recipe…") : null,
-            recipe(r, o.explain, o.allergies),
+            recipe(r, o.explain, o.allergies, o.hitsAllergy),
             o.explain.sources.length
               ? [h("h4", null, "Sources"), h("ul", { class: "sources" }, o.explain.sources.map((s) =>
                   h("li", null, linkable(s.url) ? h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.title) : s.title)))]
@@ -256,7 +277,7 @@ export function sentPanel(entries: readonly SentEntry[], route: Route, country: 
             h("strong", null, e.where === "onDevice" ? "Stayed on this device" : "Sent to Google"),
             h("span", { class: "caption" }, `${e.task}, ${time(e.at)}, took ${secs(e.ms)}`)),
           e.thumb ? h("figure", { class: "sent-photo" }, h("img", { src: e.thumb, alt: "", width: 96 }), h("figcaption", null, "Menu photo, no allergy data")) : null,
-          h("details", { class: "sent-text" }, h("summary", null, "Show the exact text"), h("pre", null, e.text)),
+          h("details", { class: "sent-text" }, h("summary", null, h("span", null, "Show the exact text"), icon(ChevronDown, 18)), h("pre", null, e.text)),
         ))),
   );
 }

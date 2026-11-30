@@ -35,6 +35,11 @@ export class MenuSession {
     this.recompute();
   }
 
+  /** True when an ingredient word names one of this profile's allergens. Local only, for highlighting. */
+  hitsAllergy(word: string): boolean {
+    return this.engine.allergensIn(word, this.profile).length > 0;
+  }
+
   static fromText(packId: PackID, text: string, profile: AllergyProfile): MenuSession {
     return new MenuSession(packId, splitLines(text), profile);
   }

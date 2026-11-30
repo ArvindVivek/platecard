@@ -300,8 +300,9 @@ footer { padding-top: 24px; padding-bottom: 48px; border-top: 1px solid var(--li
   --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.55);
   --lift: 0 1px 1px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.10);
   --lift-sm: 0 1px 1px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.05);
-  --wash-a: color-mix(in oklab, var(--indigo) 9%, transparent);
-  --wash-b: color-mix(in oklab, var(--ask) 10%, transparent);
+  /* Raised from 9/10% so the wash reads on wide light screens; text sits on 88% glass, so contrast holds. */
+  --wash-a: color-mix(in oklab, var(--indigo) 14%, transparent);
+  --wash-b: color-mix(in oklab, var(--ask) 14%, transparent);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -330,6 +331,9 @@ body::before {
 }
 h1, h2, h3, .results-title, .detail-name { letter-spacing: -0.02em; }
 .num, .tally-item .num, .sent-where .caption { font-variant-numeric: tabular-nums; }
+
+/* Steps scrolled into view land below the sticky glass bar, not under it. */
+html { scroll-padding-top: 84px; }
 
 /* Glass top bar */
 .top {
@@ -399,7 +403,21 @@ textarea { border-radius: 12px; background: var(--glass-solid); border-width: 1p
 .side.enter { animation: panel-in 300ms var(--spring) both; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
 .sent-lock, .note { border-radius: 12px; }
-.sent-text summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.sent-text summary {
+  cursor: pointer; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; gap: 6px;
+  list-style: none; color: var(--indigo); padding: 0 12px; margin-top: 6px; border-radius: 10px;
+  background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--glass-hi);
+  transition: filter var(--press) ease, transform 240ms var(--spring);
+}
+.sent-text summary::-webkit-details-marker { display: none; }
+.sent-text summary:hover { filter: brightness(1.04); transform: translateY(-1px); }
+.sent-text summary svg { transition: transform 240ms var(--spring); }
+.sent-text[open] summary svg { transform: rotate(180deg); }
+/* An ingredient that names one of your allergies: a soft accent pill, not an alarm. */
+.recipe mark.hit {
+  background: color-mix(in oklab, var(--ask) 22%, transparent); color: inherit; font-weight: 600;
+  padding: 1px 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ask) 45%, transparent);
+}
 .sent-text[open] pre { animation: panel-in 240ms var(--slide) both; }
 
 /* Glass sheets and dialogs, springing up. */
@@ -428,6 +446,6 @@ dialog::backdrop { background: rgba(12, 15, 34, 0.45); -webkit-backdrop-filter: 
   .rows.arrive > li, .sheet[open], .side.enter, .card-dialog[open], .badge.swap > *, .tally-item .num.tick,
   .rows.arrive .word, .enter .detail-word, .enter .suggested, .sent-text[open] pre { animation-name: fade !important; }
   .row-reason.checking .icon, .sk { animation: none !important; }
-  .row:hover, .tile:hover, .tally-item:hover, .choice:hover { transform: none !important; }
+  .row:hover, .tile:hover, .tally-item:hover, .choice:hover, .sent-text summary:hover { transform: none !important; }
   @keyframes fade { from { opacity: 0; } }
 }

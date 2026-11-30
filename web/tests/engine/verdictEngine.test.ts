@@ -378,6 +378,11 @@ describe("UpgradeOnlyMerge", () => {
     expect(m.reasons.find((x) => x.source === "modelContains")?.evidence).toMatch(/^AI-suggested match\. Usually made with /);
   });
 
+  it("allergensIn names the profile allergens one ingredient word holds", () => {
+    expect(ja_.allergensIn("egg yolk", profile)).toEqual(["egg"]);
+    expect(ja_.allergensIn("matcha", profile)).toEqual([]);
+  });
+
   it("testAllergenListJoinsWithoutOxfordComma", () => {
     expect(allergenList([])).toBe("");
     expect(allergenList(["egg"])).toBe("egg");
