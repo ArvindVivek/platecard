@@ -301,13 +301,16 @@ async function runExplain(r: LineResult): Promise<void> {
   const hitWords = hit ? [...hit.ingredients, ...hit.hidden] : [];
   if (hit) {
     session.applyRecipe(r.id, { ingredients: hitWords, englishName: "" });
-    explains.set(r.id, { status: "done", sources: hit.sources, searchHtml: null, fromDictionary: true, updating: true });
+    explains.set(r.id, { status: "done", sources: hit.sources, searchHtml: null, fromDictionary: true, updating: true, ingredients: hit.ingredients, hidden: hit.hidden });
     render();
   }
   try {
     const out = await explain(r.raw, session.pack.country, lang, s.settings);
     session.applyRecipe(r.id, { ingredients: mergeWords(hitWords, [...out.recipe.ingredients, ...out.recipe.hidden]), englishName: out.recipe.englishName });
-    explains.set(r.id, { status: "done", sources: mergeSources(out.sources, hit?.sources ?? []), searchHtml: out.searchHtml, fromDictionary: false });
+    explains.set(r.id, {
+      status: "done", sources: mergeSources(out.sources, hit?.sources ?? []), searchHtml: out.searchHtml, fromDictionary: false,
+      ingredients: mergeWords(hit?.ingredients ?? [], out.recipe.ingredients), hidden: mergeWords(hit?.hidden ?? [], out.recipe.hidden),
+    });
     // Notes are create-only, so writing over an existing one is always refused: save only on a miss.
     if (!hit && out.recipe.ingredients.length) void save(toEntry(r.raw, lang, out.recipe, out.sources, out.model));
   } catch (e) {
@@ -322,7 +325,7 @@ function detailFor(id: string): HTMLElement | null {
   const r = session?.rows.find((x) => x.id === id);
   if (!session || !r) return null;
   return detail({
-    row: r, lang: session.pack.lang, noneCopy: s.settings.verdictCopyNone, refining: session.refining.has(r.id),
+    row: r, lang: session.pack.lang, country: session.pack.country, noneCopy: s.settings.verdictCopyNone, refining: session.refining.has(r.id),
     explain: explainView(r.id),
     explainDisabled: explainUnavailableReason(inputs("text")),
     onExplain: () => void runExplain(r),

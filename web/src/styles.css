@@ -204,6 +204,8 @@ textarea {
 .reasons li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; }
 .reasons li .icon { margin-top: 3px; color: var(--ink2); }
 .reason-src { font-size: 0.875rem; color: var(--ink2); font-weight: 500; }
+.recipe { display: grid; gap: 6px; }
+.recipe-hidden { font-weight: 600; }
 .sources a { font-weight: 600; overflow-wrap: anywhere; }
 .explain { display: grid; gap: 8px; justify-items: start; }
 .explain .note { justify-self: stretch; }

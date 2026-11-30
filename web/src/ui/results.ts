@@ -50,17 +50,28 @@ export function topReason(r: LineResult): Reason | null {
   return r.reasons.find((x) => severity(x) === r.verdict) ?? r.reasons[0] ?? null;
 }
 
-const SOURCE: Record<ReasonSource, { icon: typeof BookOpen; label: string }> = {
-  menuText: { icon: ScanText, label: "Menu text" },
-  impliedTerm: { icon: ScanText, label: "Menu text" },
-  packContains: { icon: BookOpen, label: "Dish list" },
-  packOften: { icon: BookOpen, label: "Dish list" },
-  crossContact: { icon: BookOpen, label: "Traces" },
-  unknownDish: { icon: BookOpen, label: "Dish list" },
-  modelContains: { icon: CircleDashed, label: "AI guess, not confirmed" },
-  modelMatch: { icon: CircleDashed, label: "AI guess, not confirmed" },
-  cloudRecipe: { icon: CircleDashed, label: "Typical recipe, AI guess" },
+const SOURCE_ICON: Record<ReasonSource, typeof BookOpen> = {
+  menuText: ScanText, impliedTerm: ScanText,
+  packContains: BookOpen, packOften: BookOpen, crossContact: BookOpen, unknownDish: BookOpen,
+  modelContains: CircleDashed, modelMatch: CircleDashed, cloudRecipe: CircleDashed,
 };
+
+/** The caption under a reason, naming where it came from in words a newcomer understands. */
+export function sourceLabel(source: ReasonSource, country: string, recipeSources: readonly Source[]): string {
+  switch (source) {
+    case "menuText":
+    case "impliedTerm": return "Source: the menu text";
+    case "packContains":
+    case "packOften":
+    case "unknownDish": return `Source: Platecard's ${country} dish list`;
+    case "crossContact": return "Source: your severe-allergy setting";
+    case "modelContains":
+    case "modelMatch": return "AI guess, not confirmed";
+    case "cloudRecipe":
+      return recipeSources.length > 0 && recipeSources.every((s) => linkable(s.url))
+        ? "From the dish's Wikipedia page" : "From the usual recipe, an AI summary";
+  }
+}
 
 export function row(r: LineResult, lang: string, noneCopy: string, refining: boolean, selected: boolean, onOpen: () => void): HTMLLIElement {
   const reason = topReason(r);
@@ -100,11 +111,17 @@ export interface ExplainView {
   fromDictionary: boolean;
   /** A saved recipe is on screen and a fresh one is still on its way. */
   updating?: boolean;
+  /** The usual ingredients Explain found, in English. */
+  ingredients?: readonly string[];
+  /** Ingredients a diner cannot see, such as broths and sauces. */
+  hidden?: readonly string[];
 }
 
 export interface DetailOptions {
   row: LineResult;
   lang: string;
+  /** The pack's country, for "Platecard's Japan dish list". */
+  country: string;
   noneCopy: string;
   refining: boolean;
   explain: ExplainView;
@@ -123,6 +140,21 @@ export function linkable(url: string): boolean {
   }
 }
 
+/** What Explain found: the usual ingredients, hidden ones marked, and whether any hit your allergies
+ * (those hits are already reason lines above, from `mergeRecipe`). */
+export function recipe(r: LineResult, x: ExplainView): Child {
+  const ingredients = x.ingredients ?? [];
+  const hidden = (x.hidden ?? []).filter((w) => !ingredients.includes(w));
+  if (ingredients.length === 0 && hidden.length === 0) return null;
+  const hits = r.reasons.some((y) => y.source === "cloudRecipe");
+  return h("section", { class: "recipe" },
+    h("h4", null, "Usually made with"),
+    ingredients.length ? h("p", null, ingredients.join(", ")) : null,
+    hidden.length ? h("p", null, h("span", { class: "recipe-hidden" }, "Often in the broth or sauce: "), hidden.join(", ")) : null,
+    hits ? null : h("p", { class: "note" }, icon(BookOpen, 18), "No listed allergens found in the usual recipe. Still ask."),
+  );
+}
+
 export function detail(o: DetailOptions): HTMLElement {
   const r = o.row;
   const canExplain = r.dish === null;
@@ -138,15 +170,13 @@ export function detail(o: DetailOptions): HTMLElement {
       h("div", null,
         h("p", { class: `detail-word word-${r.verdict}` }, verdictTitle(r.verdict, o.noneCopy)),
         h("h3", { class: "detail-name", lang: o.lang }, r.raw),
-        r.gloss ? h("p", { class: "detail-gloss" }, r.gloss, r.glossIsSuggested ? h("span", { class: "suggested" }, "suggested") : null) : null,
+        r.gloss ? h("p", { class: "detail-gloss" }, r.gloss, r.glossIsSuggested ? h("span", { class: "suggested" }, "AI-suggested name") : null) : null,
       )),
     o.refining ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking the name…") : null,
     h("h4", null, "Why this verdict"),
     h("ul", { class: "reasons" }, r.reasons.length
-      ? r.reasons.map((x) => {
-          const s = SOURCE[x.source];
-          return h("li", null, icon(s.icon, 20), h("div", null, h("p", null, x.evidence), h("p", { class: "reason-src" }, s.label)));
-        })
+      ? r.reasons.map((x) => h("li", null, icon(SOURCE_ICON[x.source], 20),
+          h("div", null, h("p", null, x.evidence), h("p", { class: "reason-src" }, sourceLabel(x.source, o.country, o.explain.sources)))))
       : h("li", null, icon(BookOpen, 20), h("div", null,
           h("p", null, "Neither the menu text nor the dish list names any of your allergies for this dish. Recipes vary by kitchen, so still ask."),
           h("p", { class: "reason-src" }, "Menu text and dish list")))),
@@ -157,6 +187,7 @@ export function detail(o: DetailOptions): HTMLElement {
               ? h("p", { class: "note" }, icon(BookOpen, 18), "A note from another traveler. It can only add caution, never remove it.")
               : null,
             o.explain.updating ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking for a fresh recipe…") : null,
+            recipe(r, o.explain),
             o.explain.sources.length
               ? [h("h4", null, "Sources"), h("ul", { class: "sources" }, o.explain.sources.map((s) =>
                   h("li", null, linkable(s.url) ? h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.title) : s.title)))]
