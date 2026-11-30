@@ -42,4 +42,24 @@ final class LiveCloudTests: XCTestCase {
         let note = await router.communityNote(dishName: dish, lang: lang)
         XCTAssertEqual(note?.isCommunityNote, true, "the saved note is shown at once, labeled")
     }
+
+    /// The six demo-menu lines the app sends to the cloud, checked against the recorded run.
+    func testCloudMatchesTheSixDemoLines() async throws {
+        try XCTSkipUnless(live, "set PLATECARD_LIVE=1 to call the real cloud")
+        try XCTSkipUnless(FirebaseBoot.isConfigured, "needs the real GoogleService-Info.plist")
+        let router = HybridRouter(log: InferenceLog())
+        router.settings = await FirebaseBoot.fetchSettings()
+        if let model = ProcessInfo.processInfo.environment["PLATECARD_LIVE_MODEL"] { router.settings.cloudModelName = model }
+        router.settings.onDeviceEnabled = false
+        let expected = try TestData.recordedMatches("app-match-demo-menu-cloud-gemini-4-hydrogen.json").items
+        let engine = TestData.jaEngine
+        let items = expected.map { MatchPrompt.Item(line: $0.line, candidates: engine.matcher.candidates(for: $0.line).map(\.dish)) }
+        let start = Date()
+        let result = await router.matchChunk(items)
+        let out = try XCTUnwrap(result, "the cloud match returned nothing")
+        print("[Platecard] live match on \(router.settings.cloudModelName) in \(Int(Date().timeIntervalSince(start) * 1000)) ms: "
+              + out.matches.map { "\($0.dishId)/\($0.englishName)" }.joined(separator: ", "))
+        XCTAssertEqual(out.route, .cloud)
+        XCTAssertEqual(out.matches.map(\.dishId), expected.map(\.dishId))
+    }
 }

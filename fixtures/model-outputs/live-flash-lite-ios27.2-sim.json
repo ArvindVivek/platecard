@@ -1,0 +1,33 @@
+{
+  "recorded": "2026-11-29",
+  "how": "Tests/LiveCloudTests.swift on KL-iPhone (iOS 27.2 simulator), PLATECARD_LIVE_MODEL=gemini-3.5-flash-lite, App Check debug provider (Firestore App Check enforced), explain_tool=url_context",
+  "match": {
+    "note": "The six demo-menu lines, same dish ids as the recorded gemini-4-hydrogen run (6/6).",
+    "ms": 1806,
+    "items": [
+      { "line": "茶わんむし", "dishId": "chawanmushi", "englishName": "Savory steamed egg custard" },
+      { "line": "濃厚とんこつらぁめん", "dishId": "tonkotsu-ramen", "englishName": "Rich pork bone ramen" },
+      { "line": "季節の天ぷら盛り", "dishId": "tempura-moriawase", "englishName": "Assorted seasonal tempura" },
+      { "line": "だし巻き玉子", "dishId": "tamagoyaki", "englishName": "Japanese rolled omelet" },
+      { "line": "かき玉汁", "dishId": "unknown", "englishName": "Beaten egg soup" },
+      { "line": "季節の炊き合わせ", "dishId": "unknown", "englishName": "Assorted simmered vegetables" }
+    ]
+  },
+  "explains": [
+    {
+      "dish": "Gazpacho andaluz", "englishName": "andalusian gazpacho", "ms": 6433, "thinking": "minimal",
+      "ingredients": ["tomatoes", "cucumbers", "green peppers", "garlic", "bread"],
+      "hidden": ["olive oil", "wine vinegar", "water", "salt"],
+      "sources": [{ "title": "Gazpacho andaluz (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Gazpacho_andaluz" }],
+      "dictionary": "saved, then read back from the server"
+    },
+    {
+      "dish": "Pulpo a la gallega", "englishName": "galician octopus", "ms": 3934, "thinking": "minimal",
+      "ingredients": ["octopus", "potato"],
+      "hidden": ["olive oil", "coarse salt", "smoked paprika"],
+      "sources": [],
+      "note": "No page was retrieved, so no sources are shown and none are claimed.",
+      "dictionary": "saved, then read back from the server"
+    }
+  ]
+}

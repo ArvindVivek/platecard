@@ -4,10 +4,11 @@ import Foundation
 /// these defaults when Firebase is not configured.
 struct RemoteSettings: Equatable, Sendable {
     /// Billing-free Spark text model (docs/research.md, "Spark text models").
-    var cloudModelName = "gemini-3.5-flash"
+    var cloudModelName = "gemini-3.5-flash-lite"
     /// Tried once when the main model answers 429 (daily free quota spent) or 5xx. gemini-4-hydrogen
-    /// ran out of its free daily quota on 2026-11-29 while both flash models still answered 200.
-    var cloudModelFallback = "gemini-3.5-flash-lite"
+    /// ran out of its free daily quota on 2026-11-29. flash-lite leads because the same URL context
+    /// Explain took 3.3 s on it against 70 s on gemini-3.5-flash (measured 2026-11-29).
+    var cloudModelFallback = "gemini-3.5-flash"
     var onDeviceEnabled = true
     var cloudExplainEnabled = true
     var chunkLines = MatchPrompt.defaultChunk
