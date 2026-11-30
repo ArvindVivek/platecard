@@ -1,7 +1,8 @@
 // Results pieces: rows, tally, route badge, dish detail, and "What was sent".
 import { BookOpen, ChevronRight, CircleDashed, Cloud, Cpu, IdCard, Lock, ScanText, Send, SpellCheck, WifiOff, Sparkles } from "lucide";
-import { distinctReasons, verdictTitle, Verdict, VERDICTS, type LineResult, type Reason, type ReasonSource, type Route } from "../engine/models";
-import { severity } from "../engine/verdictEngine";
+import { distinctReasons, verdictTitle, type AllergenID, Verdict, VERDICTS, type LineResult, type Reason, type ReasonSource, type Route } from "../engine/models";
+import { allergenList, severity } from "../engine/verdictEngine";
+import { fold } from "../engine/normalizer";
 import type { Source } from "../ai/hybrid";
 import { isAllowedSource } from "../ai/requests";
 import type { SentEntry } from "../ai/sentLog";
@@ -122,6 +123,8 @@ export interface DetailOptions {
   /** The pack's country, for "Platecard's Japan dish list". */
   country: string;
   noneCopy: string;
+  /** The profile's allergens, named in the recipe note; shown locally only. */
+  allergies: readonly AllergenID[];
   refining: boolean;
   explain: ExplainView;
   explainDisabled: string | null;
@@ -140,17 +143,25 @@ export function linkable(url: string): boolean {
 }
 
 /** What Explain found: the usual ingredients, hidden ones marked, and whether any hit your allergies
- * (those hits are already reason lines above, from `mergeRecipe`). */
-export function recipe(r: LineResult, x: ExplainView): Child {
-  const ingredients = x.ingredients ?? [];
-  const hidden = (x.hidden ?? []).filter((w) => !ingredients.includes(w));
+ * (those hits are already reason lines above, from `mergeRecipe`). `allergies` names the profile;
+ * it is rendered here only and never goes into a prompt. */
+export function recipe(r: LineResult, x: ExplainView, allergies: readonly AllergenID[]): Child {
+  // The dish's own name ("edamame" in the edamame recipe) and water tell the reader nothing.
+  const names = new Set([r.raw, r.gloss, r.dish?.en, ...(r.dish?.names ?? [])].filter((n): n is string => !!n).map(fold));
+  const keep = (w: string) => { const f = fold(w); return f !== "water" && !names.has(f); };
+  const ingredients = (x.ingredients ?? []).filter(keep);
+  const hidden = (x.hidden ?? []).filter((w) => keep(w) && !ingredients.includes(w));
   if (ingredients.length === 0 && hidden.length === 0) return null;
   const hits = r.reasons.some((y) => y.source === "cloudRecipe");
+  // "No listed allergens" next to "soybeans" read as soy-free; the check only covers your allergies.
+  const none = allergies.length
+    ? `None of your allergies (${allergenList(allergies)}) are in the usual recipe. Still ask.`
+    : "Still ask what is in it.";
   return h("section", { class: "recipe" },
     h("h4", null, "Usually made with"),
     ingredients.length ? h("p", null, ingredients.join(", ")) : null,
     hidden.length ? h("p", null, h("span", { class: "recipe-hidden" }, "Often in the broth or sauce: "), hidden.join(", ")) : null,
-    hits ? null : h("p", { class: "note" }, icon(BookOpen, 18), "No listed allergens found in the usual recipe. Still ask."),
+    hits ? null : h("p", { class: "note" }, icon(BookOpen, 18), none),
   );
 }
 
@@ -186,7 +197,7 @@ export function detail(o: DetailOptions): HTMLElement {
               ? h("p", { class: "note" }, icon(BookOpen, 18), "A note from another traveler. It can only add caution, never remove it.")
               : null,
             o.explain.updating ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking for a fresh recipe…") : null,
-            recipe(r, o.explain),
+            recipe(r, o.explain, o.allergies),
             o.explain.sources.length
               ? [h("h4", null, "Sources"), h("ul", { class: "sources" }, o.explain.sources.map((s) =>
                   h("li", null, linkable(s.url) ? h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.title) : s.title)))]

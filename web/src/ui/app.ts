@@ -329,7 +329,7 @@ function detailFor(id: string): HTMLElement | null {
   const r = session?.rows.find((x) => x.id === id);
   if (!session || !r) return null;
   return detail({
-    row: r, lang: session.pack.lang, country: session.pack.country, noneCopy: s.settings.verdictCopyNone, refining: session.refining.has(r.id),
+    row: r, lang: session.pack.lang, country: session.pack.country, noneCopy: s.settings.verdictCopyNone, allergies: session.profile.allergens, refining: session.refining.has(r.id),
     explain: explainView(r.id),
     explainDisabled: explainUnavailableReason(inputs("text")),
     onExplain: () => void runExplain(r),

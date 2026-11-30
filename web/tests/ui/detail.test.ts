@@ -4,6 +4,7 @@ import { Verdict, type LineResult, type Reason } from "../../src/engine/models";
 import { recipe, sentPanel, sourceLabel, type ExplainView } from "../../src/ui/results";
 import type { SentEntry } from "../../src/ai/sentLog";
 
+const MINE = ["egg"] as const;
 const WIKI = [{ title: "Takoyaki (Wikipedia)", url: "https://en.wikipedia.org/wiki/Takoyaki" }];
 const line = (reasons: Reason[]): LineResult => ({
   id: "1", raw: "たこ焼き", gloss: null, glossIsSuggested: false, dish: null, verdict: Verdict.ask, reasons, route: "cloud",
@@ -45,22 +46,31 @@ describe("What the AI saw", () => {
 
 describe("Usually made with", () => {
   it("lists the ingredients and marks the hidden ones", () => {
-    const t = text(recipe(line([]), view({ ingredients: ["flour", "octopus"], hidden: ["dashi"] })));
+    const t = text(recipe(line([]), view({ ingredients: ["flour", "octopus"], hidden: ["dashi"] }), MINE));
     expect(t).toContain("Usually made with");
     expect(t).toContain("flour, octopus");
     expect(t).toContain("Often in the broth or sauce: dashi");
   });
 
-  it("says so plainly when no listed allergen is in the recipe", () => {
-    expect(text(recipe(line([]), view({ ingredients: ["rice"] })))).toContain("No listed allergens found in the usual recipe. Still ask.");
+  it("names only your allergies when none is in the recipe, so soybeans never read as soy-free", () => {
+    const t = text(recipe(line([]), view({ ingredients: ["soybeans", "salt"] }), ["egg", "crustacean"]));
+    expect(t).toContain("None of your allergies (egg and shellfish) are in the usual recipe. Still ask.");
+    expect(t).not.toContain("No listed allergens");
+  });
+
+  it("drops the dish's own name and water from the ingredients", () => {
+    const edamame: LineResult = { ...line([]), raw: "枝豆", gloss: "Edamame" };
+    const t = text(recipe(edamame, view({ ingredients: ["soybeans", "salt", "edamame", "Water", "枝豆"] }), MINE));
+    expect(t).toContain("soybeans, salt");
+    expect(t).not.toMatch(/edamame|water|枝豆/i);
   });
 
   it("drops that line when a recipe word hit an allergen (the hit is its own reason above)", () => {
     const hit: Reason = { allergen: "egg", source: "cloudRecipe", evidence: "Usually made with egg, per Wikipedia." };
-    expect(text(recipe(line([hit]), view({ ingredients: ["egg", "flour"] })))).not.toContain("No listed allergens");
+    expect(text(recipe(line([hit]), view({ ingredients: ["egg", "flour"] }), MINE))).not.toContain("None of your allergies");
   });
 
   it("shows nothing before Explain found any words", () => {
-    expect(recipe(line([]), view({}))).toBeNull();
+    expect(recipe(line([]), view({}), MINE)).toBeNull();
   });
 });
