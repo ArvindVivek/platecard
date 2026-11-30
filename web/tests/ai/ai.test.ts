@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { InferenceMode } from "firebase/ai";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SETTINGS, fromRaw } from "../../src/engine/remoteSettings";
-import { inferenceMode } from "../../src/ai/hybrid";
+import { inferenceMode, isRetryableModelError } from "../../src/ai/hybrid";
 import { fitLongEdge } from "../../src/ai/image";
 import { dishKey, mergeSources, mergeWords, parseEntry, sha256hex, toEntry } from "../../src/ai/dictionary";
 import { explainPayload, isAllowedSource, pageTitle, parseMatch, parseRead, parseRecipe, wikipediaUrls } from "../../src/ai/requests";
@@ -125,6 +125,22 @@ describe("explain tool (Remote Config explain_tool)", () => {
     expect(fromRaw(get("google_search")).explainTool).toBe("google_search");
     expect(fromRaw(get("bing")).explainTool).toBe("url_context");
     expect(fromRaw(get("")).explainTool).toBe("url_context");
+  });
+});
+
+describe("cloud model fallback (Remote Config cloud_model_fallback)", () => {
+  it("retries only on quota and server errors, the same list as iOS", () => {
+    for (const m of ["[429 Too Many Requests] RESOURCE_EXHAUSTED", "[503 ] UNAVAILABLE", "500 INTERNAL", "502", "504 DEADLINE_EXCEEDED"]) {
+      expect(isRetryableModelError(new Error(m))).toBe(true);
+    }
+    for (const m of ["[400 Bad Request] INVALID_ARGUMENT", "[403 ] PERMISSION_DENIED", "timed out after 180000 ms", "Firebase is not configured"]) {
+      expect(isRetryableModelError(new Error(m))).toBe(false);
+    }
+  });
+  it("a blank remote value keeps the default fallback", () => {
+    const get = (v: string) => (k: string) => ({ asString: () => (k === "cloud_model_fallback" ? v : ""), asBoolean: () => true, asNumber: () => 8 });
+    expect(fromRaw(get("  ")).cloudModelFallback).toBe("gemini-3.5-flash-lite");
+    expect(fromRaw(get(" gemini-x ")).cloudModelFallback).toBe("gemini-x");
   });
 });
 

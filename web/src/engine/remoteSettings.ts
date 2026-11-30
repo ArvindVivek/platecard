@@ -11,6 +11,10 @@ export type ExplainTool = "url_context" | "google_search";
 export interface RemoteSettings {
   /** Billing-free Spark text model (docs/research.md, "Spark text models"). */
   cloudModelName: string;
+  /** Tried once when the main model answers 429 (daily free quota spent) or 5xx. Each model has
+   * its own free daily quota: gemini-4-hydrogen ran out on 2026-11-29 while both flash models
+   * still answered. Mirrors iOS `cloudModelFallback`. */
+  cloudModelFallback: string;
   onDeviceEnabled: boolean;
   cloudExplainEnabled: boolean;
   chunkLines: number;
@@ -22,7 +26,8 @@ export interface RemoteSettings {
 }
 
 export const DEFAULT_SETTINGS: RemoteSettings = {
-  cloudModelName: "gemini-4-hydrogen",
+  cloudModelName: "gemini-3.5-flash",
+  cloudModelFallback: "gemini-3.5-flash-lite",
   onDeviceEnabled: true,
   cloudExplainEnabled: true,
   chunkLines: DEFAULT_CHUNK,
@@ -34,6 +39,7 @@ export const DEFAULT_SETTINGS: RemoteSettings = {
 
 export const KEYS = {
   cloudModelName: "cloud_model_name",
+  cloudModelFallback: "cloud_model_fallback",
   onDeviceEnabled: "on_device_enabled",
   cloudExplainEnabled: "cloud_explain_enabled",
   chunkLines: "chunk_lines",
@@ -68,6 +74,7 @@ export function fromRaw(get: (key: string) => { asString(): string; asBoolean():
   const model = get(KEYS.cloudModelName).asString().trim();
   return {
     cloudModelName: model.length > 0 ? model : DEFAULT_SETTINGS.cloudModelName,
+    cloudModelFallback: get(KEYS.cloudModelFallback).asString().trim() || DEFAULT_SETTINGS.cloudModelFallback,
     onDeviceEnabled: get(KEYS.onDeviceEnabled).asBoolean(),
     cloudExplainEnabled: get(KEYS.cloudExplainEnabled).asBoolean(),
     chunkLines: clampChunk(get(KEYS.chunkLines).asNumber()),

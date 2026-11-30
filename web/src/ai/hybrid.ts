@@ -63,7 +63,7 @@ function ai() {
   return getAI(app, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: true });
 }
 
-function model(task: Task, mode: InferenceMode, s: RemoteSettings): GenerativeModel {
+function model(task: Task, mode: InferenceMode, s: RemoteSettings, cloudModel: string): GenerativeModel {
   const instructions = task === "read" ? READ_INSTRUCTIONS : MATCH_INSTRUCTIONS;
   const schema = task === "read" ? READ_SCHEMA : MATCH_SCHEMA;
   const params: HybridParams = {
@@ -77,7 +77,7 @@ function model(task: Task, mode: InferenceMode, s: RemoteSettings): GenerativeMo
       promptOptions: { responseConstraint: schema },
     },
     inCloudParams: {
-      model: s.cloudModelName,
+      model: cloudModel,
       systemInstruction: instructions,
       generationConfig: { responseMimeType: "application/json", responseJsonSchema: schema as unknown as Record<string, unknown>, temperature: 0 },
     },
@@ -99,22 +99,47 @@ async function run<T>(
   // prefer the device when Chrome says the model is ready right now.
   if (mode === InferenceMode.PREFER_ON_DEVICE && (await onDeviceStatus(task)) !== "available") mode = InferenceMode.ONLY_IN_CLOUD;
   const label = task === "read" ? "Read the menu photo" : "Match dish names";
-  const attempt = async (m: InferenceMode): Promise<Answer<T>> => {
+  const attempt = async (m: InferenceMode, cloudModel = s.cloudModelName): Promise<Answer<T>> => {
     const started = performance.now();
     const guessOnDevice = m !== InferenceMode.ONLY_IN_CLOUD;
-    const res = await withTimeout(model(task, m, s).generateContent(parts), guessOnDevice ? TIMEOUT_MS.onDevice[task] : TIMEOUT_MS.cloud);
+    const res = await withTimeout(model(task, m, s, cloudModel).generateContent(parts), guessOnDevice ? TIMEOUT_MS.onDevice[task] : TIMEOUT_MS.cloud);
     const ms = Math.round(performance.now() - started);
     const where = whereOf(res.response.inferenceSource);
     record({ task: label, where, ms, text: logText, thumb });
     console.info(`[platecard] ${task} ${where} ${ms} ms`);
     return { value: parse(res.response.text()), where, ms };
   };
+  const primary = async (): Promise<Answer<T>> => {
+    try {
+      return await attempt(mode);
+    } catch (e) {
+      if (mode !== InferenceMode.PREFER_ON_DEVICE) throw e;
+      console.info(`[platecard] ${task} on-device attempt failed; retrying in the cloud`, e);
+      return attempt(InferenceMode.ONLY_IN_CLOUD);
+    }
+  };
+  return onFallbackModel(s, primary, (fallback) => attempt(InferenceMode.ONLY_IN_CLOUD, fallback));
+}
+
+/** Worth one retry on another model: quota spent (429) or a server-side failure (5xx). Same list as
+ * iOS `GroundedExplain.isRetryableModelError`. */
+export function isRetryableModelError(e: unknown): boolean {
+  const s = String(e instanceof Error ? e.message : e);
+  return ["RESOURCE_EXHAUSTED", "429", "UNAVAILABLE", "INTERNAL", "DEADLINE_EXCEEDED", "500", "502", "503", "504"].some((k) => s.includes(k));
+}
+
+const isQuotaError = (e: unknown): boolean => /RESOURCE_EXHAUSTED|429/.test(String(e instanceof Error ? e.message : e));
+
+/** Runs `first`; on a 429 or 5xx, runs `retry` once on `cloud_model_fallback`. Each model has its
+ * own free daily quota, so the fallback still answers after the main model has spent its 20. */
+async function onFallbackModel<T>(s: RemoteSettings, first: () => Promise<T>, retry: (model: string) => Promise<T>): Promise<T> {
   try {
-    return await attempt(mode);
+    return await first();
   } catch (e) {
-    if (mode !== InferenceMode.PREFER_ON_DEVICE) throw e;
-    console.info(`[platecard] ${task} on-device attempt failed; retrying in the cloud`, e);
-    return attempt(InferenceMode.ONLY_IN_CLOUD);
+    const fallback = s.cloudModelFallback;
+    if (!isRetryableModelError(e) || !fallback || fallback === s.cloudModelName) throw e;
+    console.info(`[platecard] ${s.cloudModelName} refused; retrying on ${fallback}`, e);
+    return retry(fallback);
   }
 }
 
@@ -153,13 +178,13 @@ function allowlisted(pairs: Array<{ title: string; url: string }>): Source[] {
 
 const TOOL_LABEL: Record<ExplainTool, string> = { url_context: "Read web pages (Wikipedia)", google_search: "Google Search" };
 
-async function explainCall(dishName: string, country: string, lang: string, s: RemoteSettings, tool: ExplainTool | null): Promise<Explained> {
+async function explainCall(dishName: string, country: string, lang: string, modelName: string, tool: ExplainTool | null): Promise<Explained> {
   const urls = tool === "url_context" ? wikipediaUrls(dishName, lang) : [];
   const text = explainPayload(dishName, country, urls);
   const m = getGenerativeModel(ai(), {
     mode: InferenceMode.ONLY_IN_CLOUD,
     inCloudParams: {
-      model: s.cloudModelName,
+      model: modelName,
       systemInstruction: EXPLAIN_INSTRUCTIONS,
       ...(tool ? { tools: [tool === "url_context" ? { urlContext: {} } : { googleSearch: {} }] } : {}),
       generationConfig: { temperature: 0 },
@@ -181,20 +206,28 @@ async function explainCall(dishName: string, country: string, lang: string, s: R
     sources,
     searchHtml: tool === "google_search" ? meta?.searchEntryPoint?.renderedContent ?? null : null,
     ms,
-    model: s.cloudModelName,
+    model: modelName,
   };
 }
 
 /** Cloud only (the small on-device model invents recipes), with the tool Remote Config
  * `explain_tool` picks. Tool calls cannot also force a JSON schema, so the reply is JSON in text and
- * parsed leniently. If the tool call is refused (say its free-tier quota is spent), it retries once
- * without a tool so the traveler still gets a typical recipe, with no sources. `lang` is the pack id. */
-export async function explain(dishName: string, country: string, lang: string, s: RemoteSettings): Promise<Explained> {
-  try {
-    return await explainCall(dishName, country, lang, s, s.explainTool);
-  } catch (e) {
-    if (e instanceof Error && e.message.startsWith("timed out")) throw e;
-    console.info(`[platecard] explain with ${s.explainTool} refused; retrying without a tool`, e);
-    return explainCall(dishName, country, lang, s, null);
-  }
+ * parsed leniently. Same order as iOS `GroundedExplain.run`: on a 429 or 5xx, one retry on
+ * `cloud_model_fallback`; if that refuses `google_search` (no free-tier quota), one more without a
+ * tool so the traveler still gets a typical recipe, with no sources. `lang` is the pack id. */
+export function explain(dishName: string, country: string, lang: string, s: RemoteSettings): Promise<Explained> {
+  const tool = s.explainTool;
+  return onFallbackModel(
+    s,
+    () => explainCall(dishName, country, lang, s.cloudModelName, tool),
+    async (fallback) => {
+      try {
+        return await explainCall(dishName, country, lang, fallback, tool);
+      } catch (e) {
+        if (tool !== "google_search" || !isQuotaError(e)) throw e;
+        console.info(`[platecard] google_search refused on ${fallback}; retrying without a tool`, e);
+        return explainCall(dishName, country, lang, fallback, null);
+      }
+    },
+  );
 }

@@ -134,7 +134,8 @@ describe("Copy", () => {
     const d = DEFAULT_SETTINGS;
     expect(d.verdictCopyNone.toLowerCase().includes("safe")).toBe(false);
     expect(d.verdictCopyNone.toLowerCase().includes("ask")).toBe(true);
-    expect(d.cloudModelName).toBe("gemini-4-hydrogen");
+    expect(d.cloudModelName).toBe("gemini-3.5-flash");
+    expect(d.cloudModelFallback).toBe("gemini-3.5-flash-lite");
     expect(d.chunkLines).toBe(DEFAULT_CHUNK);
   });
 
