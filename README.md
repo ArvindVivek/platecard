@@ -58,6 +58,7 @@ SDK note: in Firebase iOS SDK 13.x the `HybridModel` API was removed. Routing is
 - **Reasons shown.** Each AVOID or ASK names why. Text that came from a model is labeled "suggested".
 - **Privacy.** The menu photo stays on the phone. The allergy profile is never sent. The "What was sent" sheet shows the exact text of every cloud call.
 - **Works without AI.** On phones without Apple Intelligence and when offline, the rules still give verdicts and the staff card.
+- **Shared notes only add caution.** A dish another traveler looked up is shown at once, labeled "Saved by another traveler", but a fresh lookup still runs and the two are merged so every caution is kept. Saved notes are checked on read (types, size, Wikipedia-only links) and anything malformed is ignored. Production design: a Cloud Function writer with admin credentials. Spark has no Functions, so App Check enforcement plus strict rules stand in.
 - **Not medical advice.** Platecard helps you ask better questions. Always confirm with the restaurant.
 
 ## Setup
