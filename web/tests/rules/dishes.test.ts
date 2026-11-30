@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
-import { doc, getDoc, serverTimestamp, setDoc, deleteDoc, updateDoc, Timestamp } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, serverTimestamp, setDoc, deleteDoc, updateDoc, Timestamp } from "firebase/firestore";
 import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
 import { fold } from "../../src/engine/normalizer";
 
@@ -67,6 +67,24 @@ describe("dishes", () => {
     await assertFails(setDoc(doc(db, "dishes", id), dish({ verdict: "avoid" })));
   });
 
+  it("checks every list item, not just the count", async () => {
+    const db = env.authenticatedContext("traveler").firestore();
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ ingredients: ["chicken", 42] })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ ingredients: ["chicken", ""] })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ hidden: ["x".repeat(61)] })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ hidden: [{ a: 1 }] })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: [{ title: "a", url: "https://en.wikipedia.org/wiki/A" }, "x"] })));
+    await assertSucceeds(setDoc(doc(db, "dishes", id), dish({ hidden: ["x".repeat(60)] })));
+  });
+
+  it("refuses listing the collection and anything outside it", async () => {
+    const db = env.authenticatedContext("traveler").firestore();
+    await assertSucceeds(setDoc(doc(db, "dishes", id), dish()));
+    await assertFails(getDocs(collection(db, "dishes")));
+    await assertFails(setDoc(doc(db, "profiles", "traveler"), { allergens: ["peanut"] }));
+    await assertFails(getDoc(doc(db, "profiles", "traveler")));
+  });
+
   it("allows only Wikipedia source links", async () => {
     const db = env.authenticatedContext("traveler").firestore();
     await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: [{ title: "a", url: "https://example.com/karaage" }] })));
@@ -94,6 +112,6 @@ describe("dishes", () => {
     await assertFails(setDoc(doc(db, "dishes", id), dish({ platform: "android" })));
     await assertFails(setDoc(doc(db, "dishes", id), dish({ createdAt: Timestamp.fromMillis(0) })));
     await assertFails(setDoc(doc(db, "dishes", id), dish({ ingredients: [] })));
-    await assertSucceeds(setDoc(doc(db, "dishes", id), dish({ ingredients: many(20), hidden: many(10), platform: "ios" })));
+    await assertSucceeds(setDoc(doc(db, "dishes", id), dish({ ingredients: many(20).map((w) => w.padEnd(60, "x")), hidden: many(10).map((w) => w.padEnd(60, "x")), sources: Array.from({ length: 5 }, (_, i) => ({ title: "t".repeat(200), url: `https://ja.wikipedia.org/wiki/${i}` })), platform: "ios" })));
   });
 });

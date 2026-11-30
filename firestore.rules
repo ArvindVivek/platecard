@@ -1,52 +1,97 @@
 rules_version = '2';
 
-// Contract B: the shared dish dictionary. Signed-in (anonymous) travelers can read recipes and add
-// a new one. Nothing can be changed or deleted, and nothing about a person (allergy profile,
-// verdict) has a field to live in.
+// Contract B: the shared dish dictionary. Written with the firestore-rules-creation skill and
+// audited with firebase-security-rules-auditor (docs/rules-audit.md).
+//
+// Data model, one collection:
+//   dishes/{lang}_{sha256hex(fold(name))}
+//     name:        string, 1..200          the dish name as printed on the menu
+//     lang:        'ja' | 'es'             the pack; must match the id prefix
+//     ingredients: list<string>, 1..20     each 1..60 chars, lowercase English words
+//     hidden:      list<string>, 0..10     each 1..60 chars (broths, batters, sauces, oils)
+//     sources:     list<{title, url}>, 0..5  title 0..200, url a Wikipedia page, <= 500 chars
+//     model:       string, 0..100          the cloud model that wrote it
+//     platform:    'web' | 'ios'
+//     uid:         string                  the anonymous writer; must be the caller
+//     createdAt:   timestamp               server time of the write
+//
+// Assumptions: every traveler signs in anonymously; clients only ever `get` one doc by id
+// (never a query), so `list` is refused; a doc is immutable once written. Nothing about a person
+// (allergy profile, verdict) has a field to live in. Clients treat a doc as advisory: it can only
+// add caution, never remove it, and is checked again on read.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Rules cannot loop, so list items are not type-checked one by one; the count caps and the
-    // 1 MiB document limit bound what a client can store.
-    function stringList(xs, maxCount) {
-      return xs is list && xs.size() <= maxCount;
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(d) {
+      return d.uid == request.auth.uid;
+    }
+
+    // Rules cannot loop, so each list position is checked one by one up to the cap. A single
+    // `matches` keeps a full 20 + 10 list under the 1000-expressions-per-request limit; on a
+    // non-string it errors, and an error denies the write.
+    function wordAt(xs, i) {
+      return xs.size() <= i || xs[i].matches('.{1,60}');
+    }
+
+    function isValidHidden(xs) {
+      return xs is list && xs.size() <= 10
+        && wordAt(xs, 0) && wordAt(xs, 1) && wordAt(xs, 2) && wordAt(xs, 3) && wordAt(xs, 4)
+        && wordAt(xs, 5) && wordAt(xs, 6) && wordAt(xs, 7) && wordAt(xs, 8) && wordAt(xs, 9);
+    }
+
+    function isValidIngredients(xs) {
+      return xs is list && xs.size() > 0 && xs.size() <= 20
+        && wordAt(xs, 0) && wordAt(xs, 1) && wordAt(xs, 2) && wordAt(xs, 3) && wordAt(xs, 4)
+        && wordAt(xs, 5) && wordAt(xs, 6) && wordAt(xs, 7) && wordAt(xs, 8) && wordAt(xs, 9)
+        && wordAt(xs, 10) && wordAt(xs, 11) && wordAt(xs, 12) && wordAt(xs, 13) && wordAt(xs, 14)
+        && wordAt(xs, 15) && wordAt(xs, 16) && wordAt(xs, 17) && wordAt(xs, 18) && wordAt(xs, 19);
     }
 
     // Only Wikipedia pages, the ones the url_context Explain reads (same pattern as the clients).
-    function validSource(s) {
+    function isValidSource(s) {
       return s is map && s.keys().hasOnly(['title', 'url']) && s.keys().hasAll(['title', 'url'])
         && s.title is string && s.title.size() <= 200
         && s.url is string && s.url.size() <= 500 && s.url.matches('https://[a-z]{2,3}[.]wikipedia[.]org/.+');
     }
 
-    function validSources(xs) {
-      return xs is list && xs.size() <= 5
-        && (xs.size() < 1 || validSource(xs[0]))
-        && (xs.size() < 2 || validSource(xs[1]))
-        && (xs.size() < 3 || validSource(xs[2]))
-        && (xs.size() < 4 || validSource(xs[3]))
-        && (xs.size() < 5 || validSource(xs[4]));
+    function sourceAt(xs, i) {
+      return xs.size() <= i || isValidSource(xs[i]);
     }
 
-    function validDish(id, d) {
+    function isValidSources(xs) {
+      return xs is list && xs.size() <= 5
+        && sourceAt(xs, 0) && sourceAt(xs, 1) && sourceAt(xs, 2) && sourceAt(xs, 3) && sourceAt(xs, 4);
+    }
+
+    function isValidDish(id, d) {
       return d.keys().hasOnly(['name', 'lang', 'ingredients', 'hidden', 'sources', 'model', 'platform', 'uid', 'createdAt'])
         && d.keys().hasAll(['name', 'lang', 'ingredients', 'hidden', 'sources', 'model', 'platform', 'uid', 'createdAt'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 200
         && d.lang in ['ja', 'es']
         && id.matches(d.lang + '_[0-9a-f]{64}')
-        && stringList(d.ingredients, 20) && d.ingredients.size() > 0
-        && stringList(d.hidden, 10)
-        && validSources(d.sources)
+        && isValidIngredients(d.ingredients)
+        && isValidHidden(d.hidden)
+        && isValidSources(d.sources)
         && d.model is string && d.model.size() <= 100
         && d.platform in ['web', 'ios']
-        && d.uid == request.auth.uid
+        && d.uid is string && isOwner(d)
         && d.createdAt == request.time;
     }
 
     match /dishes/{id} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null && validDish(id, request.resource.data);
+      allow get: if isAuthenticated();
+      allow list: if false;
+      allow create: if isAuthenticated() && isValidDish(id, request.resource.data);
       allow update, delete: if false;
+    }
+
+    // Anything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
