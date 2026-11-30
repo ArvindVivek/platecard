@@ -1,0 +1,183 @@
+// Results pieces: rows, tally, route badge, dish detail, and "What was sent".
+import { BookOpen, ChevronRight, CircleDashed, Cloud, Cpu, IdCard, Lock, ScanText, Send, SpellCheck, WifiOff, Sparkles } from "lucide";
+import { verdictTitle, Verdict, VERDICTS, type LineResult, type Reason, type ReasonSource, type Route } from "../engine/models";
+import { severity } from "../engine/verdictEngine";
+import type { Source } from "../ai/hybrid";
+import type { SentEntry } from "../ai/sentLog";
+import { h, icon, type Child } from "./dom";
+import { sign, SPOKEN } from "./signs";
+
+export const ROUTE_LABEL: Record<Route, string> = { onDevice: "On this device", cloud: "Google cloud", rules: "Spelling match only" };
+const ROUTE_ICON = { onDevice: Cpu, cloud: Cloud, rules: SpellCheck } as const;
+
+export function routeExplainer(r: Route, country: string): string {
+  switch (r) {
+    case "onDevice": return "On this device: Gemini Nano, built into Chrome, matched the dish names. Nothing left this device.";
+    case "cloud": return "Google cloud: only the dish names were sent to Gemini. Never your allergies.";
+    case "rules": return `Spelling match only: no AI was used. Dishes were matched by spelling against the allergen list and the ${country} dish list.`;
+  }
+}
+
+export function badge(r: Route, onClick: () => void): HTMLButtonElement {
+  return h("button", { class: "badge", type: "button", onclick: onClick, "aria-label": `${ROUTE_LABEL[r]}. Show what was sent.` },
+    icon(ROUTE_ICON[r], 16), h("span", null, ROUTE_LABEL[r]));
+}
+
+export const VERDICT_PLURAL: Record<Verdict, string> = { [Verdict.avoid]: "Avoid", [Verdict.ask]: "Ask", [Verdict.noneListed]: "None listed" };
+
+/** Order shown everywhere: Avoid, Ask, None listed. */
+export const ORDER: Verdict[] = [...VERDICTS].reverse();
+
+export function counts(rows: LineResult[]): Record<Verdict, number> {
+  const c = { [Verdict.avoid]: 0, [Verdict.ask]: 0, [Verdict.noneListed]: 0 } as Record<Verdict, number>;
+  for (const r of rows) c[r.verdict]++;
+  return c;
+}
+
+export function tally(rows: LineResult[], filter: Verdict | null, onFilter: (v: Verdict | null) => void): HTMLElement {
+  const c = counts(rows);
+  return h("div", { class: "tally", role: "group", "aria-label": "Filter by verdict", "aria-live": "polite" },
+    ORDER.map((v) => h("button", {
+      class: `tally-item${filter === v ? " on" : ""}`, type: "button", "aria-pressed": String(filter === v),
+      onclick: () => onFilter(filter === v ? null : v),
+    }, sign(v, 24), h("span", { class: "num" }, String(c[v])), h("span", null, VERDICT_PLURAL[v]))),
+  );
+}
+
+/** The reason behind the verdict: the first one as severe as the verdict itself. */
+export function topReason(r: LineResult): Reason | null {
+  return r.reasons.find((x) => severity(x) === r.verdict) ?? r.reasons[0] ?? null;
+}
+
+const SOURCE: Record<ReasonSource, { icon: typeof BookOpen; label: string }> = {
+  menuText: { icon: ScanText, label: "Menu text" },
+  impliedTerm: { icon: ScanText, label: "Menu text" },
+  packContains: { icon: BookOpen, label: "Dish list" },
+  packOften: { icon: BookOpen, label: "Dish list" },
+  crossContact: { icon: BookOpen, label: "Traces" },
+  unknownDish: { icon: BookOpen, label: "Dish list" },
+  modelContains: { icon: CircleDashed, label: "AI guess, not confirmed" },
+  modelMatch: { icon: CircleDashed, label: "AI guess, not confirmed" },
+  cloudRecipe: { icon: CircleDashed, label: "Typical recipe, AI guess" },
+};
+
+export function row(r: LineResult, lang: string, noneCopy: string, refining: boolean, selected: boolean, onOpen: () => void): HTMLLIElement {
+  const reason = topReason(r);
+  const word = verdictTitle(r.verdict, noneCopy);
+  const reasonLine: Child = refining
+    ? h("p", { class: "row-reason checking" }, icon(CircleDashed, 16), "Checking the name…")
+    : h("p", { class: "row-reason" },
+        r.verdict === Verdict.noneListed ? h("span", null, word) : [h("strong", { class: `word word-${r.verdict}` }, word), " ", reason?.evidence ?? ""]);
+  return h("li", null,
+    h("button", {
+      class: `row${selected ? " selected" : ""}`, type: "button", onclick: onOpen,
+      "aria-label": `${SPOKEN[r.verdict]} ${r.raw}${r.gloss ? `, ${r.gloss}` : ""}. ${refining ? "Checking the name." : reason?.evidence ?? ""}`,
+    },
+      sign(r.verdict, 40),
+      h("span", { class: "row-text" },
+        h("span", { class: "row-name", lang }, r.raw),
+        r.gloss ? h("span", { class: "row-gloss" }, r.gloss) : null,
+        reasonLine),
+      icon(ChevronRight, 20, "row-chevron"),
+    ));
+}
+
+export function skeletonRows(n = 6): HTMLElement {
+  return h("ul", { class: "rows skeleton", "aria-hidden": "true" },
+    Array.from({ length: n }, () => h("li", null, h("div", { class: "row" },
+      h("span", { class: "sk sk-sign" }), h("span", { class: "row-text" }, h("span", { class: "sk sk-a" }), h("span", { class: "sk sk-b" }))))));
+}
+
+export function offlineRow(): HTMLElement {
+  return h("p", { class: "note" }, icon(WifiOff, 18), "Offline. Still working: the dish lists are already in this page.");
+}
+
+export interface ExplainView {
+  status: "idle" | "loading" | "done" | "error";
+  sources: Source[];
+  searchHtml: string | null;
+  fromDictionary: boolean;
+  /** A saved recipe is on screen and a fresh one is still on its way. */
+  updating?: boolean;
+}
+
+export interface DetailOptions {
+  row: LineResult;
+  lang: string;
+  noneCopy: string;
+  refining: boolean;
+  explain: ExplainView;
+  explainDisabled: string | null;
+  onExplain: () => void;
+  onStaff: () => void;
+}
+
+export function detail(o: DetailOptions): HTMLElement {
+  const r = o.row;
+  const canExplain = r.dish === null;
+  const search = h("div", { class: "search-suggestions" });
+  if (o.explain.searchHtml) {
+    // Google requires its Search Suggestions chip with grounded answers; it ships its own styles,
+    // so it lives in a shadow root.
+    search.attachShadow({ mode: "open" }).innerHTML = o.explain.searchHtml;
+  }
+  return h("article", { class: "detail", "aria-label": `Dish detail: ${r.raw}` },
+    h("header", { class: "detail-head" },
+      sign(r.verdict, 56),
+      h("div", null,
+        h("p", { class: `detail-word word-${r.verdict}` }, verdictTitle(r.verdict, o.noneCopy)),
+        h("h3", { class: "detail-name", lang: o.lang }, r.raw),
+        r.gloss ? h("p", { class: "detail-gloss" }, r.gloss, r.glossIsSuggested ? h("span", { class: "suggested" }, "suggested") : null) : null,
+      )),
+    o.refining ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking the name…") : null,
+    h("h4", null, "Why this verdict"),
+    h("ul", { class: "reasons" }, r.reasons.length
+      ? r.reasons.map((x) => {
+          const s = SOURCE[x.source];
+          return h("li", null, icon(s.icon, 20), h("div", null, h("p", null, x.evidence), h("p", { class: "reason-src" }, s.label)));
+        })
+      : h("li", null, icon(BookOpen, 20), h("div", null,
+          h("p", null, "Neither the menu text nor the dish list names any of your allergies for this dish. Recipes vary by kitchen, so still ask."),
+          h("p", { class: "reason-src" }, "Menu text and dish list")))),
+    canExplain ? h("div", { class: "explain" },
+      o.explain.status === "done"
+        ? [
+            o.explain.fromDictionary ? h("p", { class: "note" }, icon(BookOpen, 18), "Saved by another traveler.") : null,
+            o.explain.updating ? h("p", { class: "note" }, icon(CircleDashed, 18), "Checking for a fresh recipe…") : null,
+            o.explain.sources.length
+              ? [h("h4", null, "Sources"), h("ul", { class: "sources" }, o.explain.sources.map((s) =>
+                  h("li", null, h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.title))))]
+              : null,
+            search,
+          ]
+        : [
+            h("button", {
+              class: "btn btn-secondary", type: "button", "data-key": "explain", disabled: o.explainDisabled !== null || o.explain.status === "loading", onclick: o.onExplain,
+            }, icon(Sparkles, 20), o.explain.status === "loading" ? "Getting a typical recipe…" : "Explain this dish"),
+            h("p", { class: "caption" }, o.explainDisabled ?? "Sends only the dish name to Google."),
+            o.explain.status === "error" ? h("p", { class: "note" }, "Couldn't reach Google. The verdict above still stands.") : null,
+          ],
+    ) : null,
+    h("button", { class: "btn btn-primary btn-wide", type: "button", "data-key": "ask-staff", onclick: o.onStaff }, icon(IdCard, 20), "Ask the staff"),
+  );
+}
+
+const time = (d: Date) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" });
+const secs = (ms: number) => (ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`);
+
+export function sentPanel(entries: readonly SentEntry[], route: Route, country: string): HTMLElement {
+  return h("section", { class: "sent", "aria-label": "What was sent" },
+    h("h3", null, icon(Send, 20), "What was sent"),
+    h("p", { class: "sent-route" }, routeExplainer(route, country)),
+    h("p", { class: "sent-lock" }, icon(Lock, 18), "Your allergies: never sent."),
+    entries.length === 0
+      ? h("p", { class: "caption" }, "Nothing has been sent.")
+      : h("ul", { class: "sent-list" }, entries.map((e) => h("li", null,
+          h("p", { class: "sent-where" }, icon(e.where === "onDevice" ? Cpu : Cloud, 18),
+            h("strong", null, e.where === "onDevice" ? "Stayed on this device" : "Sent to Google"),
+            h("span", { class: "caption" }, `${e.task}, ${time(e.at)}, took ${secs(e.ms)}`)),
+          e.thumb ? h("figure", { class: "sent-photo" }, h("img", { src: e.thumb, alt: "", width: 96 }), h("figcaption", null, "Menu photo, no allergy data")) : null,
+          h("pre", null, e.text),
+        ))),
+  );
+}
