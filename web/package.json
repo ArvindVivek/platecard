@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "gate": "npm run typecheck && npm run lint && npm run test && npm run build",
-    "build:local": "vite build --mode local",
+    "build:local": "vite build --mode localhost",
     "preview:local": "vite preview --port 4173 --strictPort --outDir dist-local"
   },
   "dependencies": {

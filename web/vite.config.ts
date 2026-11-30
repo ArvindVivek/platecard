@@ -15,12 +15,12 @@ function localSecret(key: string): string {
 }
 
 export default defineConfig(({ mode }) => ({
-  // The App Check debug token is baked in only for `vite` (dev) and `--mode local` builds, which
+  // The App Check debug token is baked in only for `vite` (dev) and `--mode localhost` builds, which
   // are served on localhost. The hosted build (`vite build`, mode production) gets "".
   define: {
     __APPCHECK_DEBUG_TOKEN__: JSON.stringify(mode === "production" ? "" : localSecret("PLATECARD_WEB_JUDGE_DEBUG_TOKEN")),
   },
   server: { fs: { allow: [platecard] } },
   preview: { port: 4173, strictPort: true },
-  build: { outDir: mode === "local" ? "dist-local" : "dist", emptyOutDir: true, target: "es2022", sourcemap: false },
+  build: { outDir: mode === "localhost" ? "dist-local" : "dist", emptyOutDir: true, target: "es2022", sourcemap: false },
 }));
