@@ -1,0 +1,23 @@
+{
+  "recorded": "2026-11-29",
+  "how": "Tests/LiveCloudTests.swift on KL-iPhone (iOS 27.2 simulator), App Check debug provider, limited-use tokens",
+  "note": "The grounded call (tools: googleSearch) was refused with 429 RESOURCE_EXHAUSTED; GroundedExplain retried once without the tool. gemini-4-hydrogen refused thinking level minimal (400) and accepted low. So this answer has no sources.",
+  "attempts": [
+    { "grounded": true, "thinking": "minimal", "status": 429, "error": "RESOURCE_EXHAUSTED: You exceeded your current quota" },
+    { "grounded": false, "thinking": "minimal", "status": 400, "error": "Thinking level MINIMAL is not supported for this model" },
+    { "grounded": false, "thinking": "low", "status": 200 }
+  ],
+  "result": {
+    "dish": "Pisto manchego",
+    "englishName": "pisto manchego",
+    "grounded": false,
+    "hasSearchSuggestions": false,
+    "hidden": ["olive oil", "salt", "sugar"],
+    "ingredients": ["tomato", "zucchini", "green bell pepper", "red bell pepper", "onion", "garlic", "egg"],
+    "model": "gemini-4-hydrogen",
+    "ms": 5964,
+    "searchQueries": [],
+    "sources": [],
+    "thinking": "low"
+  }
+}
