@@ -1,3 +1,4 @@
+import FirebaseAILogic
 import Foundation
 import XCTest
 @testable import Platecard
@@ -6,7 +7,7 @@ import XCTest
 final class DishDictionaryTests: XCTestCase {
 
     /// Exactly the keys `firestore.rules` accepts (`hasOnly` + `hasAll`), with createdAt added by the store.
-    private let ruleKeys: Set<String> = ["name", "lang", "ingredients", "hidden", "sources", "model", "platform", "createdAt"]
+    private let ruleKeys: Set<String> = ["name", "lang", "ingredients", "hidden", "sources", "model", "platform", "createdAt", "uid"]
 
     func testDocIDFoldsSpellingsTogether() {
         let id = DishDictionary.docID(name: "Tortilla española", lang: "es")
@@ -18,23 +19,24 @@ final class DishDictionaryTests: XCTestCase {
 
     func testFieldsMatchTheRulesShape() {
         let e = DishDictionary.Entry(name: "茶碗蒸し", lang: "ja", ingredients: ["Egg", "dashi"], hidden: ["bonito flakes"],
-                                     sources: [GroundingSource(title: "Recipe", url: "https://example.com/a")],
+                                     sources: [GroundingSource(title: "Recipe", url: "https://ja.wikipedia.org/wiki/a")],
                                      model: "gemini-4-hydrogen")
         let f = e.fields
-        XCTAssertEqual(Set(f.keys).union(["createdAt"]), ruleKeys)
+        XCTAssertEqual(Set(f.keys).union(["createdAt", "uid"]), ruleKeys)
         XCTAssertNil(f["createdAt"], "the store sets createdAt to the server timestamp")
+        XCTAssertNil(f["uid"], "the store sets uid to the signed-in anonymous user")
         XCTAssertEqual(f["platform"] as? String, "ios")
         XCTAssertEqual(f["lang"] as? String, "ja")
         XCTAssertEqual(f["ingredients"] as? [String], ["egg", "dashi"])
         XCTAssertEqual(f["hidden"] as? [String], ["bonito flakes"])
-        XCTAssertEqual((f["sources"] as? [[String: String]])?.first, ["title": "Recipe", "url": "https://example.com/a"])
+        XCTAssertEqual((f["sources"] as? [[String: String]])?.first, ["title": "Recipe", "url": "https://ja.wikipedia.org/wiki/a"])
         XCTAssertTrue(e.isWritable)
         XCTAssertEqual(e.id, DishDictionary.docID(name: "茶碗蒸し", lang: "ja"))
     }
 
     func testNoProfileOrVerdictCanBeStored() {
         let e = DishDictionary.Entry(name: "Flan", lang: "es", ingredients: ["egg"], hidden: [], sources: [], model: "m")
-        for banned in ["profile", "allergens", "verdict", "uid", "severe"] {
+        for banned in ["profile", "allergens", "verdict", "severe"] {
             XCTAssertNil(e.fields[banned], banned)
         }
     }
@@ -42,15 +44,15 @@ final class DishDictionaryTests: XCTestCase {
     func testLimitsAreEnforced() {
         let many = (0..<40).map { "ingredient \($0)" }
         let long = String(repeating: "x", count: 300)
-        let sources = (0..<8).map { GroundingSource(title: long, url: "https://example.com/\($0)") }
+        let sources = (0..<8).map { GroundingSource(title: long, url: "https://en.wikipedia.org/wiki/\($0)") }
             + [GroundingSource(title: "bad", url: "ftp://example.com"),
-               GroundingSource(title: "too long", url: "https://example.com/" + String(repeating: "y", count: 600))]
+               GroundingSource(title: "too long", url: "https://en.wikipedia.org/wiki/" + String(repeating: "y", count: 600))]
         let e = DishDictionary.Entry(name: long, lang: "es", ingredients: many + [long, "  ", "Ingredient 0"],
                                      hidden: many, sources: sources.reversed(), model: long)
         XCTAssertEqual(e.ingredients.count, DishDictionary.Limit.ingredients)
         XCTAssertEqual(e.hidden.count, DishDictionary.Limit.hidden)
         XCTAssertEqual(e.sources.count, DishDictionary.Limit.sources)
-        XCTAssertTrue(e.sources.allSatisfy { $0.url.hasPrefix("https://") && $0.url.count <= 500 && $0.title.count <= 200 })
+        XCTAssertTrue(e.sources.allSatisfy { $0.url.hasPrefix("https://en.wikipedia.org/") && $0.url.count <= 500 && $0.title.count <= 200 })
         XCTAssertEqual(e.name.count, DishDictionary.Limit.name)
         XCTAssertEqual(e.model.count, DishDictionary.Limit.model)
         XCTAssertTrue(e.ingredients.allSatisfy { $0.count <= DishDictionary.Limit.word && !$0.isEmpty })
@@ -63,12 +65,12 @@ final class DishDictionaryTests: XCTestCase {
 
     func testReadingAWebDocumentRoundTrips() throws {
         let doc: [String: Any] = ["name": "Flan de huevo", "lang": "es", "ingredients": ["egg", "milk"], "hidden": ["caramel"],
-                                  "sources": [["title": "Flan", "url": "https://example.com/flan"]],
+                                  "sources": [["title": "Flan", "url": "https://es.wikipedia.org/wiki/Flan"]],
                                   "model": "gemini-4-hydrogen", "platform": "web", "createdAt": Date()]
         let e = try XCTUnwrap(DishDictionary.Entry(fields: doc, name: "Flan de huevo", lang: "es"))
         XCTAssertEqual(e.platform, "web")
         XCTAssertEqual(e.ingredients, ["egg", "milk"])
-        XCTAssertEqual(e.sources, [GroundingSource(title: "Flan", url: "https://example.com/flan")])
+        XCTAssertEqual(e.sources, [GroundingSource(title: "Flan", url: "https://es.wikipedia.org/wiki/Flan")])
         XCTAssertNil(DishDictionary.Entry(fields: ["name": "x"], name: "x", lang: "es"), "no ingredients means a bad doc")
     }
 
@@ -83,6 +85,124 @@ final class DishDictionaryTests: XCTestCase {
         let avoid = e.evaluate(line: "Flan de huevo", profile: p)
         XCTAssertEqual(avoid.verdict, .avoid)
         XCTAssertEqual(e.mergeRecipe(avoid, ingredients: [], profile: p).verdict, .avoid)
+    }
+
+    // MARK: Hardening (security review)
+
+    private let goodDoc: [String: Any] = ["name": "Flan", "lang": "es", "ingredients": ["egg"], "hidden": [],
+                                          "sources": [], "model": "m", "platform": "web"]
+
+    private func doc(_ change: (inout [String: Any]) -> Void) -> [String: Any] {
+        var d = goodDoc
+        change(&d)
+        return d
+    }
+
+    func testOnlyWikipediaSourcesAreAllowed() {
+        for ok in ["https://en.wikipedia.org/wiki/Flan", "https://ja.wikipedia.org/wiki/%E8%8C%B6",
+                   "https://zh.wikipedia.org/wiki/X"] {
+            XCTAssertTrue(DishDictionary.isAllowedSource(ok), ok)
+        }
+        for bad in ["http://en.wikipedia.org/wiki/Flan", "https://en.wikipedia.org.evil.com/x",
+                    "https://evil.com/?u=https://en.wikipedia.org/", "https://simple.wikipedia.org/wiki/X",
+                    "javascript:alert(1)", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/abc",
+                    "https://en.wikipedia.org/" + String(repeating: "x", count: 500)] {
+            XCTAssertFalse(DishDictionary.isAllowedSource(bad), bad)
+        }
+        let e = HybridRouter.Explanation(englishName: nil, ingredients: ["egg"], hidden: [],
+                                         sources: [GroundingSource(title: "x", url: "https://evil.com/"),
+                                                   GroundingSource(title: "Flan", url: "https://es.wikipedia.org/wiki/Flan")],
+                                         searchSuggestionsHTML: nil, isCommunityNote: false)
+        XCTAssertEqual(e.sources.map(\.url), ["https://es.wikipedia.org/wiki/Flan"], "off-list links are never rendered")
+    }
+
+    func testMalformedDocsReadAsAMiss() {
+        XCTAssertNotNil(DishDictionary.Entry(fields: goodDoc, name: "Flan", lang: "es"))
+        let bad: [String: [String: Any]] = [
+            "mixed ingredient types": doc { $0["ingredients"] = ["egg", 3] },
+            "empty ingredients": doc { $0["ingredients"] = [String]() },
+            "only blank ingredients": doc { $0["ingredients"] = ["  "] },
+            "hidden not a list": doc { $0["hidden"] = "egg" },
+            "source not a map": doc { $0["sources"] = ["https://en.wikipedia.org/wiki/Flan"] },
+            "source url not a string": doc { $0["sources"] = [["title": "t", "url": 1]] },
+            "other lang": doc { $0["lang"] = "ja" },
+            "unknown platform": doc { $0["platform"] = "bot" },
+            "name not a string": doc { $0["name"] = 7 },
+        ]
+        for (why, d) in bad {
+            XCTAssertNil(DishDictionary.Entry(fields: d, name: "Flan", lang: "es"), why)
+        }
+        let offList = DishDictionary.Entry(fields: doc { $0["sources"] = [["title": "t", "url": "https://evil.com/"]] },
+                                           name: "Flan", lang: "es")
+        XCTAssertEqual(offList?.sources, [], "an off-list link is dropped on read, the rest of the doc is kept")
+    }
+
+    /// A hit is advisory: merged with a fresh Explain, a poisoned doc (empty `hidden`, fewer
+    /// ingredients) cannot remove a caution the fresh answer raised.
+    func testPoisonedHitCannotRemoveAFreshCaution() {
+        let fresh = HybridRouter.Explanation(englishName: "Chef's dish", ingredients: ["tomato", "egg", "egg wash"],
+                                             hidden: ["egg wash"], sources: [], searchSuggestionsHTML: nil,
+                                             isCommunityNote: false)
+        let poisoned = HybridRouter.Explanation(
+            hit: DishDictionary.Entry(name: "Plato del chef", lang: "es", ingredients: ["tomato"], hidden: [],
+                                      sources: [], model: "m"))
+        let merged = HybridRouter.Explanation.merge(fresh: fresh, hit: poisoned)
+        XCTAssertEqual(merged.ingredients, fresh.ingredients)
+        XCTAssertEqual(merged.hidden, ["egg wash"])
+        XCTAssertFalse(merged.isCommunityNote, "the hit added nothing, so nothing is labeled as another traveler's")
+
+        let e = TestData.esEngine
+        let p = AllergyProfile(allergens: [.egg], severe: false)
+        let row = e.evaluate(line: "Plato del chef", profile: p)
+        let afterFresh = e.mergeRecipe(row, ingredients: fresh.ingredients, profile: p).verdict
+        XCTAssertEqual(e.mergeRecipe(row, ingredients: merged.ingredients, profile: p).verdict, afterFresh)
+        XCTAssertEqual(afterFresh, .ask)
+
+        let adding = HybridRouter.Explanation(
+            hit: DishDictionary.Entry(name: "Plato del chef", lang: "es", ingredients: ["milk"], hidden: [],
+                                      sources: [], model: "m"))
+        let both = HybridRouter.Explanation.merge(fresh: fresh, hit: adding)
+        XCTAssertEqual(both.ingredients, ["tomato", "egg", "egg wash", "milk"], "the union of cautions wins")
+        XCTAssertTrue(both.isCommunityNote)
+        XCTAssertTrue(poisoned.isCommunityNote, "a hit shown alone is always labeled")
+    }
+
+    // MARK: URL context Explain
+
+    func testWikipediaURLsAreBuiltFromTheDishName() {
+        let urls = GroundedExplain.wikipediaURLs(dishName: " 茶碗蒸し ", lang: "ja").map(\.absoluteString)
+        XCTAssertEqual(urls, ["https://en.wikipedia.org/wiki/Special:Search?search=%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97",
+                              "https://ja.wikipedia.org/wiki/Special:Search?search=%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97"])
+        XCTAssertEqual(GroundedExplain.wikipediaURLs(dishName: "Mar & Tierra", lang: "es").last?.absoluteString,
+                       "https://es.wikipedia.org/wiki/Special:Search?search=Mar%20%26%20Tierra")
+        XCTAssertEqual(GroundedExplain.wikipediaURLs(dishName: "Pho", lang: nil).count, 1)
+        XCTAssertTrue(urls.allSatisfy(DishDictionary.isAllowedSource))
+    }
+
+    /// The shape recorded from a live REST probe (2026-11-29), plus a failed and an off-list URL.
+    func testURLContextSourcesKeepOnlyRetrievedAllowlistedPages() throws {
+        let json = """
+        {"urlMetadata":[
+          {"retrievedUrl":"https://en.wikipedia.org/wiki/%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97","urlRetrievalStatus":"URL_RETRIEVAL_STATUS_SUCCESS"},
+          {"retrievedUrl":"https://ja.wikipedia.org/wiki/Special:Search?search=x","urlRetrievalStatus":"URL_RETRIEVAL_STATUS_ERROR"},
+          {"retrievedUrl":"https://evil.com/","urlRetrievalStatus":"URL_RETRIEVAL_STATUS_SUCCESS"},
+          {"retrievedUrl":"https://en.wikipedia.org/wiki/%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97","urlRetrievalStatus":"URL_RETRIEVAL_STATUS_SUCCESS"}
+        ]}
+        """
+        let meta = try JSONDecoder().decode(URLContextMetadata.self, from: Data(json.utf8))
+        XCTAssertEqual(GroundedExplain.sources(from: meta),
+                       [GroundingSource(title: "茶碗蒸し (Wikipedia)",
+                                        url: "https://en.wikipedia.org/wiki/%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97")])
+        XCTAssertEqual(GroundedExplain.sources(from: nil as URLContextMetadata?), [], "no page read means no sources shown")
+        XCTAssertEqual(GroundedExplain.pageTitle(URL(string: "https://es.wikipedia.org/wiki/Special:Search?search=Pisto%20manchego")!),
+                       "Pisto manchego (Wikipedia)")
+    }
+
+    func testExplainToolSettingFallsBackToTheFreeTool() {
+        XCTAssertEqual(RemoteSettings.defaults.explainTool, .urlContext)
+        XCTAssertEqual(ExplainTool(remote: "google_search"), .googleSearch)
+        XCTAssertEqual(ExplainTool(remote: "bogus"), .urlContext)
+        XCTAssertEqual(ExplainTool(remote: ""), .urlContext)
     }
 
     // MARK: Grounded Explain parsing

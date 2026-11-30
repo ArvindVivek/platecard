@@ -104,19 +104,54 @@ final class HybridRouter {
     // MARK: Explain an unknown dish (cloud only)
 
     struct Explanation: Equatable, Sendable {
-        /// Nil for a dictionary hit: the shared document stores ingredients, not a name.
+        /// Nil for a dictionary hit alone: the shared document stores ingredients, not a name.
         let englishName: String?
         /// Typical plus hidden ingredients: the words `VerdictEngine.mergeRecipe` scans.
         let ingredients: [String]
         let hidden: [String]
-        /// Google Search grounding sources (title + link) to show under the recipe.
+        /// Wikipedia pages the model read (title + link), already allowlisted.
         let sources: [GroundingSource]
-        /// Google's Search Suggestions HTML for a fresh grounded answer (nil for a dictionary hit
-        /// or an ungrounded fallback). Render it as given, next to the sources.
+        /// Google's Search Suggestions HTML, only for a `google_search` answer. Render it as given.
         let searchSuggestionsHTML: String?
-        /// True when the recipe came from the shared dictionary ("Saved by another traveler")
-        /// and no cloud call ran.
-        let savedByTraveler: Bool
+        /// True when some of these words came from the shared dictionary, that is from another
+        /// traveler's lookup, and not from a fresh cloud answer. Label it "Saved by another traveler".
+        let isCommunityNote: Bool
+
+        /// Old name, kept so the UI keeps compiling while it moves to `isCommunityNote`.
+        var savedByTraveler: Bool { isCommunityNote }
+
+        /// A dictionary hit shown on its own (before the fresh answer, or offline).
+        init(hit e: DishDictionary.Entry) {
+            self.init(englishName: nil, ingredients: e.ingredients + e.hidden, hidden: e.hidden,
+                      sources: e.sources, searchSuggestionsHTML: nil, isCommunityNote: true)
+        }
+
+        init(englishName: String?, ingredients: [String], hidden: [String], sources: [GroundingSource],
+             searchSuggestionsHTML: String?, isCommunityNote: Bool) {
+            self.englishName = englishName
+            self.ingredients = ingredients
+            self.hidden = hidden
+            self.sources = sources.filter { DishDictionary.isAllowedSource($0.url) }
+            self.searchSuggestionsHTML = searchSuggestionsHTML
+            self.isCommunityNote = isCommunityNote
+        }
+
+        /// A hit is advisory: it can only add words to a fresh answer, never remove one, so the
+        /// union of cautions wins and a poisoned doc (say, an empty `hidden`) changes nothing.
+        static func merge(fresh: Explanation, hit: Explanation?) -> Explanation {
+            guard let hit else { return fresh }
+            func union(_ a: [String], _ b: [String]) -> [String] {
+                var seen = Set<String>()
+                return (a + b).filter { seen.insert($0).inserted }
+            }
+            let ingredients = union(fresh.ingredients, hit.ingredients)
+            var seen = Set<String>()
+            return Explanation(englishName: fresh.englishName, ingredients: ingredients,
+                               hidden: union(fresh.hidden, hit.hidden),
+                               sources: (fresh.sources + hit.sources).filter { seen.insert($0.url).inserted },
+                               searchSuggestionsHTML: fresh.searchSuggestionsHTML,
+                               isCommunityNote: ingredients.count > fresh.ingredients.count)
+        }
     }
 
     private let grounded = GroundedExplain()
@@ -124,38 +159,60 @@ final class HybridRouter {
     var dictionary: DishDictionaryStore? = ProcessInfo.processInfo.environment["PLATECARD_UNDER_TEST"] == "1"
         ? nil : .shared
 
-    /// Sends only the dish name and the country. `lang` is the pack id (`ja`, `es`); with it, the
-    /// shared dictionary is read first and a hit skips the cloud, and a fresh cloud answer is saved
-    /// for the next traveler. Throws when neither the dictionary nor the cloud route can answer.
+    /// The shared dictionary's note for this dish, labeled as a community note, or nil. Fast:
+    /// show it at once while `explain` runs the fresh cloud call.
+    func communityNote(dishName: String, lang: String?) async -> Explanation? {
+        guard let lang, let dictionary, let hit = await dictionary.lookup(name: dishName, lang: lang) else { return nil }
+        return Explanation(hit: hit)
+    }
+
+    /// Sends only the dish name and the country. `lang` is the pack id (`ja`, `es`).
+    /// A dictionary hit is advisory and never suppresses the cloud: when the cloud route is open,
+    /// a fresh Explain always runs and the hit is merged in upgrade-only (`Explanation.merge`).
+    /// Offline, or when the cloud call fails, the hit is returned alone and labeled. A fresh
+    /// answer is saved for the next traveler. Calling this again is the "Check again" action.
+    /// Throws when neither the cloud nor the dictionary can answer.
     func explain(dishName: String, country: String, lang: String? = nil) async throws -> Explanation {
-        if let lang, let dictionary, let hit = await dictionary.lookup(name: dishName, lang: lang) {
-            return Explanation(englishName: nil, ingredients: hit.ingredients + hit.hidden, hidden: hit.hidden,
-                               sources: hit.sources, searchSuggestionsHTML: nil, savedByTraveler: true)
-        }
+        let hit = await communityNote(dishName: dishName, lang: lang)
         guard RoutingPolicy.explainRoute(inputs) == .cloud else {
+            if let hit { return hit }
             throw online ? PlatecardError.cloudNotConfigured : PlatecardError.offline
         }
-        let payload = GroundedExplain.prompt(dishName: dishName, country: country)
         let model = settings.cloudModelName
         let start = Date()
-        let r = try await grounded.run(dishName: dishName, country: country, modelName: model)
-        record(task: r.grounded ? "Explain this dish (Google Search)" : "Explain this dish", route: .cloud,
-               start: start, payload: payload)
+        let r: GroundedExplain.Result
+        do {
+            r = try await grounded.run(dishName: dishName, country: country, lang: lang, modelName: model,
+                                       tool: settings.explainTool)
+        } catch {
+            guard let hit else { throw error }
+            print("[Platecard] explain failed, showing the saved note alone: \(error)")
+            return hit
+        }
+        let urls = r.tool == .urlContext ? GroundedExplain.wikipediaURLs(dishName: dishName, lang: lang) : []
+        let task = switch r.tool {
+        case .urlContext: "Explain this dish (reads Wikipedia)"
+        case .googleSearch: "Explain this dish (Google Search)"
+        case nil: "Explain this dish"
+        }
+        record(task: task, route: .cloud, start: start,
+               payload: GroundedExplain.prompt(dishName: dishName, country: country, urls: urls))
         logExplain(dishName: dishName, model: model, ms: Int(Date().timeIntervalSince(start) * 1000), r)
         if let lang, let dictionary {
             let entry = DishDictionary.Entry(name: dishName, lang: lang, ingredients: r.recipe.ingredients,
                                              hidden: r.recipe.hidden, sources: r.sources, model: model)
             Task { await dictionary.save(entry) }
         }
-        return Explanation(englishName: r.recipe.englishName, ingredients: r.recipe.ingredients + r.recipe.hidden,
-                           hidden: r.recipe.hidden, sources: r.sources,
-                           searchSuggestionsHTML: r.searchSuggestionsHTML, savedByTraveler: false)
+        let fresh = Explanation(englishName: r.recipe.englishName, ingredients: r.recipe.ingredients + r.recipe.hidden,
+                                hidden: r.recipe.hidden, sources: r.sources,
+                                searchSuggestionsHTML: r.searchSuggestionsHTML, isCommunityNote: false)
+        return Explanation.merge(fresh: fresh, hit: hit)
     }
 
     /// One JSON console line per cloud Explain, so a run can be saved as a fixture.
     private func logExplain(dishName: String, model: String, ms: Int, _ r: GroundedExplain.Result) {
         let o: [String: Any] = [
-            "dish": dishName, "model": model, "ms": ms, "grounded": r.grounded, "thinking": r.thinking,
+            "dish": dishName, "model": model, "ms": ms, "tool": r.tool?.rawValue ?? "none", "thinking": r.thinking,
             "englishName": r.recipe.englishName, "ingredients": r.recipe.ingredients, "hidden": r.recipe.hidden,
             "sources": r.sources.map { ["title": $0.title, "url": $0.url] }, "searchQueries": r.searchQueries,
             "hasSearchSuggestions": r.searchSuggestionsHTML != nil,

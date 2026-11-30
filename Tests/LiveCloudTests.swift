@@ -12,8 +12,9 @@ final class LiveCloudTests: XCTestCase {
     func testGroundedExplainThenDictionaryHit() async throws {
         try XCTSkipUnless(live, "set PLATECARD_LIVE=1 to call the real cloud")
         try XCTSkipUnless(FirebaseBoot.isConfigured, "needs the real GoogleService-Info.plist")
-        let dish = ProcessInfo.processInfo.environment["PLATECARD_LIVE_DISH"] ?? "Pisto manchego"
-        let lang = ProcessInfo.processInfo.environment["PLATECARD_LIVE_LANG"] ?? "es"
+        // A dish not yet in the dictionary exercises the write; an existing doc is create-only.
+        let dish = ProcessInfo.processInfo.environment["PLATECARD_LIVE_DISH"] ?? "茶碗蒸し"
+        let lang = ProcessInfo.processInfo.environment["PLATECARD_LIVE_LANG"] ?? "ja"
         let country = lang == "ja" ? "Japan" : "Spain"
 
         let router = HybridRouter(log: InferenceLog())
@@ -21,9 +22,10 @@ final class LiveCloudTests: XCTestCase {
         router.dictionary = .shared
 
         let first = try await router.explain(dishName: dish, country: country, lang: lang)
-        print("[Platecard] live first explain savedByTraveler=\(first.savedByTraveler) sources=\(first.sources.count) "
-              + "suggestions=\(first.searchSuggestionsHTML != nil) ingredients=\(first.ingredients)")
+        print("[Platecard] live first explain isCommunityNote=\(first.isCommunityNote) "
+              + "sources=\(first.sources.map(\.url)) ingredients=\(first.ingredients)")
         XCTAssertFalse(first.ingredients.isEmpty)
+        XCTAssertNotNil(first.englishName, "a fresh cloud answer ran (a hit never suppresses the cloud)")
 
         // The save runs in the background after a cloud answer; poll until the shared doc reads back.
         var hit: DishDictionary.Entry?
@@ -34,7 +36,7 @@ final class LiveCloudTests: XCTestCase {
         let entry = try XCTUnwrap(hit, "no dictionary read hit after the cloud explain")
         print("[Platecard] live dictionary read hit id=\(entry.id) platform=\(entry.platform) model=\(entry.model)")
 
-        let second = try await router.explain(dishName: dish, country: country, lang: lang)
-        XCTAssertTrue(second.savedByTraveler, "the second explain should come from the dictionary, not the cloud")
+        let note = await router.communityNote(dishName: dish, lang: lang)
+        XCTAssertEqual(note?.isCommunityNote, true, "the saved note is shown at once, labeled")
     }
 }
