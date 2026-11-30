@@ -251,6 +251,21 @@ final class UpgradeOnlyMergeTests: XCTestCase {
         }
     }
 
+    /// The dish sheet folds the per-allergen AI guesses into one sentence; the engine keeps one
+    /// reason per allergen (chips and the staff card need each).
+    func testDishSheetShowsOneAIGuessRowForSeveralAllergens() {
+        let rules = ja.evaluate(line: "季節の炊き合わせ", profile: profile)
+        let m = ja.merge(rules, model: ModelLineMatch(dishId: "tempura-moriawase", englishName: "Assorted tempura"),
+                         candidates: ["tempura-moriawase"], route: .onDevice, profile: profile)
+        let guesses = m.reasons.filter(\.isAIGuess)
+        XCTAssertGreaterThan(guesses.count, 1, "the fixture must guess several allergens")
+        let shown = m.shownReasons.filter { $0.source == .modelMatch }.map(\.evidence)
+        XCTAssertEqual(shown, ["AI guess, not confirmed: may have \(VerdictEngine.list(guesses.compactMap(\.allergen))). Ask."])
+        XCTAssertEqual(m.shownReasons.first, m.shownReasons.first { $0.source == .modelMatch }, "the guess still leads")
+        XCTAssertTrue(m.shownReasons.contains { $0.source == .unknownDish })
+        XCTAssertEqual(m.reasons.count, m.distinctReasons.count, "engine output unchanged")
+    }
+
     /// The real cloud run (Gemini via Firebase AI Logic) on the demo menu: the four respellings
     /// are named, and "unknown" leaves the rules' verdict exactly as it was.
     func testCloudRecordedPicksNameAllRespellingsAndLeaveUnknownsToTheRules() throws {

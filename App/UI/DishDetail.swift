@@ -11,8 +11,6 @@ struct DishDetail: View {
     /// At full height the system sheet turns solid; the washed `rice` backdrop fades in behind
     /// the cards then, so they keep their edges in both appearances.
     var expanded = false
-    /// With Reduce Motion the sheet is placed without moving and its cards fade in.
-    @State private var faded = false
     @State private var showCard = false
     @State private var explainFailed = false
     @ScaledMetric(relativeTo: .title) private var signSize: CGFloat = 56
@@ -42,8 +40,6 @@ struct DishDetail: View {
                     }
                     .padding(.horizontal, 12).padding(.top, 20).padding(.bottom, 16)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .opacity(faded || !reduceMotion ? 1 : 0)
-                    .onAppear { withAnimation(Theme.fade) { faded = true } }
                 }
                 // What the tap on "Explain this dish" brought back is never left below the fold.
                 .onChange(of: explainFailed) { _, failed in
@@ -138,7 +134,7 @@ struct DishDetail: View {
             }
             let country = model.pack?.country ?? ""
             let fromWikipedia = !(model.explanations[rowID]?.sources.isEmpty ?? true)
-            ForEach(Array(row.distinctReasons.enumerated()), id: \.element) { index, reason in
+            ForEach(Array(row.shownReasons.enumerated()), id: \.element) { index, reason in
                 if index > 0 { Hairline().padding(.leading, iconColumn + 12) }
                 reasonRow(symbol: reason.sourceSymbol,
                           source: reason.sourceCaption(country: country, fromWikipedia: fromWikipedia),
@@ -198,10 +194,18 @@ struct DishDetail: View {
         case "sources":
             // A real Explain call (needs network and cloud quota).
             if model.explanations[rowID] == nil { explainFailed = await model.explain(rowID: rowID) != nil }
+        case "tour":
+            // The screen recording: a real Explain, a beat to read it, then the staff card.
+            try? await Task.sleep(for: .seconds(1.2))
+            explainFailed = await model.explain(rowID: rowID) != nil
+            try? await Task.sleep(for: .seconds(3.5))
+            showCard = true
         #if DEBUG
         case "recipe":
             // A canned recipe, so the layout can be checked with no network.
             model.showSampleRecipe(rowID: rowID)
+        case "nohit":
+            model.showSampleRecipe(rowID: rowID, noHit: true)
         #endif
         default: break
         }
@@ -334,4 +338,28 @@ private struct SourceChip: View {
 
 private extension String {
     var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
+}
+
+extension LineResult {
+    /// `distinctReasons` with the unconfirmed AI guesses folded into one sentence: the engine
+    /// keeps one guess per allergen (chips and the staff card need each), but the sheet reads
+    /// "AI guess, not confirmed: may have shellfish, egg and fish. Ask." once, where the first
+    /// guess stood. Display only, so the engine output and web parity are unchanged.
+    var shownReasons: [Reason] {
+        let reasons = distinctReasons
+        let guesses = reasons.filter(\.isAIGuess)
+        guard guesses.count > 1, let first = guesses.first else { return reasons }
+        let merged = Reason(allergen: first.allergen, source: .modelMatch,
+                            evidence: Reason.aiGuess(VerdictEngine.list(guesses.compactMap(\.allergen))))
+        return reasons.compactMap { r in r == first ? merged : (r.isAIGuess ? nil : r) }
+    }
+}
+
+extension Reason {
+    /// The engine's sentence for a pick that shares nothing with the menu line (`VerdictEngine.merge`).
+    static func aiGuess(_ allergens: String) -> String { "AI guess, not confirmed: may have \(allergens). Ask." }
+
+    var isAIGuess: Bool {
+        source == .modelMatch && allergen.map { evidence == Reason.aiGuess($0.shortName) } == true
+    }
 }
