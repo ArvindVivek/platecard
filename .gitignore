@@ -6,5 +6,9 @@ xcuserdata/
 .env*
 web.env.local
 .swiftpm/
+# Tool caches: npm installs at the repo root, Firebase deploy cache, Remotion's render cache.
+node_modules/
+.firebase/
+.remotion/
 # Real Firebase config is per-developer; commit only GoogleService-Info.example.plist.
 GoogleService-Info.plist
