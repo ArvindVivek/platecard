@@ -69,8 +69,9 @@ final class GroundedExplain {
                                                    thinkingConfig: step.level.map { ThinkingConfig(thinkingLevel: $0) }),
                 tools: grounded ? [.googleSearch()] : nil,
                 systemInstruction: ModelContent(role: "system", parts: Self.instructions),
-                // A grounded call searches first; 90 s bounds a stuck request without cutting a slow one.
-                requestOptions: RequestOptions(timeout: 90))
+                // gemini-4-hydrogen answered in 6 s on one run and timed out at 90 s on the next
+                // (REST probe: 175 s), so 180 s bounds a stuck request without cutting a slow one.
+                requestOptions: RequestOptions(timeout: 180))
             do {
                 let response = try await model.generateContent(Self.prompt(dishName: dishName, country: country))
                 acceptedRung[modelName] = rung
