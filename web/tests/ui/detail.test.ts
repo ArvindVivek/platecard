@@ -60,7 +60,7 @@ describe("Usually made with", () => {
 
   it("drops the dish's own name and water from the ingredients", () => {
     const edamame: LineResult = { ...line([]), raw: "枝豆", gloss: "Edamame" };
-    const t = text(recipe(edamame, view({ ingredients: ["soybeans", "salt", "edamame", "Water", "枝豆"] }), MINE));
+    const t = text(recipe(edamame, view({ ingredients: ["soybeans", "salt", "edamame", "Water", "hot water", "枝豆"] }), MINE));
     expect(t).toContain("soybeans, salt");
     expect(t).not.toMatch(/edamame|water|枝豆/i);
   });

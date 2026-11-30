@@ -148,7 +148,7 @@ export function linkable(url: string): boolean {
 export function recipe(r: LineResult, x: ExplainView, allergies: readonly AllergenID[]): Child {
   // The dish's own name ("edamame" in the edamame recipe) and water tell the reader nothing.
   const names = new Set([r.raw, r.gloss, r.dish?.en, ...(r.dish?.names ?? [])].filter((n): n is string => !!n).map(fold));
-  const keep = (w: string) => { const f = fold(w); return f !== "water" && !names.has(f); };
+  const keep = (w: string) => { const f = fold(w); return !/\bwater\b/.test(f) && !names.has(f); };
   const ingredients = (x.ingredients ?? []).filter(keep);
   const hidden = (x.hidden ?? []).filter((w) => keep(w) && !ingredients.includes(w));
   if (ingredients.length === 0 && hidden.length === 0) return null;

@@ -284,10 +284,150 @@ dialog::backdrop { background: rgba(12, 15, 34, 0.6); }
 .shots figcaption { font-size: 0.9375rem; font-weight: 600; color: var(--ink2); }
 footer { padding-top: 24px; padding-bottom: 48px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 0.9375rem; }
 
+/* ---------------------------------------------------------------------------------------------
+ * Design v3 (buildhybridai-2026/docs/15-design-v3.md): glass surfaces over a soft accent wash,
+ * spring motion. Overrides v2 above where they conflict; v2 tokens and contrast still hold.
+ * ------------------------------------------------------------------------------------------- */
+:root {
+  /* Entrances and presses overshoot a little; slides settle without overshoot. */
+  --spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --slide: cubic-bezier(0.16, 1, 0.3, 1);
+  --base: #f6f7fb;
+  --glass: color-mix(in oklab, var(--paper) 72%, transparent);
+  /* Body text on glass sits on at least 85% fill (v3 "text on glass"). */
+  --glass-solid: color-mix(in oklab, var(--paper) 88%, transparent);
+  --glass-edge: color-mix(in oklab, var(--ink) 10%, transparent);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --lift: 0 1px 1px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.06), 0 16px 40px rgba(0, 0, 0, 0.10);
+  --lift-sm: 0 1px 1px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --wash-a: color-mix(in oklab, var(--indigo) 9%, transparent);
+  --wash-b: color-mix(in oklab, var(--ask) 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --base: #090b1a;
+    --glass-hi: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --lift: 0 1px 1px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.45);
+    --lift-sm: 0 1px 1px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --wash-a: color-mix(in oklab, var(--indigo) 12%, transparent);
+    --wash-b: color-mix(in oklab, var(--ask) 7%, transparent);
+  }
+}
+
+/* Backdrop: a quiet base with a two-stop accent wash and a faint grid, so glass has something to blur. */
+body {
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, var(--wash-a), transparent 70%),
+    radial-gradient(50rem 36rem at -10% 40%, var(--wash-b), transparent 70%),
+    var(--base);
+  background-attachment: fixed;
+  font-feature-settings: "tnum" 0;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: 0.025;
+  background-image: linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+h1, h2, h3, .results-title, .detail-name { letter-spacing: -0.02em; }
+.num, .tally-item .num, .sent-where .caption { font-variant-numeric: tabular-nums; }
+
+/* Glass top bar */
+.top {
+  position: sticky; top: 0; z-index: 10; max-width: none; margin: 0; padding: 12px max(var(--gutter), calc((100% - 1120px) / 2 + var(--gutter)));
+  background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--glass-edge); box-shadow: var(--glass-hi);
+}
+
+/* Buttons: filled primary with a 4% gradient and inner highlight, spring press. */
+.btn { border-radius: 10px; transition: transform 240ms var(--spring), filter var(--press) ease, box-shadow var(--change) var(--slide), background-color var(--press) ease; }
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--indigo) 96%, white), color-mix(in oklab, var(--indigo) 96%, black));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(20, 26, 60, 0.2), 0 6px 16px color-mix(in oklab, var(--indigo) 28%, transparent);
+}
+.btn-secondary { background: var(--glass-solid); border: 1px solid var(--glass-edge); box-shadow: var(--glass-hi), var(--lift-sm); }
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { filter: brightness(1.04); }
+  .tile:hover, .tally-item:hover, .choice:hover { transform: translateY(-1px); box-shadow: var(--lift); }
+  .row:hover { background: var(--glass-solid); box-shadow: var(--lift-sm); transform: translateY(-1px); }
+}
+
+/* Cards and chips */
+.tile, .choice, .tally-item, .seg-item, .badge { transition: transform 240ms var(--spring), box-shadow var(--change) var(--slide), background-color var(--change) var(--slide), color var(--change) var(--slide); }
+.tile { border-radius: 12px; background: var(--glass-solid); border-color: var(--glass-edge); box-shadow: var(--glass-hi), var(--lift-sm); }
+.tile.on { background: var(--ink); color: var(--paper); }
+.choice { border-radius: 12px; background: var(--glass-solid); border-color: var(--glass-edge); box-shadow: var(--glass-hi), var(--lift-sm); }
+.tally-item { border-radius: 999px; background: var(--glass-solid); border-color: var(--glass-edge); box-shadow: var(--glass-hi), var(--lift-sm); }
+.tally-item.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tally-item .num.tick { display: inline-block; animation: pop 320ms var(--spring); }
+.seg-item { border-radius: 999px; }
+.switch input, .switch input::after { transition: background-color var(--change) var(--slide), transform 280ms var(--spring); }
+textarea { border-radius: 12px; background: var(--glass-solid); border-width: 1px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04); }
+
+/* Results: rows on a soft glass card, staggered in with a spring. */
+.rows {
+  background: var(--glass-solid); border: 1px solid var(--glass-edge); border-radius: 16px; padding: 4px 8px;
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); box-shadow: var(--glass-hi), var(--lift);
+}
+.rows > li + li { border-top-color: color-mix(in oklab, var(--ink) 8%, transparent); }
+.row { transition: background-color var(--change) var(--slide), transform 240ms var(--spring), box-shadow var(--change) var(--slide); }
+.rows.arrive > li { animation: rise 320ms var(--spring) both; animation-delay: calc(var(--i) * 35ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+.rows.arrive .word, .enter .detail-word, .enter .suggested { display: inline-block; animation: pop 300ms var(--spring) both; animation-delay: calc(var(--i, 0) * 35ms + 120ms); }
+@keyframes pop { from { opacity: 0; transform: scale(0.85); } }
+
+/* Shimmer skeleton in the final row layout. */
+.sk {
+  background: linear-gradient(100deg, var(--rice) 30%, color-mix(in oklab, var(--rice) 55%, var(--paper)) 50%, var(--rice) 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+
+/* Route badge: glass pill, cross-fades with a small icon morph when the route changes. */
+.badge { background: var(--glass-solid); border: 1px solid var(--glass-edge); box-shadow: var(--glass-hi), var(--lift-sm); }
+.badge.swap > * { animation: badge-in 320ms var(--spring) both; }
+.badge.swap > svg { animation-name: badge-icon; }
+@keyframes badge-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes badge-icon { from { opacity: 0; transform: rotate(-90deg) scale(0.6); } }
+
+/* "What the AI saw": a glass side card. */
+.side {
+  top: 80px; border-radius: 16px; border-color: var(--glass-edge); background: var(--glass-solid);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); box-shadow: var(--glass-hi), var(--lift);
+  max-height: calc(100vh - 96px);
+}
+.side.enter { animation: panel-in 300ms var(--spring) both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
+.sent-lock, .note { border-radius: 12px; }
+.sent-text summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.sent-text[open] pre { animation: panel-in 240ms var(--slide) both; }
+
+/* Glass sheets and dialogs, springing up. */
+dialog::backdrop { background: rgba(12, 15, 34, 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet {
+  background: var(--glass-solid); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--glass-edge); border-bottom: 0; border-radius: 16px 16px 0 0; box-shadow: var(--glass-hi), 0 -8px 40px rgba(0, 0, 0, 0.18);
+}
+.sheet[open] { animation: sheet-in 360ms var(--spring); }
+@keyframes sheet-in { from { transform: translateY(40px) scale(0.96); opacity: 0; } }
+.sheet-bar { background: transparent; }
+.card-dialog[open] { animation: panel-in 300ms var(--spring); }
+@media (min-width: 768px) { .card-dialog { border-radius: 16px; box-shadow: var(--lift); } }
+
+/* No blur support, or the reader asked for less transparency: solid surfaces. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .top, .rows, .side, .sheet, .tile, .choice, .tally-item, .badge, .btn-secondary { background: var(--paper); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .top, .rows, .side, .sheet, .tile, .choice, .tally-item, .badge, .btn-secondary { background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Reduced motion: opacity-only fades of 120 ms or less, no movement, no stagger. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 150ms !important; animation-iteration-count: 1 !important; transition-property: opacity !important; }
-  .rows.arrive > li { animation-name: fade; animation-delay: 0ms !important; }
-  .sheet[open] { animation-name: fade; }
+  *, *::before, *::after { animation-duration: 120ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-property: opacity !important; transition-duration: 120ms !important; }
+  .rows.arrive > li, .sheet[open], .side.enter, .card-dialog[open], .badge.swap > *, .tally-item .num.tick,
+  .rows.arrive .word, .enter .detail-word, .enter .suggested, .sent-text[open] pre { animation-name: fade !important; }
   .row-reason.checking .icon, .sk { animation: none !important; }
+  .row:hover, .tile:hover, .tally-item:hover, .choice:hover { transform: none !important; }
   @keyframes fade { from { opacity: 0; } }
 }

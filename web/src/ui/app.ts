@@ -7,13 +7,13 @@ import { lookup, mergeSources, mergeWords, save, toEntry } from "../ai/dictionar
 import { toMenuPhoto } from "../ai/image";
 import { allEntries, subscribe } from "../ai/sentLog";
 import { PACKS, type PackID } from "../engine/data";
-import { ALLERGEN_IDS, compareAllergens, ENGLISH_NAME, matters, type AllergenID, type LineResult, type Route } from "../engine/models";
+import { ALLERGEN_IDS, compareAllergens, ENGLISH_NAME, matters, type AllergenID, type LineResult, type Route, type Verdict } from "../engine/models";
 import { explainUnavailableReason, matchRoute, type RoutingInputs } from "../engine/routingPolicy";
 import { questions } from "../engine/staffCard";
 import { MenuSession } from "../flow/session";
 import { SAMPLES } from "../flow/samples";
 import { h, icon, mount, type Child } from "./dom";
-import { badge, detail, linkable, offlineRow, row, sentPanel, skeletonRows, tally, type ExplainView } from "./results";
+import { badge, counts, detail, linkable, offlineRow, ORDER, row, sentPanel, skeletonRows, tally, type ExplainView } from "./results";
 import { closingLine, staffCard, summary, type CardResult } from "./staffCard";
 import { initialState, saveProfile, type State } from "./state";
 import samplePhotoUrl from "../../../App/Resources/sample-menu.png?url";
@@ -28,6 +28,11 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const s: State = initialState();
 const explains = new Map<string, ExplainView>();
 let animateRows = false;
+// Entrance motion plays only when the thing really changed, never on every re-render.
+let lastSide = "";
+let lastSheet = "";
+let lastRoute: Route | null = null;
+let lastCounts: Record<Verdict, number> | null = null;
 let refineAbort: AbortController | null = null;
 
 // ---------- routing facts ----------
@@ -362,15 +367,23 @@ function step3(): HTMLElement {
         (li.firstElementChild as HTMLElement).dataset.key = r.id;
         return li;
       }));
+    const sideKey = `${s.panel}:${s.selected ?? ""}`;
     const side = desktop.matches
-      ? h("aside", { class: "side" }, (s.panel === "detail" && s.selected && detailFor(s.selected)) || sentFor())
+      ? h("aside", { class: `side${sideKey !== lastSide ? " enter" : ""}` }, (s.panel === "detail" && s.selected && detailFor(s.selected)) || sentFor())
       : null;
+    lastSide = desktop.matches ? sideKey : "";
+    const route = shownRoute();
+    const routeBadge = badge(route, openSent);
+    if (lastRoute !== null && lastRoute !== route) routeBadge.classList.add("swap");
+    lastRoute = route;
+    const counted = tally(session.rows, s.filter, (v) => { s.filter = v; render(); });
+    tickCounts(counted, counts(session.rows));
     return [
       h("div", { class: "results-head" },
         h("h4", { class: "results-title" }, `${n} dishes`, h("span", { class: "caption" }, ` from ${s.source?.label ?? "your menu"}, ${COUNTRY[s.packId]} list`)),
-        badge(shownRoute(), openSent)),
+        routeBadge),
       !s.online ? offlineRow() : null,
-      tally(session.rows, s.filter, (v) => { s.filter = v; render(); }),
+      counted,
       h("div", { class: "results-grid" }, list, side),
     ];
   });
@@ -425,7 +438,32 @@ function openSheet(kind: "detail" | "sent"): void {
 
 function renderSheet(): void {
   const content = sheetKind === "detail" && s.selected ? detailFor(s.selected) : sentFor();
+  const key = `${sheetKind ?? ""}:${s.selected ?? ""}`;
+  sheet.classList.toggle("enter", key !== lastSheet);
+  lastSheet = key;
   mount(sheetBody, content);
+}
+
+/** Counts tick up from their last value with a spring pop (v3 "counts tick up"). */
+function tickCounts(el: HTMLElement, now: Record<Verdict, number>): void {
+  const before = lastCounts;
+  lastCounts = now;
+  if (!before) return;
+  el.querySelectorAll<HTMLElement>(".num").forEach((num, i) => {
+    const v = ORDER[i]!;
+    const from = before[v], to = now[v];
+    if (from === to) return;
+    num.classList.add("tick");
+    if (reducedMotion.matches) return;
+    const start = performance.now(), ms = 360;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - start) / ms);
+      num.textContent = String(Math.round(from + (to - from) * (1 - (1 - k) ** 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    num.textContent = String(from);
+    requestAnimationFrame(step);
+  });
 }
 
 // ---------- hero and static sections ----------
