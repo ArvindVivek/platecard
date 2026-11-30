@@ -111,8 +111,6 @@ final class HybridRouter {
         let hidden: [String]
         /// Wikipedia pages the model read (title + link), already allowlisted.
         let sources: [GroundingSource]
-        /// Google's Search Suggestions HTML, only for a `google_search` answer. Render it as given.
-        let searchSuggestionsHTML: String?
         /// True when some of these words came from the shared dictionary, that is from another
         /// traveler's lookup, and not from a fresh cloud answer. Label it "Saved by another traveler".
         let isCommunityNote: Bool
@@ -123,16 +121,14 @@ final class HybridRouter {
         /// A dictionary hit shown on its own (before the fresh answer, or offline).
         init(hit e: DishDictionary.Entry) {
             self.init(englishName: nil, ingredients: e.ingredients + e.hidden, hidden: e.hidden,
-                      sources: e.sources, searchSuggestionsHTML: nil, isCommunityNote: true)
+                      sources: e.sources, isCommunityNote: true)
         }
 
-        init(englishName: String?, ingredients: [String], hidden: [String], sources: [GroundingSource],
-             searchSuggestionsHTML: String?, isCommunityNote: Bool) {
+        init(englishName: String?, ingredients: [String], hidden: [String], sources: [GroundingSource], isCommunityNote: Bool) {
             self.englishName = englishName
             self.ingredients = ingredients
             self.hidden = hidden
             self.sources = sources.filter { DishDictionary.isAllowedSource($0.url) }
-            self.searchSuggestionsHTML = searchSuggestionsHTML
             self.isCommunityNote = isCommunityNote
         }
 
@@ -149,7 +145,6 @@ final class HybridRouter {
             return Explanation(englishName: fresh.englishName, ingredients: ingredients,
                                hidden: union(fresh.hidden, hit.hidden),
                                sources: (fresh.sources + hit.sources).filter { seen.insert($0.url).inserted },
-                               searchSuggestionsHTML: fresh.searchSuggestionsHTML,
                                isCommunityNote: ingredients.count > fresh.ingredients.count)
         }
     }
@@ -204,8 +199,7 @@ final class HybridRouter {
             Task { await dictionary.save(entry) }
         }
         let fresh = Explanation(englishName: r.recipe.englishName, ingredients: r.recipe.ingredients + r.recipe.hidden,
-                                hidden: r.recipe.hidden, sources: r.sources,
-                                searchSuggestionsHTML: r.searchSuggestionsHTML, isCommunityNote: false)
+                                hidden: r.recipe.hidden, sources: r.sources, isCommunityNote: false)
         return Explanation.merge(fresh: fresh, hit: hit)
     }
 
@@ -215,7 +209,6 @@ final class HybridRouter {
             "dish": dishName, "model": model, "ms": ms, "tool": r.tool?.rawValue ?? "none", "thinking": r.thinking,
             "englishName": r.recipe.englishName, "ingredients": r.recipe.ingredients, "hidden": r.recipe.hidden,
             "sources": r.sources.map { ["title": $0.title, "url": $0.url] }, "searchQueries": r.searchQueries,
-            "hasSearchSuggestions": r.searchSuggestionsHTML != nil,
         ]
         if let d = try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys, .withoutEscapingSlashes]),
            let s = String(data: d, encoding: .utf8) {

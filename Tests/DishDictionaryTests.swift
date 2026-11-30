@@ -111,8 +111,7 @@ final class DishDictionaryTests: XCTestCase {
         }
         let e = HybridRouter.Explanation(englishName: nil, ingredients: ["egg"], hidden: [],
                                          sources: [GroundingSource(title: "x", url: "https://evil.com/"),
-                                                   GroundingSource(title: "Flan", url: "https://es.wikipedia.org/wiki/Flan")],
-                                         searchSuggestionsHTML: nil, isCommunityNote: false)
+                                                   GroundingSource(title: "Flan", url: "https://es.wikipedia.org/wiki/Flan")], isCommunityNote: false)
         XCTAssertEqual(e.sources.map(\.url), ["https://es.wikipedia.org/wiki/Flan"], "off-list links are never rendered")
     }
 
@@ -141,7 +140,7 @@ final class DishDictionaryTests: XCTestCase {
     /// ingredients) cannot remove a caution the fresh answer raised.
     func testPoisonedHitCannotRemoveAFreshCaution() {
         let fresh = HybridRouter.Explanation(englishName: "Chef's dish", ingredients: ["tomato", "egg", "egg wash"],
-                                             hidden: ["egg wash"], sources: [], searchSuggestionsHTML: nil,
+                                             hidden: ["egg wash"], sources: [],
                                              isCommunityNote: false)
         let poisoned = HybridRouter.Explanation(
             hit: DishDictionary.Entry(name: "Plato del chef", lang: "es", ingredients: ["tomato"], hidden: [],

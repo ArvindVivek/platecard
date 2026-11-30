@@ -22,9 +22,6 @@ final class GroundedExplain {
         let recipe: Recipe
         /// Allowlisted pages the model actually read (empty when none was retrieved).
         let sources: [GroundingSource]
-        /// Google's Search Suggestions chip (HTML + CSS), only for `google_search`. The grounding
-        /// terms ask apps to show it next to a grounded answer, so the UI renders it as given.
-        let searchSuggestionsHTML: String?
         let searchQueries: [String]
         /// The tool the answer used, or nil after a quota refusal forced a plain call.
         let tool: ExplainTool?
@@ -110,7 +107,6 @@ final class GroundedExplain {
                 let sources = tool == .urlContext ? Self.sources(from: candidate?.urlContextMetadata)
                     : Self.sources(from: meta)
                 return Result(recipe: recipe, sources: sources,
-                              searchSuggestionsHTML: tool == .googleSearch ? meta?.searchEntryPoint?.renderedContent : nil,
                               searchQueries: meta?.webSearchQueries ?? [], tool: tool, thinking: step.name)
             } catch where Self.isThinkingLevelError(error) && rung + 1 < Self.ladder.count {
                 print("[Platecard] \(modelName) refused thinking level \(step.name); trying the next one")
