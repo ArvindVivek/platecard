@@ -62,11 +62,14 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, Theme.margin).padding(.top, isEditing ? 8 : 24).padding(.bottom, 24)
         }
-        .background(Theme.paper)
+        .background(Backdrop())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 8) {
                 if model.profile.allergens.isEmpty {
-                    Text("Pick at least one.").font(.footnote).foregroundStyle(Theme.ink2)
+                    // On its own solid pill: the dock around it is glass.
+                    Text("Pick at least one.").font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink)
+                        .padding(.horizontal, 12).padding(.vertical, 4)
+                        .background(Theme.paper, in: Capsule())
                 }
                 Button(isEditing ? "Done" : "Continue") {
                     model.finishOnboarding()

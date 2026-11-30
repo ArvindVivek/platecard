@@ -46,7 +46,10 @@ struct StaffCardView: View {
         // already: past the first accessibility size a question would not fit above its answers.
         // The answers page is the diner's again and follows their text size all the way.
         .dynamicTypeSize(...(phase == .answers ? DynamicTypeSize.accessibility5 : .accessibility1))
-        .background(Theme.rice.ignoresSafeArea())
+        .background(Backdrop(base: Theme.rice))
+        // The card is always light. In dark mode the system clock stayed white on it, so the
+        // status bar is hidden while the card is up: nothing but the card for the staff to read.
+        .statusBarHidden()
         .preferredColorScheme(.light)
         .environment(\.colorScheme, .light)
         .onAppear {
@@ -70,17 +73,19 @@ struct StaffCardView: View {
         UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.screen }.first
     }
 
-    /// The only English outside the card while the staff holds the phone: for the owner.
+    /// The only English outside the card while the staff holds the phone: for the owner. A glass
+    /// bar over the washed backdrop; the card under it stays solid.
     private var ownerBar: some View {
         HStack(spacing: 12) {
             Text(phase == .answers ? "Back with you" : "Hand your phone to the staff")
-                .font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink2)
+                .font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink)
             Spacer(minLength: 0)
             Button("Done") { dismiss() }
                 .font(.body.weight(.semibold)).foregroundStyle(Theme.indigo)
                 .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
         }
-        .padding(.horizontal, 4)
+        .padding(.leading, 16).padding(.trailing, 12)
+        .glassEffect(.regular, in: .capsule)
     }
 
     private var card: some View {
@@ -107,6 +112,9 @@ struct StaffCardView: View {
         .background(Theme.paper)
         .clipShape(shape)
         .overlay(shape.strokeBorder(Theme.ink, lineWidth: 2))
+        // Two soft shadows lift the card off the backdrop: a close one and a wide one.
+        .shadow(color: Theme.ink.opacity(0.08), radius: 2, y: 1)
+        .shadow(color: Theme.ink.opacity(0.12), radius: 18, y: 10)
     }
 
     /// Indigo band: the two fixed opening phrases in the local language, white on indigo.

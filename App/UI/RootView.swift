@@ -51,9 +51,10 @@ struct HomeView: View {
                     FailureScreen(message: message, header: header)
                 }
             }
-            .background(Theme.paper)
+            .background(Backdrop())
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.large)
+            // The bar is the system's: glass buttons, and rows soften as they scroll under it.
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { sheet = .profile } label: { Label("My allergies", systemImage: "allergens") }
@@ -62,9 +63,6 @@ struct HomeView: View {
                     Button { sheet = .sent } label: { Label("What was sent", systemImage: "paperplane") }
                 }
             }
-            // Opaque bars: system glass would smear the red and amber signs into the chrome.
-            .toolbarBackground(Theme.paper, for: .navigationBar)
-            .toolbarBackgroundVisibility(.visible, for: .navigationBar)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if model.scanState == .done { scanAgainBar }
             }
@@ -83,10 +81,7 @@ struct HomeView: View {
                     OnboardingView(isEditing: true) { sheet = nil }
                         .navigationTitle("My allergies")
                         .navigationBarTitleDisplayMode(.inline)
-                        .toolbarBackground(Theme.paper, for: .navigationBar)
-                        .toolbarBackgroundVisibility(.visible, for: .navigationBar)
                 }
-                .presentationBackground(Theme.paper)
             }
         }
         .fullScreenCover(isPresented: $showCamera) {
@@ -114,6 +109,10 @@ struct HomeView: View {
             case "picker": sheet = .profile
             case "packs": sheet = .packs
             case "sent": sheet = .sent
+            case "tour":
+                // The screen recording: rest on the scan screen, then scan the sample menu.
+                try? await Task.sleep(for: .seconds(2.5))
+                model.scanSample()
             default: break
             }
         }
@@ -123,7 +122,7 @@ struct HomeView: View {
         StatusHeader(showPacks: { sheet = .packs }, showSent: { sheet = .sent })
     }
 
-    /// One primary action. Opaque `paper`, with a hairline instead of a shadow.
+    /// One primary action, in the glass dock the rows scroll under.
     private var scanAgainBar: some View {
         Button("Scan another menu") {
             model.scanState = .idle
@@ -178,7 +177,7 @@ struct StatusHeader: View {
     }
 
     private var badge: some View {
-        RouteBadge(route: model.log.lastRoute ?? model.badgeRoute, action: showSent)
+        RouteBadge(route: model.log.lastRoute ?? model.badgeRoute, working: !model.refining.isEmpty, action: showSent)
     }
 }
 
@@ -287,7 +286,8 @@ private struct AnyButtonStyle: ButtonStyle {
 
 // MARK: Reading
 
-/// Six skeleton rows in the results layout, under the line that says what is happening.
+/// Six skeleton rows in the results layout, under the line that says what is happening. One
+/// band of light sweeps across all six while the menu is read.
 private struct ReadingScreen: View {
     let header: StatusHeader
 
@@ -304,15 +304,17 @@ private struct ReadingScreen: View {
                     .accessibilityElement(children: .combine)
                 }
                 .padding(.horizontal, Theme.margin).padding(.top, 4).padding(.bottom, 12)
-                ForEach(0..<6, id: \.self) { index in
-                    Hairline().padding(.leading, 72)
-                    SkeletonRow(nameWidth: [0.46, 0.38, 0.42, 0.34, 0.30, 0.50][index])
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(0..<6, id: \.self) { index in
+                        Hairline().padding(.leading, 72)
+                        SkeletonRow(nameWidth: [0.46, 0.38, 0.42, 0.34, 0.30, 0.50][index])
+                    }
+                    Hairline()
                 }
-                Hairline()
+                .modifier(Shimmer())
             }
         }
         .scrollDisabled(true)
-        .background(Theme.paper)
     }
 }
 
@@ -375,7 +377,6 @@ private struct FailureScreen: View {
             .padding(.horizontal, Theme.margin).padding(.top, 4).padding(.bottom, 24)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(Theme.paper)
     }
 }
 

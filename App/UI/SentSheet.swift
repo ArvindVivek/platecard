@@ -31,14 +31,11 @@ struct SentSheet: View {
                 .padding(.horizontal, Theme.margin).padding(.top, 8).padding(.bottom, 24)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .background(Theme.paper)
+            .background(Backdrop())
             .navigationTitle("What was sent")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Theme.paper, for: .navigationBar)
-            .toolbarBackgroundVisibility(.visible, for: .navigationBar)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
-        .presentationBackground(Theme.paper)
     }
 
     /// First line of the sheet: the current route in one sentence.
@@ -134,13 +131,10 @@ struct PacksView: View {
                 .padding(.horizontal, Theme.margin).padding(.top, 8).padding(.bottom, 24)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .background(Theme.paper)
+            .background(Backdrop())
             .navigationTitle("Dish lists")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Theme.paper, for: .navigationBar)
-            .toolbarBackgroundVisibility(.visible, for: .navigationBar)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
-        .presentationBackground(Theme.paper)
     }
 }

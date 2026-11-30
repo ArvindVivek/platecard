@@ -3,6 +3,11 @@ import SwiftUI
 /// Design tokens from docs/design-v2.md: one indigo ink, road-sign shapes for the verdicts.
 /// Colors live in the asset catalog (light, dark, and Increase Contrast values).
 /// There is no green anywhere: on food, green reads as "fine to eat".
+///
+/// Design v3 adds the surfaces and motion on top: the system's Liquid Glass for bars, sheets
+/// and floating controls, a soft indigo wash behind every screen so the glass has something to
+/// show, and spring motion with a fade-only stand-in under Reduce Motion. Text never sits on
+/// glass directly: it is on a solid fill or a solid card inside the glass.
 enum Theme {
     static let paper = Color("Paper")
     static let rice = Color("Rice")
@@ -26,14 +31,75 @@ enum Theme {
     static let margin: CGFloat = 20
     /// One radius per role: tiles and buttons.
     static let radius: CGFloat = 14
-    /// The staff card.
+    /// The staff card, and the floating glass dock (a 14 pt button plus its 8 pt inset).
     static let cardRadius: CGFloat = 22
+    /// Solid cards inside a glass sheet.
+    static let panelRadius: CGFloat = 18
 
     /// Sign lettering: the wordmark and the words AVOID and ASK, nothing else.
     static let wordmark = Font.largeTitle.weight(.heavy).width(.expanded)
     static let signWord = Font.subheadline.weight(.heavy).width(.expanded)
 
     static func tile() -> RoundedRectangle { RoundedRectangle(cornerRadius: radius, style: .continuous) }
+    static func panel() -> RoundedRectangle { RoundedRectangle(cornerRadius: panelRadius, style: .continuous) }
+
+    /// Entrances and presses: a quick spring with a little overshoot, settled in about 300 ms.
+    static let spring = Animation.spring(response: 0.3, dampingFraction: 0.72)
+    /// What every authored motion becomes with Reduce Motion on: a 120 ms fade; nothing moves.
+    static let fade = Animation.easeOut(duration: 0.12)
+    static func motion(_ reduceMotion: Bool) -> Animation { reduceMotion ? fade : spring }
+    /// Rows arrive 35 ms apart, and the stagger stops growing after ten rows.
+    static func stagger(_ index: Int) -> Double { min(Double(index) * 0.035, 0.35) }
+}
+
+/// The base every screen sits on: `paper` (or `rice`) with a soft two-stop indigo wash at 10%
+/// and 7%. Flat paper gives glass nothing to show; text on the wash still measures as on paper.
+struct Backdrop: View {
+    var base: Color = Theme.paper
+
+    var body: some View {
+        ZStack {
+            base
+            RadialGradient(colors: [Theme.indigo.opacity(0.10), .clear],
+                           center: .topLeading, startRadius: 0, endRadius: 520)
+            RadialGradient(colors: [Theme.indigo.opacity(0.07), .clear],
+                           center: .bottomTrailing, startRadius: 0, endRadius: 460)
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+    }
+}
+
+/// A band of light that sweeps across placeholder shapes while work is in progress. With Reduce
+/// Motion the shapes hold still.
+struct Shimmer: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var phase: CGFloat = -0.6
+
+    func body(content: Content) -> some View {
+        content.overlay {
+            if !reduceMotion {
+                GeometryReader { geo in
+                    LinearGradient(colors: [.clear, Theme.paper.opacity(0.75), .clear],
+                                   startPoint: .leading, endPoint: .trailing)
+                        .frame(width: geo.size.width * 0.6)
+                        .offset(x: phase * geo.size.width)
+                }
+                .mask(content)
+                .allowsHitTesting(false)
+                .onAppear {
+                    withAnimation(.linear(duration: 1.3).repeatForever(autoreverses: false)) { phase = 1 }
+                }
+            }
+        }
+    }
+}
+
+extension AnyTransition {
+    /// Tags pop in with a spring; with Reduce Motion they fade.
+    static func pop(_ reduceMotion: Bool) -> AnyTransition {
+        reduceMotion ? .opacity : .scale(scale: 0.6).combined(with: .opacity)
+    }
 }
 
 // MARK: Verdicts
@@ -107,9 +173,11 @@ extension Route {
     }
 }
 
-/// Where the dish names are matched. The only capsule in the app; tapping it opens "What was sent".
+/// Where the dish names are matched: a glass capsule over the backdrop; tapping it opens "What
+/// was sent". The icon morphs when the route changes and pulses while names are being matched.
 struct RouteBadge: View {
     let route: Route
+    var working = false
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -117,19 +185,19 @@ struct RouteBadge: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Image(systemName: route.symbol)
-                    .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
-                Text(route.badgeTitle)
+                    .contentTransition(reduceMotion ? .opacity : .symbolEffect(.replace.downUp))
+                    .symbolEffect(.pulse, isActive: working && !reduceMotion)
+                Text(route.badgeTitle).contentTransition(.opacity)
             }
             .font(.footnote.weight(.semibold))
             .foregroundStyle(Theme.ink)
             .padding(.horizontal, 12).padding(.vertical, 8)
-            .background(Theme.rice, in: Capsule())
-            .overlay(Capsule().strokeBorder(Theme.edge, lineWidth: 1))
+            .glassEffect(.regular, in: .capsule)
             .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())
-        .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: route)
+        .animation(Theme.motion(reduceMotion), value: route)
         .accessibilityLabel("Dish names are matched: \(route.badgeTitle)")
         .accessibilityHint("Shows what was sent")
     }
@@ -137,16 +205,29 @@ struct RouteBadge: View {
 
 // MARK: Buttons
 
-/// Press feedback in 120 ms. Opacity only, so it is the same with Reduce Motion on.
-struct PressStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .opacity(configuration.isPressed ? 0.7 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+/// What a press looks like on every button: a spring down to 97% and a slight dim. With Reduce
+/// Motion only the dim, in 120 ms.
+private struct Pressed: ViewModifier {
+    let isPressed: Bool
+    var dim = 0.7
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(isPressed ? dim : 1)
+            .scaleEffect(isPressed && !reduceMotion ? 0.97 : 1)
+            .animation(Theme.motion(reduceMotion), value: isPressed)
     }
 }
 
-/// The one filled button on a screen: indigo, full width.
+/// Press feedback for chips, rows of text, and icon buttons.
+struct PressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.modifier(Pressed(isPressed: configuration.isPressed))
+    }
+}
+
+/// The one filled button on a screen: indigo, full width, with a faint top light.
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
@@ -157,8 +238,15 @@ struct PrimaryButtonStyle: ButtonStyle {
             .padding(.horizontal, 16).padding(.vertical, 14)
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(isEnabled ? Theme.indigo : Theme.line, in: Theme.tile())
-            .opacity(configuration.isPressed ? 0.8 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            // A 6% light at the top edge fading out by the middle: a lit edge, not a gradient fill.
+            .overlay {
+                if isEnabled {
+                    Theme.tile().fill(LinearGradient(colors: [.white.opacity(0.06), .clear],
+                                                     startPoint: .top, endPoint: .center))
+                        .allowsHitTesting(false)
+                }
+            }
+            .modifier(Pressed(isPressed: configuration.isPressed, dim: 0.85))
             .contentShape(Rectangle())
     }
 }
@@ -175,8 +263,7 @@ struct SecondaryButtonStyle: ButtonStyle {
             .frame(maxWidth: .infinity, minHeight: 52)
             .background(Theme.paper, in: Theme.tile())
             .overlay(Theme.tile().strokeBorder(isEnabled ? Theme.edge : Theme.line, lineWidth: 1))
-            .opacity(configuration.isPressed ? 0.7 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .modifier(Pressed(isPressed: configuration.isPressed))
             .contentShape(Rectangle())
     }
 }
@@ -223,14 +310,21 @@ struct SuggestedTag: View {
 }
 
 extension View {
-    /// The pinned bar under a screen's one primary button: opaque `paper` from edge to edge with
-    /// a hairline on top, never a shadow or glass.
+    /// The dock under a screen's one primary button: a floating Liquid Glass panel that the
+    /// content scrolls under. The button inside keeps its solid fill.
     func bottomBar() -> some View {
-        padding(.horizontal, Theme.margin).padding(.top, 12).padding(.bottom, 8)
+        padding(8)
             .frame(maxWidth: .infinity)
-            .background {
-                Theme.paper.overlay(alignment: .top) { Hairline() }.ignoresSafeArea(edges: [.horizontal, .bottom])
-            }
+            .glassEffect(.regular, in: .rect(cornerRadius: Theme.cardRadius, style: .continuous))
+            .padding(.horizontal, 12).padding(.top, 8).padding(.bottom, 8)
+    }
+
+    /// A solid `paper` card inside a glass sheet, so its text never sits on glass.
+    func panel() -> some View {
+        padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.paper, in: Theme.panel())
+            .overlay(Theme.panel().strokeBorder(Theme.line, lineWidth: 1))
     }
 
     /// Marks menu or card text with its language, so Japanese renders with Japanese glyph shapes.
