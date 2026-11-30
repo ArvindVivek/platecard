@@ -57,6 +57,7 @@ enum FirebaseBoot {
         s.chunkLines = max(1, min(8, rc[RemoteSettings.Key.chunkLines.rawValue].numberValue.intValue))
         s.verdictCopyNone = RemoteSettings.sanitizedVerdictCopy(rc[RemoteSettings.Key.verdictCopyNone.rawValue].stringValue)
         s.warningBanner = rc[RemoteSettings.Key.warningBanner.rawValue].stringValue
+        s.explainTool = ExplainTool(remote: rc[RemoteSettings.Key.explainTool.rawValue].stringValue)
         return s
     }
 }

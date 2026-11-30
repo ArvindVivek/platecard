@@ -30,6 +30,11 @@
       "description": "Optional banner text shown at the top of results. Empty hides it.",
       "valueType": "STRING"
     },
+    "explain_tool": {
+      "defaultValue": { "value": "url_context" },
+      "description": "Tool for the cloud Explain: url_context (reads Wikipedia, works on the free tier) or google_search (needs a paid tier).",
+      "valueType": "STRING"
+    },
     "web_inference_mode": {
       "defaultValue": { "value": "prefer_on_device" },
       "description": "Web app only: prefer_on_device, only_on_device or only_in_cloud. A live kill switch for the browser model.",

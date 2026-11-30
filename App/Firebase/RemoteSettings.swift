@@ -10,6 +10,7 @@ struct RemoteSettings: Equatable, Sendable {
     var chunkLines = MatchPrompt.defaultChunk
     var verdictCopyNone = "No listed allergens — still ask"
     var warningBanner = ""
+    var explainTool = ExplainTool.urlContext
 
     static let defaults = RemoteSettings()
 
@@ -20,6 +21,7 @@ struct RemoteSettings: Equatable, Sendable {
         case chunkLines = "chunk_lines"
         case verdictCopyNone = "verdict_copy_none"
         case warningBanner = "warning_banner"
+        case explainTool = "explain_tool"
     }
 
     /// Defaults dictionary handed to `RemoteConfig.setDefaults`.
@@ -31,6 +33,7 @@ struct RemoteSettings: Equatable, Sendable {
             Key.chunkLines.rawValue: NSNumber(value: chunkLines),
             Key.verdictCopyNone.rawValue: verdictCopyNone as NSString,
             Key.warningBanner.rawValue: warningBanner as NSString,
+            Key.explainTool.rawValue: explainTool.rawValue as NSString,
         ]
     }
 
@@ -43,4 +46,14 @@ struct RemoteSettings: Equatable, Sendable {
         }
         return s
     }
+}
+
+/// Remote Config `explain_tool`: the tool the cloud Explain gives the model. `url_context` works on
+/// the free tier; `google_search` has no free-tier grounding quota and stays off until a paid tier.
+enum ExplainTool: String, Sendable {
+    case urlContext = "url_context"
+    case googleSearch = "google_search"
+
+    /// Anything unknown falls back to the free-tier tool.
+    init(remote s: String) { self = ExplainTool(rawValue: s) ?? .urlContext }
 }

@@ -1,0 +1,25 @@
+{
+  "recorded": "2026-11-29",
+  "how": "Tests/LiveCloudTests.swift on KL-iPhone (iOS 27.2 simulator), App Check debug provider, limited-use tokens, explain_tool=url_context",
+  "note": "The model read two Wikipedia search pages built from the dish name; both redirected to the article and were retrieved. Sources are the retrieved pages, titled by the article name. The dictionary write after it was denied because the deployed rules do not yet accept the new uid field.",
+  "urls": [
+    "https://en.wikipedia.org/wiki/Special:Search?search=%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97",
+    "https://ja.wikipedia.org/wiki/Special:Search?search=%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97"
+  ],
+  "result": {
+    "dish": "茶碗蒸し",
+    "englishName": "savory egg custard",
+    "hasSearchSuggestions": false,
+    "hidden": ["dashi", "soy sauce", "mirin", "salt", "mitsuba", "yuzu peel"],
+    "ingredients": ["egg", "chicken", "shrimp", "shiitake mushroom", "kamaboko", "ginkgo nut", "lily bulb"],
+    "model": "gemini-4-hydrogen",
+    "ms": 47355,
+    "searchQueries": [],
+    "sources": [
+      { "title": "茶碗蒸し (Wikipedia)", "url": "https://en.wikipedia.org/wiki/%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97" },
+      { "title": "茶碗蒸し (Wikipedia)", "url": "https://ja.wikipedia.org/wiki/%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97" }
+    ],
+    "thinking": "low",
+    "tool": "url_context"
+  }
+}
