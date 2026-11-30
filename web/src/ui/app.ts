@@ -308,7 +308,8 @@ async function runExplain(r: LineResult): Promise<void> {
     const out = await explain(r.raw, session.pack.country, lang, s.settings);
     session.applyRecipe(r.id, { ingredients: mergeWords(hitWords, [...out.recipe.ingredients, ...out.recipe.hidden]), englishName: out.recipe.englishName });
     explains.set(r.id, { status: "done", sources: mergeSources(out.sources, hit?.sources ?? []), searchHtml: out.searchHtml, fromDictionary: false });
-    if (out.recipe.ingredients.length) void save(toEntry(r.raw, lang, out.recipe, out.sources, out.model));
+    // Notes are create-only, so writing over an existing one is always refused: save only on a miss.
+    if (!hit && out.recipe.ingredients.length) void save(toEntry(r.raw, lang, out.recipe, out.sources, out.model));
   } catch (e) {
     console.warn("[platecard] explain failed", e);
     explains.set(r.id, hit ? { ...explainView(r.id), updating: false } : { ...explainView(r.id), status: "error" });
