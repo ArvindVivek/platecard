@@ -12,7 +12,7 @@ Entry for #BuildHybridAI 2026 (Firebase AI Logic hybrid inference). iOS, SwiftUI
 
 ## What it does
 
-1. You snap a photo of a menu abroad. Japan and Spain packs are bundled (40 dishes each, 956 allergen terms in all).
+1. You snap a photo of a menu abroad. Japan and Spain packs are bundled (40 dishes each, 981 allergen terms in all).
 2. Vision OCR reads the menu on the phone. The photo never leaves the phone.
 3. A fixed rules engine gives an instant verdict per dish: **AVOID** or **ASK**. It never says "safe". When nothing is listed, the copy is "No listed allergens — still ask".
 4. A model pass then matches the unclear lines to pack dishes. The model can only add caution (see "How it stays safe").
@@ -38,7 +38,7 @@ Entry for #BuildHybridAI 2026 (Firebase AI Logic hybrid inference). iOS, SwiftUI
 
 **Cloud route: verified on 2026-11-28, 7108 ms** for 6 menu lines (6327 ms on an earlier run). This was the real Firebase project with App Check enforced, `gemini-4-hydrogen` read from the published Remote Config (console: `Remote Config fetched: cloud_model_name=gemini-4-hydrogen (remote)`), on the iOS 27.2 simulator with the on-device model switched off for that launch (`-PlatecardForceCloud YES`, debug builds only). Gemini named all four respelled dishes and answered "unknown" for the two dishes not in the list, which leaves their rules verdicts unchanged.
 
-SDK note: in Firebase iOS SDK 13.x the `HybridModel` API was removed. Routing is therefore our own `RoutingPolicy`, a pure function with unit tests. The cloud model is `gemini-4-hydrogen`, set by the Remote Config key `cloud_model_name`.
+SDK note: in Firebase iOS SDK 13.x the `HybridModel` API was removed. Routing is therefore our own `RoutingPolicy`, a pure function with unit tests. The cloud model is set by the Remote Config key `cloud_model_name`: `gemini-4-hydrogen` for the run above, now `gemini-3.5-flash-lite` (its free tier allows far more requests a day), with `gemini-3.5-flash` as the fallback.
 
 ## Routing
 
@@ -85,7 +85,7 @@ For the cloud route:
 
 ## Tests
 
-79 XCTest tests pass on the iOS 27.2 simulator, and the build succeeds. Run them from Xcode (Product > Test) or with `xcodebuild test` against an iOS simulator destination.
+110 XCTest tests run on the iOS 27.2 simulator with 0 failures (2 are skipped), and the build succeeds. The web app's 248 tests run with `npm --prefix web run gate`, along with its typecheck, lint and build. Run them from Xcode (Product > Test) or with `xcodebuild test` against an iOS simulator destination.
 
 Recorded OCR text and on-device model outputs used by the tests are in `fixtures/`. The bundled demo menu (`scripts/make-demo-menu.swift`) has four Japanese dishes written in spellings the dish list does not have, plus two lines that are not in the list. On the simulator the on-device model answered all 6 lines in about 6 s (5784 ms and 6205 ms over two runs, console log). It named three of the respellings; the other picks shared too little with their lines, so they add caution but no name (`fixtures/model-outputs/app-match-demo-menu-ios27.2-sim.json`). かき玉汁 (egg-drop soup) is AVOID from the allergen table alone (かき玉 = egg), whatever the model says, and 季節の炊き合わせ gets only an unconfirmed guess with ASK. The same menu on the cloud route is recorded in `fixtures/model-outputs/app-match-demo-menu-cloud-gemini-4-hydrogen.json`.
 
