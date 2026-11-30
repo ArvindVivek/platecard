@@ -244,7 +244,7 @@ function step2(): HTMLElement {
         h("textarea", { id: "paste", rows: 5, placeholder: "One dish per line", lang: s.packId, value: pasteText, "data-key": "paste", oninput: (e: Event) => { pasteText = (e.target as HTMLTextAreaElement).value; } }),
         countryChoice(),
         h("button", { class: "btn btn-secondary", type: "button", "data-key": "paste-go",
-          onclick: () => { if (pasteText.trim()) startSession(s.packId, pasteText, { label: `Pasted text, ${COUNTRY[s.packId]} list`, kind: "paste" }); } }, "Check this text")),
+          onclick: () => { if (pasteText.trim()) startSession(s.packId, pasteText, { label: "Pasted text", kind: "paste" }); } }, "Check this text")),
       h("section", { class: "choice" },
         h("h4", null, icon(Camera, 20), "Take or choose a photo"),
         h("p", { class: "caption" }, photoTruth),
@@ -261,7 +261,7 @@ function step2(): HTMLElement {
 async function useSamplePhoto(): Promise<void> {
   s.packId = "ja";
   const blob = await (await fetch(samplePhotoUrl)).blob();
-  await usePhoto(blob, "Sample photo, Japan list");
+  await usePhoto(blob, "Sample photo");
 }
 
 // Step 3: results
