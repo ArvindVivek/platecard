@@ -44,11 +44,11 @@ export const MATCH_SCHEMA = {
   required: ["items"],
 } as const;
 
-/** Same instructions as the iOS app (App/AI/HybridRouter.swift `explain`). */
+/** Same instructions as the iOS app (App/AI/GroundedExplain.swift). */
 export const EXPLAIN_INSTRUCTIONS =
-  "You describe typical restaurant recipes. List the usual ingredients and the hidden ones " +
-  "(broths, batters, sauces, oils, garnishes) as lowercase English words. " +
-  'Answer with JSON only, shaped {"englishName": string, "ingredients": string[], "hidden": string[]}.';
+  "You describe typical restaurant recipes. Read the pages you are given when they help, then answer " +
+  'with JSON only: {"englishName": short English name, "ingredients": usual ingredients, "hidden": ' +
+  "hidden ingredients such as broths, batters, sauces, oils and garnishes}. Use lowercase English words.";
 
 export const EXPLAIN_SCHEMA = {
   type: "object",
@@ -67,9 +67,38 @@ export const EXPLAIN_SCHEMA = {
 export const matchPayload = (items: MatchItem[]): string => matchPrompt(items);
 export { MATCH_INSTRUCTIONS };
 
-/** The exact text sent to Explain: the dish name and the country, nothing else. */
-export const explainPayload = (dishName: string, country: string): string =>
-  `Typical recipe for the dish named "${dishName}" in ${country}.`;
+/** The exact text sent to Explain: the dish name, the country and, for `url_context`, the Wikipedia
+ * pages built from the dish name. Nothing else. */
+export const explainPayload = (dishName: string, country: string, urls: readonly string[] = []): string => {
+  const base = `Typical recipe for the dish named "${dishName}" in ${country}.`;
+  return urls.length ? `${base} Pages: ${urls.join(" ")}` : base;
+};
+
+/** Wikipedia search pages for the dish, English first, then the pack language. Wikipedia redirects
+ * a search to the article when one matches, so the page read is usually the dish itself. */
+export function wikipediaUrls(dishName: string, lang: string): string[] {
+  const q = dishName.trim();
+  if (!q) return [];
+  return ["en", ...(lang === "ja" || lang === "es" ? [lang] : [])]
+    .map((l) => `https://${l}.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(q)}`);
+}
+
+/** The only source links accepted on write, on read and for display: Wikipedia pages. Same regex as
+ * iOS `DishDictionary.sourcePattern` and `firestore.rules`. */
+export const SOURCE_PATTERN = /^https:\/\/[a-z]{2,3}\.wikipedia\.org\//;
+export const isAllowedSource = (url: string): boolean => url.length <= 500 && SOURCE_PATTERN.test(url);
+
+/** "茶碗蒸し (Wikipedia)" from an article link, or the search term while still on the search page. */
+export function pageTitle(url: string): string {
+  let name: string;
+  try {
+    const u = new URL(url);
+    name = u.searchParams.get("search") ?? decodeURIComponent(u.pathname.split("/").pop() ?? "");
+  } catch {
+    name = url;
+  }
+  return `${name.replace(/_/g, " ")} (Wikipedia)`;
+}
 
 export interface ReadLine { text: string; price?: string }
 export interface MatchReply { items: Array<{ dishId: string; englishName: string }> }

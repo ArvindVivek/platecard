@@ -14,9 +14,10 @@ const dish = (over: Record<string, unknown> = {}) => ({
   lang: "ja",
   ingredients: ["chicken", "soy sauce", "ginger"],
   hidden: ["wheat flour batter", "frying oil"],
-  sources: [{ title: "Karaage recipe", url: "https://example.com/karaage" }],
+  sources: [{ title: "Karaage (Wikipedia)", url: "https://en.wikipedia.org/wiki/Karaage" }],
   model: "gemini-4-hydrogen",
   platform: "web",
+  uid: "traveler",
   createdAt: serverTimestamp(),
   ...over,
 });
@@ -66,16 +67,33 @@ describe("dishes", () => {
     await assertFails(setDoc(doc(db, "dishes", id), dish({ verdict: "avoid" })));
   });
 
+  it("allows only Wikipedia source links", async () => {
+    const db = env.authenticatedContext("traveler").firestore();
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: [{ title: "a", url: "https://example.com/karaage" }] })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: [{ title: "a", url: "http://en.wikipedia.org/wiki/Karaage" }] })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: [{ title: "a", url: "https://en.wikipedia.org.evil.example/x" }] })));
+    await assertSucceeds(setDoc(doc(db, "dishes", id), dish({ sources: [{ title: "a", url: "https://ja.wikipedia.org/wiki/%E5%94%90" }] })));
+  });
+
+  it("requires a uid equal to the signed-in caller", async () => {
+    const db = env.authenticatedContext("traveler").firestore();
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ uid: "someone-else" })));
+    const noUid: Record<string, unknown> = dish();
+    delete noUid.uid;
+    await assertFails(setDoc(doc(db, "dishes", id), noUid));
+  });
+
   it("enforces the caps and field types", async () => {
     const db = env.authenticatedContext("traveler").firestore();
     const many = (n: number) => Array.from({ length: n }, (_, i) => `item ${i}`);
     await assertFails(setDoc(doc(db, "dishes", id), dish({ ingredients: many(21) })));
     await assertFails(setDoc(doc(db, "dishes", id), dish({ hidden: many(11) })));
-    await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: Array(6).fill({ title: "a", url: "https://a.b" }) })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: Array(6).fill({ title: "a", url: "https://ja.wikipedia.org/wiki/a" }) })));
     await assertFails(setDoc(doc(db, "dishes", id), dish({ sources: [{ title: "a", url: "javascript:alert(1)" }] })));
     await assertFails(setDoc(doc(db, "dishes", id), dish({ lang: "fr" })));
     await assertFails(setDoc(doc(db, "dishes", id), dish({ platform: "android" })));
     await assertFails(setDoc(doc(db, "dishes", id), dish({ createdAt: Timestamp.fromMillis(0) })));
+    await assertFails(setDoc(doc(db, "dishes", id), dish({ ingredients: [] })));
     await assertSucceeds(setDoc(doc(db, "dishes", id), dish({ ingredients: many(20), hidden: many(10), platform: "ios" })));
   });
 });

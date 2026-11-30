@@ -12,10 +12,11 @@ service cloud.firestore {
       return xs is list && xs.size() <= maxCount;
     }
 
+    // Only Wikipedia pages, the ones the url_context Explain reads (same pattern as the clients).
     function validSource(s) {
       return s is map && s.keys().hasOnly(['title', 'url']) && s.keys().hasAll(['title', 'url'])
         && s.title is string && s.title.size() <= 200
-        && s.url is string && s.url.size() <= 500 && s.url.matches('https?://.+');
+        && s.url is string && s.url.size() <= 500 && s.url.matches('https://[a-z]{2,3}[.]wikipedia[.]org/.*');
     }
 
     function validSources(xs) {
@@ -28,16 +29,17 @@ service cloud.firestore {
     }
 
     function validDish(id, d) {
-      return d.keys().hasOnly(['name', 'lang', 'ingredients', 'hidden', 'sources', 'model', 'platform', 'createdAt'])
-        && d.keys().hasAll(['name', 'lang', 'ingredients', 'hidden', 'sources', 'model', 'platform', 'createdAt'])
+      return d.keys().hasOnly(['name', 'lang', 'ingredients', 'hidden', 'sources', 'model', 'platform', 'uid', 'createdAt'])
+        && d.keys().hasAll(['name', 'lang', 'ingredients', 'hidden', 'sources', 'model', 'platform', 'uid', 'createdAt'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 200
         && d.lang in ['ja', 'es']
         && id.matches(d.lang + '_[0-9a-f]{64}')
-        && stringList(d.ingredients, 20)
+        && stringList(d.ingredients, 20) && d.ingredients.size() > 0
         && stringList(d.hidden, 10)
         && validSources(d.sources)
         && d.model is string && d.model.size() <= 100
         && d.platform in ['web', 'ios']
+        && d.uid == request.auth.uid
         && d.createdAt == request.time;
     }
 

@@ -4,6 +4,10 @@ import { DEFAULT_CHUNK } from "./matchPrompt";
 
 export type WebInferenceMode = "prefer_on_device" | "only_in_cloud" | "only_on_device";
 
+/** Tool for the cloud Explain. `url_context` reads Wikipedia and works on the free tier; Grounding
+ * with Google Search has no free-tier quota (429 on every call, 2026-11-29). Mirrors iOS `ExplainTool`. */
+export type ExplainTool = "url_context" | "google_search";
+
 export interface RemoteSettings {
   /** Billing-free Spark text model (docs/research.md, "Spark text models"). */
   cloudModelName: string;
@@ -14,6 +18,7 @@ export interface RemoteSettings {
   warningBanner: string;
   /** Web kill switch: `only_in_cloud` turns off Chrome's built-in model without a deploy. */
   webInferenceMode: WebInferenceMode;
+  explainTool: ExplainTool;
 }
 
 export const DEFAULT_SETTINGS: RemoteSettings = {
@@ -24,6 +29,7 @@ export const DEFAULT_SETTINGS: RemoteSettings = {
   verdictCopyNone: "No listed allergens — still ask",
   warningBanner: "",
   webInferenceMode: "prefer_on_device",
+  explainTool: "url_context",
 };
 
 export const KEYS = {
@@ -34,6 +40,7 @@ export const KEYS = {
   verdictCopyNone: "verdict_copy_none",
   warningBanner: "warning_banner",
   webInferenceMode: "web_inference_mode",
+  explainTool: "explain_tool",
 } as const satisfies Record<keyof RemoteSettings, string>;
 
 /** Defaults handed to Remote Config `defaultConfig`. */
@@ -67,5 +74,6 @@ export function fromRaw(get: (key: string) => { asString(): string; asBoolean():
     verdictCopyNone: sanitizedVerdictCopy(get(KEYS.verdictCopyNone).asString()),
     warningBanner: get(KEYS.warningBanner).asString(),
     webInferenceMode: sanitizedMode(get(KEYS.webInferenceMode).asString()),
+    explainTool: get(KEYS.explainTool).asString() === "google_search" ? "google_search" : "url_context",
   };
 }

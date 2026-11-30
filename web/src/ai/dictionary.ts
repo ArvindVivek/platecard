@@ -6,7 +6,7 @@ import { doc, getDoc, getFirestore, serverTimestamp, setDoc, type Firestore } fr
 import { fold } from "../engine/normalizer";
 import { firebaseApp } from "./firebase";
 import type { Source } from "./hybrid";
-import type { Recipe } from "./requests";
+import { isAllowedSource, type Recipe } from "./requests";
 
 export type DictLang = "ja" | "es";
 
@@ -40,7 +40,7 @@ export function toEntry(name: string, lang: DictLang, recipe: Recipe, sources: S
     ingredients: cut(recipe.ingredients, LIMITS.ingredients),
     hidden: cut(recipe.hidden, LIMITS.hidden),
     sources: sources
-      .filter((s) => /^https?:\/\//.test(s.url) && s.url.length <= LIMITS.url)
+      .filter((s) => isAllowedSource(s.url))
       .slice(0, LIMITS.sources)
       .map((s) => ({ title: s.title.slice(0, LIMITS.title), url: s.url })),
     model: model.slice(0, 100),
@@ -48,16 +48,40 @@ export function toEntry(name: string, lang: DictLang, recipe: Recipe, sources: S
   };
 }
 
-let db: Promise<Firestore | null> | null = null;
+/** Union of a saved and a fresh word list, first-seen order, case-insensitive: the fresh Explain
+ * can only add words, so a saved recipe never makes a verdict looser. */
+export function mergeWords(a: readonly string[], b: readonly string[]): string[] {
+  const seen = new Set<string>();
+  return [...a, ...b].filter((w) => {
+    const k = w.trim().toLowerCase();
+    if (!k || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
 
-/** Signs in anonymously once. Resolves to null (feature off) when sign-in is not possible. */
-function store(): Promise<Firestore | null> {
+/** Fresh sources first, then saved ones, without duplicate links, at most five. */
+export function mergeSources(a: readonly Source[], b: readonly Source[]): Source[] {
+  const seen = new Set<string>();
+  return [...a, ...b].filter((x) => {
+    if (seen.has(x.url)) return false;
+    seen.add(x.url);
+    return true;
+  }).slice(0, LIMITS.sources);
+}
+
+let db: Promise<{ fs: Firestore; uid: string } | null> | null = null;
+
+/** Signs in anonymously once. The rules require a signed-in caller and a `uid` field equal to it on
+ * create, so a bad doc can be traced to one anonymous account. Resolves to null (feature off) when
+ * sign-in is not possible. */
+function store(): Promise<{ fs: Firestore; uid: string } | null> {
   return (db ??= (async () => {
     const app = firebaseApp();
     if (!app) return null;
     try {
-      await signInAnonymously(getAuth(app));
-      return getFirestore(app);
+      const cred = await signInAnonymously(getAuth(app));
+      return { fs: getFirestore(app), uid: cred.user.uid };
     } catch (e) {
       console.info("[platecard] Shared dish dictionary is off: anonymous sign-in failed.", e);
       return null;
@@ -65,19 +89,39 @@ function store(): Promise<Firestore | null> {
   })());
 }
 
+/** Reads a stored document, which anyone signed in anonymously could have written, so it is checked
+ * element by element: a wrong type anywhere, a different `lang`, an unknown platform or no
+ * ingredients make the whole doc a miss. Caps and the source allowlist are then reapplied, so an
+ * off-list link is dropped, never shown. Mirrors iOS `DishDictionary.Entry(document:)`. */
+export function parseEntry(raw: unknown, lang: DictLang, fallbackName: string): DictEntry | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const d = raw as Record<string, unknown>;
+  const strings = (v: unknown): string[] | null =>
+    v === undefined ? [] : Array.isArray(v) && v.every((x) => typeof x === "string") ? (v as string[]) : null;
+  const ingredients = strings(d.ingredients);
+  const hidden = strings(d.hidden);
+  const rawSources = d.sources === undefined ? [] : Array.isArray(d.sources) ? (d.sources as unknown[]) : null;
+  const name = d.name === undefined ? fallbackName : typeof d.name === "string" ? d.name : null;
+  const model = d.model === undefined ? "" : typeof d.model === "string" ? d.model : null;
+  if (!ingredients?.length || !hidden || !rawSources || name === null || model === null) return null;
+  if (d.lang !== lang || (d.platform !== "web" && d.platform !== "ios")) return null;
+  const sources: Source[] = [];
+  for (const s of rawSources) {
+    const o = s as Record<string, unknown> | null;
+    if (typeof o !== "object" || o === null || typeof o.title !== "string" || typeof o.url !== "string") return null;
+    sources.push({ title: o.title, url: o.url });
+  }
+  const e = toEntry(name, lang, { englishName: "", ingredients, hidden }, sources, model);
+  return e.ingredients.length ? { ...e, platform: d.platform } : null;
+}
+
 /** A saved recipe for this dish name, or null (also null when the dictionary is off). */
 export async function lookup(lang: DictLang, name: string): Promise<DictEntry | null> {
-  const fs = await store();
-  if (!fs) return null;
+  const st = await store();
+  if (!st) return null;
   try {
-    const snap = await getDoc(doc(fs, "dishes", await dishKey(lang, name)));
-    if (!snap.exists()) return null;
-    const d = snap.data() as Partial<DictEntry>;
-    if (!Array.isArray(d.ingredients) || !Array.isArray(d.hidden)) return null;
-    return {
-      name: String(d.name ?? name), lang, ingredients: d.ingredients, hidden: d.hidden,
-      sources: Array.isArray(d.sources) ? d.sources : [], model: String(d.model ?? ""), platform: d.platform === "ios" ? "ios" : "web",
-    };
+    const snap = await getDoc(doc(st.fs, "dishes", await dishKey(lang, name)));
+    return snap.exists() ? parseEntry(snap.data(), lang, name) : null;
   } catch (e) {
     console.info("[platecard] Dictionary read failed.", e);
     return null;
@@ -87,10 +131,10 @@ export async function lookup(lang: DictLang, name: string): Promise<DictEntry | 
 /** Saves after a successful cloud Explain. Never throws; a second save of the same dish is refused
  * by the rules (no updates) and ignored here. */
 export async function save(entry: DictEntry): Promise<boolean> {
-  const fs = await store();
-  if (!fs) return false;
+  const st = await store();
+  if (!st || entry.ingredients.length === 0) return false;
   try {
-    await setDoc(doc(fs, "dishes", await dishKey(entry.lang, entry.name)), { ...entry, createdAt: serverTimestamp() });
+    await setDoc(doc(st.fs, "dishes", await dishKey(entry.lang, entry.name)), { ...entry, uid: st.uid, createdAt: serverTimestamp() });
     return true;
   } catch (e) {
     console.info("[platecard] Dictionary save skipped.", e);
