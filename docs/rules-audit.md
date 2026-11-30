@@ -37,7 +37,7 @@ or on whether a recipe is true, is outside what rules can enforce. Those limits 
       "check": "Storage Abuse",
       "severity": "minor",
       "issue": "Each doc is bounded: name 200, 20 ingredients and 10 hidden words of 60 each, 5 sources (title 200, url 500), model 100, so a few KB at most. The number of docs is not bounded: one anonymous account can create a doc for every name it likes, which uses storage and the Spark daily write quota.",
-      "recommendation": "Enforce App Check on Firestore so only the real apps can write, and move writes to a rate-limited Cloud Function in production. App Check is NOT enforced for Firestore today: the live check below wrote from a plain Node client with no App Check token."
+      "recommendation": "Enforce App Check on Firestore so only the real apps can write, and move writes to a rate-limited Cloud Function in production. Done for App Check: Firestore enforces it in both projects since 2026-11-29, so a client without a valid token is refused."
     },
     {
       "check": "Type Safety",
@@ -85,7 +85,7 @@ in `web/tests/rules/dishes.test.ts` pin them, so a later rules change that reope
 - Forged `uid`, an off-list source link, and overwriting the note: each `PERMISSION_DENIED`.
 - A second anonymous traveler (different uid) read it back through the app's own read check
   (`parseEntry`): a hit with the same ingredients.
-- The client sent no App Check token, so Firestore App Check enforcement is off.
+- Re-run after Firestore App Check was enforced (2026-11-29): the script now trades the web debug token for an App Check token; all four checks pass again. The real web app on localhost (debug provider) also saved a new note (抹茶アイス) and read it back as a hit on the next visit.
 
 ## Not covered
 
