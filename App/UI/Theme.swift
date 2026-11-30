@@ -212,13 +212,13 @@ struct NoteRow: View {
 /// The dashed outline means "not confirmed", the same as the dashed circle sign.
 struct SuggestedTag: View {
     var body: some View {
-        Text("suggested")
+        Text("AI-suggested name")
             .font(.caption.weight(.semibold))
             .foregroundStyle(Theme.ink2)
             .padding(.horizontal, 6).padding(.vertical, 2)
             .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous)
                 .strokeBorder(Theme.ink2, style: StrokeStyle(lineWidth: 1, dash: [3, 2])))
-            .accessibilityLabel("Suggested by AI, not confirmed")
+            .accessibilityLabel("AI-suggested name, not confirmed")
     }
 }
 

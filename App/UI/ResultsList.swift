@@ -306,7 +306,7 @@ struct ResultRow: View {
         var parts = [row.verdict.spoken]
         if row.verdict != .noneListed, let reason = row.leadReason { parts.append(row.rowText(reason)) }
         if refining { parts.append("Still checking the name.") }
-        let english = row.gloss.map { ", \($0)\(row.glossIsSuggested ? ", suggested by AI" : "")" } ?? ""
+        let english = row.gloss.map { ", \($0)\(row.glossIsSuggested ? ", AI-suggested name" : "")" } ?? ""
         return Text("\(Text(spoken(row.raw, lang: lang)))\(english). \(parts.joined(separator: " "))")
     }
 }
@@ -367,12 +367,14 @@ extension Reason {
         }
     }
 
-    var sourceName: String {
+    /// The caption under a reason in the dish sheet: who says so. `country` names the dish list;
+    /// `fromWikipedia` is true when the usual recipe came with a Wikipedia source.
+    func sourceCaption(country: String, fromWikipedia: Bool) -> String {
         switch source {
-        case .menuText, .impliedTerm: "From the menu text"
-        case .packContains, .packOften, .unknownDish: "From the dish list"
-        case .modelContains, .modelMatch: "AI guess"
-        case .cloudRecipe: "From a typical recipe"
+        case .menuText, .impliedTerm: "Source: the menu text"
+        case .packContains, .packOften, .unknownDish: "Source: Platecard's \(country) dish list"
+        case .modelContains, .modelMatch: "Source: an AI match, not confirmed"
+        case .cloudRecipe: fromWikipedia ? "Source: the dish's Wikipedia page" : "Source: the usual recipe, from AI"
         case .crossContact: "Because you react to traces"
         }
     }

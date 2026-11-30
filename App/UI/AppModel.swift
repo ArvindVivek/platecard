@@ -23,8 +23,8 @@ final class AppModel {
     var rows: [LineResult] = []
     /// Row ids the model is still working on (each shows "Checking the name…", no layout jump).
     var refining: Set<UUID> = []
-    /// What "Explain this dish" returned, by row id: the typical recipe, its Google Search
-    /// sources, and whether another traveler's lookup answered it from the shared dictionary.
+    /// What "Explain this dish" returned, by row id: the usual recipe, its Wikipedia sources,
+    /// and whether another traveler's saved note from the shared dictionary is part of it.
     private(set) var explanations: [UUID: HybridRouter.Explanation] = [:]
     /// The dish lines of the menu on screen, kept so a change of dish list or allergies can
     /// re-check them without a new photo.

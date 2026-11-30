@@ -26,9 +26,8 @@ struct DishDetail: View {
                         if let recipe = model.explanations[rowID] {
                             // A saved note alone (no fresh answer yet) can be checked again.
                             let canRetry = recipe.englishName == nil && model.explainDisabledReason == nil
-                            let names = [row.raw, row.gloss, row.dish?.en].compactMap { $0 } + (row.dish?.names ?? [])
-                            TypicalRecipe(recipe: recipe, dishNames: Set(names.map(Normalizer.fold)),
-                                          checking: explaining, checkAgain: canRetry ? { runExplain() } : nil)
+                            UsualRecipe(recipe: recipe, row: row, allergies: model.profile.allergens.sorted(),
+                                        checking: explaining, checkAgain: canRetry ? { runExplain() } : nil)
                                 .id(Anchor.recipe)
                         } else if row.dish == nil {
                             explain.id(Anchor.explain)
@@ -119,28 +118,35 @@ struct DishDetail: View {
                 .padding(.bottom, 8)
                 .accessibilityAddTraits(.isHeader)
             if row.reasons.isEmpty {
-                reasonRow(symbol: "circle.dashed", source: "Nothing found",
+                reasonRow(symbol: "circle.dashed", source: nil,
                           text: AttributedString("Nothing in the menu text or the \(model.pack?.country ?? "") dish list matches your allergies. Recipes change, so still ask."))
             }
+            let country = model.pack?.country ?? ""
+            let fromWikipedia = !(model.explanations[rowID]?.sources.isEmpty ?? true)
             ForEach(Array(row.distinctReasons.enumerated()), id: \.element) { index, reason in
                 if index > 0 { Hairline().padding(.leading, iconColumn + 12) }
-                reasonRow(symbol: reason.sourceSymbol, source: reason.sourceName, text: row.emphasized(reason.evidence))
+                reasonRow(symbol: reason.sourceSymbol,
+                          source: reason.sourceCaption(country: country, fromWikipedia: fromWikipedia),
+                          text: row.emphasized(reason.evidence))
             }
         }
     }
 
-    private func reasonRow(symbol: String, source: String, text: AttributedString) -> some View {
+    /// The sentence, and under it who says so.
+    private func reasonRow(symbol: String, source: String?, text: AttributedString) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Image(systemName: symbol).font(.body).foregroundStyle(Theme.ink2)
                 .frame(width: iconColumn, alignment: .leading)
                 .accessibilityHidden(true)
-            Text(text).font(.callout).foregroundStyle(Theme.ink)
-                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(text).font(.callout).foregroundStyle(Theme.ink)
+                if let source { Text(source).font(.caption).foregroundStyle(Theme.ink2) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
-        .accessibilityValue(source)
     }
 
     /// Unknown dishes only. The caption always says what leaves the phone, or why it cannot.
@@ -189,10 +195,11 @@ struct DishDetail: View {
 
 /// What "Explain this dish" brought back: the usual ingredients, the ones a name hides, where
 /// they came from, and a note when another traveler's lookup supplied them.
-private struct TypicalRecipe: View {
+private struct UsualRecipe: View {
     let recipe: HybridRouter.Explanation
-    /// The dish's own names, folded for comparison.
-    let dishNames: Set<String>
+    let row: LineResult
+    /// The profile's allergens, named in the no-hit note. Shown here only; never sent.
+    let allergies: [AllergenID]
     /// A fresh answer is still on its way (a saved note is on screen meanwhile).
     let checking: Bool
     /// Set when only a saved note is shown and a fresh answer can be asked for.
@@ -200,34 +207,47 @@ private struct TypicalRecipe: View {
 
     /// The dish's own name ("edamame" in the edamame recipe) and water tell the reader nothing.
     private func keep(_ word: String) -> Bool {
+        let names = [row.raw, row.gloss, row.dish?.en].compactMap { $0 } + (row.dish?.names ?? [])
         let folded = Normalizer.fold(word)
-        return folded != "water" && !dishNames.contains(folded)
+        return folded.range(of: "\\bwater\\b", options: .regularExpression) == nil
+            && !names.contains { Normalizer.fold($0) == folded }
     }
 
     private var hidden: [String] { recipe.hidden.filter(keep) }
     /// `ingredients` holds the usual and the hidden ones together; show each once.
     private var usual: [String] { recipe.ingredients.filter { keep($0) && !recipe.hidden.contains($0) } }
+    /// The recipe named one of your allergies: that is a reason line above, from `mergeRecipe`.
+    private var anyHit: Bool { row.reasons.contains { $0.source == .cloudRecipe } }
+
+    /// "No listed allergens" next to "soybeans" would read as soy-free; the check only covers
+    /// the allergies in the profile, so the note names them.
+    private var noHitNote: String {
+        allergies.isEmpty ? "Still ask what is in it."
+            : "None of your allergies (\(VerdictEngine.list(allergies))) are in the usual recipe. Still ask."
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Typical recipe").font(.headline).foregroundStyle(Theme.ink)
+                Text("Usually made with").font(.headline).foregroundStyle(Theme.ink)
                     .accessibilityAddTraits(.isHeader)
                 if !usual.isEmpty {
-                    Text(usual.joined(separator: ", ").capitalizedFirst + ".")
+                    Text(row.emphasized(usual.joined(separator: ", ").capitalizedFirst + "."))
                         .font(.callout).foregroundStyle(Theme.ink)
                 }
                 if !hidden.isEmpty {
-                    Text("\(Text("Often hidden:").fontWeight(.semibold)) \(hidden.joined(separator: ", ")).")
+                    Text("\(Text("Often in the broth or sauce:").fontWeight(.semibold)) \(Text(row.emphasized(hidden.joined(separator: ", ") + ".")))")
                         .font(.callout).foregroundStyle(Theme.ink)
                 }
-                Text("A usual recipe, not this kitchen's. Still ask.")
-                    .font(.footnote).foregroundStyle(Theme.ink2)
+                if anyHit {
+                    Text("A usual recipe, not this kitchen's. Still ask.")
+                        .font(.footnote).foregroundStyle(Theme.ink2)
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
+            if !anyHit { NoteRow(symbol: "book.closed", text: noHitNote) }
             if recipe.isCommunityNote {
-                NoteRow(symbol: "person.2",
-                        text: recipe.englishName == nil ? "Saved by another traveler." : "Includes notes saved by another traveler.")
+                NoteRow(symbol: "person.2", text: "Saved by another traveler.")
             }
             if checking {
                 HStack(spacing: 10) {
@@ -250,7 +270,9 @@ private struct TypicalRecipe: View {
     }
 }
 
-/// One web source: its title, the site it is on, and a tap to open it.
+/// One web source: its title, the site it is on, and a tap to open it. Only a Wikipedia page on
+/// the allowlist becomes a link; anything else (a saved note can come from anyone) shows its
+/// title as plain text.
 private struct SourceChip: View {
     let source: GroundingSource
 
@@ -263,7 +285,7 @@ private struct SourceChip: View {
     }
 
     var body: some View {
-        if let url = URL(string: source.url) {
+        if DishDictionary.isAllowedSource(source.url), let url = URL(string: source.url) {
             Link(destination: url) {
                 HStack(spacing: 10) {
                     VStack(alignment: .leading, spacing: 2) {
@@ -284,6 +306,13 @@ private struct SourceChip: View {
             .buttonStyle(PressStyle())
             .accessibilityLabel("Source: \(source.title)\(domain.map { ", \($0)" } ?? "")")
             .accessibilityHint("Opens in your browser")
+        } else {
+            Text(source.title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .overlay(Theme.tile().strokeBorder(Theme.line, lineWidth: 1))
+                .accessibilityLabel("Source: \(source.title)")
         }
     }
 }
